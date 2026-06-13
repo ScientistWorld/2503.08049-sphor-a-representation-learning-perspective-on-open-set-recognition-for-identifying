@@ -8,5 +8,6 @@ set -euo pipefail
 
 cd /home/user
 
+bash scripts/evaluate.sh outputs
 bash scripts/evaluate_train.sh outputs
 bash scripts/evaluate_test.sh outputs

@@ -1,1 +1,1 @@
-"""Problem data loaders for the SpHOR reproduction."""
+"""Problem data loaders for the open-set recognition gym."""

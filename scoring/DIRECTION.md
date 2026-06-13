@@ -4,13 +4,13 @@
 
 The task is open-set image recognition: train on known categories, classify known-category test images, and reject images from unseen categories. Improvements should address the relationship between learned feature representations and open-set detection, not only closed-set classification.
 
-## Core Contribution
+## Research Focus
 
-The paper's contribution is representation learning for open-set recognition before classifier training. Future work should improve how the training procedure shapes feature geometry so unknown classes are less likely to fall near known-class decision regions.
+Future work should improve how training produces features and confidence scores that keep unknown-class examples away from known-class decision regions while preserving known-class classification.
 
 ## Approach Scope
 
-In-bounds work includes alternative spherical or directional representation objectives, different ways to model class directions or prototypes, improved handling of ambiguous training examples, and classifier-training changes that preserve the decoupled representation-first structure.
+In-bounds work includes changes to feature learning, confidence scoring, class-conditional structure, handling of ambiguous training examples, and classifier training, as long as the fixed data, model scale, and evaluation protocol are preserved.
 
 ## Out of Bounds
 

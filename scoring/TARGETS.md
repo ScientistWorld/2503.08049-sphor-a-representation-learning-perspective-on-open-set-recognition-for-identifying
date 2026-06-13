@@ -24,9 +24,9 @@ Feature geometry should separate known and unknown examples, not only tune a log
 - **Metrics**: `as` (lower is better), `ns` (higher is better), `dispersion_deg` (higher is better)
 - **Run**: `bash scripts/evaluate.sh outputs`
 
-## Ablation: cifar10_osr
+## Comparison Variant: cifar10_osr
 
-The orthogonality-related variant should be scored beside the full method so improvements cannot come only from removing the representation constraint without measurement.
-- **Methods**: `sphor`, `sphor_no_orthogonal`
+The provided comparison variant should be scored beside the reference method so improvements cannot come from changing the submitted training setup without measurement.
+- **Methods**: reference method and comparison variant entries in `scoring/scores.json`
 - **Metrics**: `auroc`, `oscr`, `dtacc`, `as`, `ns`
 - **Run**: `bash scripts/evaluate.sh outputs`

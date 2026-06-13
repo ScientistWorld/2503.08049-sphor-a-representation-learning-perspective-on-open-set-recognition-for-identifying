@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Packaging audit complete: CIFAR fetches are executable public downloads, paths line up, and no committed shared references were found."
+notes: "Final verification complete: core_claim is justified and the gym is ready with compact CIFAR-style scope."
