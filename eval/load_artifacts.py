@@ -240,16 +240,28 @@ def _as_bool_list(value: Any, name: str) -> List[bool]:
 
 
 def _read_npz_file(path: str) -> Dict[str, Any]:
-    arrays = {}
-    with zipfile.ZipFile(path, "r") as archive:
-        for name in archive.namelist():
-            if name.endswith(".npy"):
-                key = os.path.splitext(os.path.basename(name))[0]
-                arrays[key] = _read_npy_bytes(archive.read(name))
-    return arrays
+    try:
+        import numpy as np
+
+        with np.load(path, allow_pickle=True) as archive:
+            return {str(key): _array_to_python(archive[key]) for key in archive.files}
+    except Exception:
+        arrays = {}
+        with zipfile.ZipFile(path, "r") as archive:
+            for name in archive.namelist():
+                if name.endswith(".npy"):
+                    key = os.path.splitext(os.path.basename(name))[0]
+                    arrays[key] = _read_npy_bytes(archive.read(name))
+        return arrays
 
 
 def _read_npy_file(path: str) -> Any:
+    try:
+        import numpy as np
+
+        return _array_to_python(np.load(path, allow_pickle=True))
+    except Exception:
+        pass
     with open(path, "rb") as handle:
         return _read_npy_bytes(handle.read())
 
@@ -313,4 +325,3 @@ def _decode_npy_payload(payload: bytes, dtype: str, shape: Sequence[int]) -> Any
         rows, cols = shape
         return [flat[i * cols : (i + 1) * cols] for i in range(rows)]
     raise ValueError(f"Only scalar, 1D, and 2D NPY arrays are supported; got shape {shape}")
-

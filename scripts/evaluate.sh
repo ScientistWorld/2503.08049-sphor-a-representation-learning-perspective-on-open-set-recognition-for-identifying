@@ -27,9 +27,7 @@ cd /home/user
 mkdir -p scoring
 
 if [ "$#" -lt 1 ]; then
-  echo "Usage: bash scripts/evaluate.sh <artifact-or-dir> [<artifact-or-dir> ...]" >&2
-  echo "Artifacts must contain logits, labels, known/unknown flags, and feature vectors." >&2
-  exit 2
+  set -- outputs
 fi
 
 python -m eval.evaluate "$@" --output scoring/scores.json

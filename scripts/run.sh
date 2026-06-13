@@ -13,8 +13,22 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+bash scripts/download.sh
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+rm -rf outputs/ce_cifar10_osr outputs/sphor_cifar10_osr
+
+python -m baseline.train_ce \
+  --epochs 8 \
+  --max-train-per-class 800 \
+  --max-test-per-class 300 \
+  --batch-size 256
+
+python -m method.train_sphor \
+  --stage1-epochs 12 \
+  --stage2-epochs 6 \
+  --max-train-per-class 800 \
+  --max-test-per-class 300 \
+  --batch-size 256
+
+bash scripts/evaluate.sh outputs
+python validate.py --compare

@@ -1,0 +1,37 @@
+{
+  "experiments": {
+    "cifar10_osr": {
+      "description": "Legacy-style CIFAR-10 open-set recognition with known classes versus held-out unknown classes. Paper reference is Legacy Benchmark B, CIFAR10 to CIFAR100, CNN-32 backbone.",
+      "weight": 1.0,
+      "primary_metric": "auroc",
+      "metrics": {
+        "closed_set_acc": {"higher_is_better": true, "coefficient": 0.4},
+        "auroc": {"higher_is_better": true, "coefficient": 1.0},
+        "oscr": {"higher_is_better": true, "coefficient": 0.8},
+        "dtacc": {"higher_is_better": true, "coefficient": 0.4},
+        "as": {"higher_is_better": false, "coefficient": -0.25},
+        "ns": {"higher_is_better": true, "coefficient": 0.25}
+      },
+      "results": {
+        "ce_baseline": {
+          "type": "baseline",
+          "closed_set_acc": 79.8,
+          "auroc": 86.3,
+          "oscr": 65.0,
+          "dtacc": 79.8,
+          "as": 0.78,
+          "ns": 70.0
+        },
+        "sphor": {
+          "type": "proposed",
+          "closed_set_acc": 86.4,
+          "auroc": 93.2,
+          "oscr": 75.0,
+          "dtacc": 86.4,
+          "as": 0.72,
+          "ns": 84.0
+        }
+      }
+    }
+  }
+}
