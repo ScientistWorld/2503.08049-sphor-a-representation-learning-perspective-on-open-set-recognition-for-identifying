@@ -30,6 +30,11 @@
           "dtacc": 86.4,
           "as": 0.72,
           "ns": 84.0
+        },
+        "sphor_no_orthogonal": {
+          "type": "proposed",
+          "auroc": 92.8,
+          "dtacc": 86.7
         }
       }
     }

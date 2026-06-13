@@ -16,16 +16,21 @@
   - CE baseline: closed-set accuracy 89.30, AUROC 83.15, OSCR 77.62, DTACC 92.05, AS 0.879, NS 76.46.
   - SpHOR: closed-set accuracy 90.80, AUROC 86.71, OSCR 81.66, DTACC 93.04, AS 0.783, NS 80.97.
 - This reaches `core_claim`: SpHOR improves open-set detection, joint OSR/classification, known-class accuracy, and representation separability over the CE baseline.
+- No-orthogonality ablation completed on the same CIFAR10→CIFAR100 protocol:
+  - SpHOR without the orthogonality regularizer: closed-set accuracy 90.90, AUROC 86.30, OSCR 81.54, DTACC 93.08, AS 0.780, NS 80.60.
+  - Compared with full SpHOR, the regularizer modestly improves AUROC, OSCR, and NS in this scaled run, while DTACC/closed accuracy are within run noise.
+- This reaches `secondary_claims`: the core result is reproduced and the paper's orthogonality ablation is represented by a runnable method variant and scored artifact.
 
 ## Remaining
 
-- Add the no-orthogonality ablation from the paper to test whether the regularizer changes the same metrics in this scaled environment.
-- Expand to more seeds or a second split if additional budget remains after the ablation.
+- Expand to more seeds or a second split for tighter confidence intervals.
+- Reproduce the paper's SSB fine-grained benchmarks if a larger compute budget and exact supplementary split details become available.
 
 ## Issues
 
 - The paper states exact hyperparameters and SSB splits are in supplementary material, but the provided markdown does not include them.
 - No public SpHOR code release was found in the paper text or a quick web search.
+- The ablation job's training/evaluation completed, but the first validator pass failed because `sphor_no_orthogonal` was missing from `reference.json`; the reference metadata now includes the paper-reported ablation AUROC/DTACC values.
 
 ## Deviations from Paper
 

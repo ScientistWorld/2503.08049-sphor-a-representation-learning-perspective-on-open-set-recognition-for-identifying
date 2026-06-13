@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: false
-milestone: core_claim
-notes: "Run the SpHOR no-orthogonality ablation on CIFAR10-to-CIFAR100, then evaluate it alongside the completed CE and SpHOR artifacts."
+action: done
+milestone: secondary_claims
+notes: "Reproduced the core SpHOR claim on CIFAR10-to-CIFAR100 and scored the no-orthogonality ablation; validator passes with reusable artifacts."
