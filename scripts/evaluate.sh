@@ -20,11 +20,16 @@
 #
 # Called from run.sh after training, or independently.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+if [ "$#" -lt 1 ]; then
+  echo "Usage: bash scripts/evaluate.sh <artifact-or-dir> [<artifact-or-dir> ...]" >&2
+  echo "Artifacts must contain logits, labels, known/unknown flags, and feature vectors." >&2
+  exit 2
+fi
+
+python -m eval.evaluate "$@" --output scoring/scores.json
