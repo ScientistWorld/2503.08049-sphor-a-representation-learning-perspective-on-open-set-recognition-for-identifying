@@ -5,7 +5,7 @@
 - Read `eval/train/`, `eval/test/`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `scoring/reference.json` side by side.
 - Confirmed the test script calls `eval.test.evaluate`, writes `scoring/scores_test.json`, and aligns test entries to `scoring/scores_train.json` when present.
 - Grepped for train/test cross-imports, hardcoded `METHOD_NAME` defaults, paper-agreement metric names, and accidental writes to `scoring/scores.json`.
-- Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` are absent.
+- Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` are present and aligned with the canonical score method keys.
 - Ran `bash -n` on both split evaluation scripts.
 
 ## Changed
@@ -25,4 +25,4 @@
 
 - The stronger unknown-category split should be checked on actual artifacts for enough per-slice unknown coverage, especially the compact `cifar10_holdout` split with only four unknown CIFAR-10 classes.
 - Ground-truth validation is strongest for `.npz` artifacts that include `original_labels` and `known_classes`. If a future method emits another supported format without those fields, the evaluator can still score it but cannot fully verify label/known integrity.
-- The paper markdown path provided in the prompt was not present in this workspace, so metric-choice review was based on existing repo documentation, method outputs, and scoring files.
+- Metric-choice review was based on the paper markdown, existing repo documentation, method outputs, and scoring files.

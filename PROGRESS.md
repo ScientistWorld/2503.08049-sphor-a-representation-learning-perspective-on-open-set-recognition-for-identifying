@@ -33,6 +33,9 @@
 - This retry improves the holdout setting substantially over the arbitrary split and shows better closed-set accuracy, DTACC, and feature dispersion for SpHOR, but it still does not beat the CE baseline in AUROC. The final milestone remains `core_claim`, supported by the CIFAR10 to CIFAR100 experiment.
 - Implementation audit found that Stage 2 was freezing encoder parameters but not BatchNorm running statistics. `method/train_sphor.py` now keeps the encoder in eval mode during classifier training so Stage 2 is strictly classifier-only, matching the paper's frozen-feature procedure.
 - The next submitted job reruns the core CIFAR10 to CIFAR100 SpHOR artifacts with the stricter Stage 2 freeze and adds three representation-stage variants: LS-only, Mixup-only, and neither Mixup nor LS.
+- Final verification cleanup removed generated job logs, trajectory files, and CUDA cache files from git tracking; `.gitignore` now covers `jobs/` and `.nv/`.
+- `scripts/reproduce.sh` now refreshes `scores.json`, `scores_train.json`, and `scores_test.json` from the six official artifact directories only, preventing stray outputs from entering the score contract.
+- `scripts/run.sh` now delegates to `scripts/reproduce.sh` for the final verification job, so all official score keys are regenerated after the Stage 2 frozen-encoder fix.
 
 ## Remaining
 
@@ -51,6 +54,7 @@
 - The first full CIFAR-10 holdout extension used a single arbitrary class partition and underperformed the CE baseline. Split selection matters for Legacy Benchmark A, which reports a five-split average; the next run uses a documented trial split from prior OSR literature.
 - The documented CIFAR-10 holdout retry also did not show a SpHOR AUROC gain over CE on the single tested split, so this workspace should not claim `core_claim_plus` without further split/seed evidence. The scored artifact is kept as a negative extension result.
 - Stage 2 BatchNorm mutation was identified as a fidelity issue after the previous core result. The code is fixed, and the core claim is being revalidated by rerunning SpHOR-side artifacts before wrap-up.
+- The final verification job must complete before signaling done because the current tracked score files predate the Stage 2 frozen-encoder fix.
 
 ## Deviations from Paper
 

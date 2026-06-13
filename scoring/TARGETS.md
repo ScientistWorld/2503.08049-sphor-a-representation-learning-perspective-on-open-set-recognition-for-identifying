@@ -1,5 +1,9 @@
 # Evaluation Targets
 
+## Score Files
+
+Use `bash scripts/evaluate.sh outputs` for the canonical visible score written to `scoring/scores.json`. The workspace also includes split scoring for shortcut checks: `bash scripts/evaluate_train.sh outputs` writes `scoring/scores_train.json`, and `bash scripts/evaluate_test.sh outputs` writes `scoring/scores_test.json` for the same discovered experiment/method entries.
+
 ## Primary: cifar10_osr
 
 Tests whether a classifier trained on CIFAR-10 known classes can detect CIFAR-100 unknown classes while still classifying known classes.

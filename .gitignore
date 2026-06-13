@@ -70,6 +70,8 @@ trajectory/
 .empty_*/
 outputs/
 logs/
+jobs/
+.nv/
 .venv/
 venv/
 env/
@@ -226,7 +228,6 @@ Thumbs.db
 core.*
 # Auto-added by swarm
 environment/overlay.img
-jobs/
 tmp/
 protocol.md
 *.egg-info

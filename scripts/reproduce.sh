@@ -16,10 +16,19 @@
 
 set -euo pipefail
 
-cd /home/user
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
 
 COMMON=(--batch-size 256 --num-workers 2 --max-train-per-class 5000 --max-test-per-class 100)
 HOLDOUT_KNOWN_CLASSES=0,1,3,4,5,9
+OFFICIAL_OUTPUTS=(
+  outputs/ce_cifar10_osr
+  outputs/sphor_cifar10_osr
+  outputs/sphor_no_orthogonal_cifar10_osr
+  outputs/ce_cifar10_holdout
+  outputs/sphor_cifar10_holdout
+  outputs/sphor_no_orthogonal_cifar10_holdout
+)
 
 bash scripts/baseline.sh \
   --output-dir outputs/ce_cifar10_osr \
@@ -70,4 +79,7 @@ python -m method.train_sphor \
   "${COMMON[@]}" \
   --no-orthogonal
 
-bash scripts/evaluate.sh outputs
+bash scripts/evaluate.sh "${OFFICIAL_OUTPUTS[@]}"
+bash scripts/evaluate_train.sh "${OFFICIAL_OUTPUTS[@]}"
+bash scripts/evaluate_test.sh "${OFFICIAL_OUTPUTS[@]}"
+python validate.py --compare

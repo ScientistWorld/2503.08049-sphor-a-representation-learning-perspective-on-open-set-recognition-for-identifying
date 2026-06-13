@@ -28,3 +28,8 @@
 - Audited the current implementation against the paper and found that Stage 2 froze encoder parameters but could still update BatchNorm running statistics.
 - Fixed Stage 2 to keep the encoder in eval mode while training only the classifier head on frozen unnormalized features.
 - Prepared a GPU revalidation job that reruns the core SpHOR CIFAR10 to CIFAR100 artifacts under the stricter freeze and adds Mixup/label-smoothing representation-stage ablations.
+
+### [2026-06-13 23:46] - core_claim
+- Final verification found generated scheduler logs, trajectory files, and CUDA cache files tracked in git; these were removed from the index and ignored.
+- Made shell scripts resolve the workspace root from their own path instead of requiring `/home/user`.
+- Prepared a full end-to-end verification job through `scripts/reproduce.sh` so canonical, train-slice, and test-slice scores are refreshed for every official experiment/method entry.

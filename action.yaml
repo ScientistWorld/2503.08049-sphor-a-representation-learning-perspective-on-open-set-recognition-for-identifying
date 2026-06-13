@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Revalidate CIFAR10->CIFAR100 SpHOR after fixing Stage-2 frozen encoder BatchNorm behavior, then run Mixup/label-smoothing ablations."
+notes: "Final verification run: regenerate all official artifacts and refresh canonical/train/test scores after cleanup and the Stage-2 frozen-encoder fix."
