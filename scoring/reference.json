@@ -5,13 +5,13 @@
       "weight": 0.7,
       "primary_metric": "auroc",
       "metrics": {
-        "closed_set_acc": {"higher_is_better": true, "coefficient": 0.4},
-        "auroc": {"higher_is_better": true, "coefficient": 1.0},
-        "oscr": {"higher_is_better": true, "coefficient": 0.8},
-        "dtacc": {"higher_is_better": true, "coefficient": 0.4},
-        "as": {"higher_is_better": false, "coefficient": -0.25},
-        "ns": {"higher_is_better": true, "coefficient": 0.25},
-        "dispersion_deg": {"higher_is_better": true, "coefficient": 0.25}
+        "closed_set_acc": {"higher_is_better": true, "coefficient": 0.4, "description": "Known-class classification accuracy, used to catch methods that improve rejection by sacrificing recognition."},
+        "auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Open-set known-versus-unknown ranking quality from max-logit confidence."},
+        "oscr": {"higher_is_better": true, "coefficient": 0.8, "description": "Joint open-set classification and rejection quality across confidence thresholds."},
+        "dtacc": {"higher_is_better": true, "coefficient": 0.4, "description": "Best balanced known/unknown detection accuracy over confidence thresholds."},
+        "as": {"higher_is_better": false, "coefficient": -0.25, "description": "Average maximum angular similarity from unknown features to known features, penalizing unknowns close to known directions."},
+        "ns": {"higher_is_better": true, "coefficient": 0.25, "description": "Norm-based known-versus-unknown separability, checking whether feature magnitude supports rejection."},
+        "dispersion_deg": {"higher_is_better": true, "coefficient": 0.25, "description": "Average angular distance between known-class feature means, rewarding separated known-class geometry."}
       },
       "results": {
         "ce_baseline": {
@@ -36,13 +36,13 @@
       "weight": 0.3,
       "primary_metric": "auroc",
       "metrics": {
-        "closed_set_acc": {"higher_is_better": true, "coefficient": 0.4},
-        "auroc": {"higher_is_better": true, "coefficient": 1.0},
-        "oscr": {"higher_is_better": true, "coefficient": 0.8},
-        "dtacc": {"higher_is_better": true, "coefficient": 0.4},
-        "as": {"higher_is_better": false, "coefficient": -0.25},
-        "ns": {"higher_is_better": true, "coefficient": 0.25},
-        "dispersion_deg": {"higher_is_better": true, "coefficient": 0.25}
+        "closed_set_acc": {"higher_is_better": true, "coefficient": 0.4, "description": "Known-class classification accuracy, used to catch methods that improve rejection by sacrificing recognition."},
+        "auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Open-set known-versus-unknown ranking quality from max-logit confidence."},
+        "oscr": {"higher_is_better": true, "coefficient": 0.8, "description": "Joint open-set classification and rejection quality across confidence thresholds."},
+        "dtacc": {"higher_is_better": true, "coefficient": 0.4, "description": "Best balanced known/unknown detection accuracy over confidence thresholds."},
+        "as": {"higher_is_better": false, "coefficient": -0.25, "description": "Average maximum angular similarity from unknown features to known features, penalizing unknowns close to known directions."},
+        "ns": {"higher_is_better": true, "coefficient": 0.25, "description": "Norm-based known-versus-unknown separability, checking whether feature magnitude supports rejection."},
+        "dispersion_deg": {"higher_is_better": true, "coefficient": 0.25, "description": "Average angular distance between known-class feature means, rewarding separated known-class geometry."}
       },
       "results": {
         "ce_baseline": {
