@@ -1,6 +1,9 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+# This iteration writes files only — do NOT submit compute jobs.
+# Once you set action to 'done', STOP immediately.
+# Do NOT sleep, poll, or wait. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
 milestone: core_claim
-notes: "Core claim reproduced and validated on CIFAR10->CIFAR100. A CIFAR-10 holdout extension was attempted on two splits, including documented split 0,1,3,4,5,9, but did not beat CE in AUROC, so the final honest milestone remains core_claim."
+notes: ""
