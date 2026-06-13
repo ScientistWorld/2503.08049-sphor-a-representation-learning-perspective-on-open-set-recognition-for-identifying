@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run the CIFAR-10 holdout extension experiment for baseline, SpHOR, and no-orthogonality ablation; refresh scores with dispersion."
+notes: "Continuation audit fixed baseline/method separation; submit the CIFAR-10 holdout extension for baseline, full SpHOR, no-orthogonality ablation, and refreshed scoring."

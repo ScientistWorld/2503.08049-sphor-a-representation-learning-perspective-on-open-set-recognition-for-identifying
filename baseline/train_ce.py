@@ -14,7 +14,7 @@ from torch.utils.data import DataLoader
 from torchvision import transforms
 
 from data.cifar_osr import Cifar10ToCifar100OpenSet, CifarOpenSet, CifarOsrSplit
-from method.sphor_model import ClassifierHead, Cnn32Encoder
+from data.models import ClassifierHead, Cnn32Encoder
 
 
 def parse_args() -> argparse.Namespace:

@@ -15,8 +15,8 @@ from torch.utils.data import DataLoader
 from torchvision import transforms
 
 from data.cifar_osr import Cifar10ToCifar100OpenSet, CifarOpenSet, CifarOsrSplit
+from data.models import ClassifierHead
 from method.sphor_model import (
-    ClassifierHead,
     SphorNet,
     mixup_batch,
     orthogonality_regularizer,

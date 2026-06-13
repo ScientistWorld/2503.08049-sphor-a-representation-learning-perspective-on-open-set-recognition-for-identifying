@@ -20,7 +20,7 @@
   - SpHOR without the orthogonality regularizer: closed-set accuracy 90.90, AUROC 86.30, OSCR 81.54, DTACC 93.08, AS 0.780, NS 80.60.
   - Compared with full SpHOR, the regularizer modestly improves AUROC, OSCR, and NS in this scaled run, while DTACC/closed accuracy are within run noise.
 - This supports part of the paper's secondary analysis: the orthogonality ablation is represented by a runnable method variant and scored artifact. The broader Mixup/label-smoothing ablation remains future work.
-- Current submission prepares a second paper-backed legacy setting, `cifar10_holdout`, using the same SpHOR and baseline pipelines. The next job will generate those artifacts and re-score both experiments with the newly added `dispersion_deg` metric.
+- Continuation audit found that the prepared second paper-backed legacy setting, `cifar10_holdout`, has not produced artifacts or scores yet. The next job will generate those artifacts and re-score both experiments with the newly added `dispersion_deg` metric.
 
 ## Remaining
 
@@ -35,6 +35,7 @@
 - The ablation job's training/evaluation completed, but the first validator pass failed because `sphor_no_orthogonal` was missing from `reference.json`; the reference metadata now includes the paper-reported ablation AUROC/DTACC values.
 - Continuation audit found placeholder reference values for metrics not reported by the paper's CIFAR10 to CIFAR100 table. These were removed from `scoring/reference.json`; reproduced `scores.json` still reports the full local metric suite.
 - The login-node Python environment lacks NumPy, and Apptainer is not available on the login PATH, so refreshed evaluation with `dispersion_deg` is deferred to the submitted container job rather than installing packages locally.
+- Continuation audit found that the CE baseline imported the shared CNN-32 backbone from `method/`. This has been fixed by moving the method-agnostic encoder and classifier head to `data/models.py`; SpHOR-specific projection, label embeddings, and losses remain in `method/`.
 
 ## Deviations from Paper
 
