@@ -20,11 +20,16 @@
   - SpHOR without the orthogonality regularizer: closed-set accuracy 90.90, AUROC 86.30, OSCR 81.54, DTACC 93.08, AS 0.780, NS 80.60.
   - Compared with full SpHOR, the regularizer modestly improves AUROC, OSCR, and NS in this scaled run, while DTACC/closed accuracy are within run noise.
 - This supports part of the paper's secondary analysis: the orthogonality ablation is represented by a runnable method variant and scored artifact. The broader Mixup/label-smoothing ablation remains future work.
-- Continuation audit found that the prepared second paper-backed legacy setting, `cifar10_holdout`, has not produced artifacts or scores yet. The next job will generate those artifacts and re-score both experiments with the newly added `dispersion_deg` metric.
+- CIFAR-10 holdout extension job completed on the original fixed split:
+  - CE baseline: closed-set accuracy 91.33, AUROC 73.52, OSCR 70.16, DTACC 69.00, AS 0.916, NS 66.82, dispersion 76.57 degrees.
+  - SpHOR: closed-set accuracy 91.33, AUROC 71.89, OSCR 68.95, DTACC 68.90, AS 0.879, NS 64.54, dispersion 88.00 degrees.
+  - SpHOR without orthogonality: closed-set accuracy 91.17, AUROC 72.25, OSCR 68.81, DTACC 69.20, AS 0.880, NS 64.84, dispersion 88.22 degrees.
+- This holdout split does not support `core_claim_plus`: SpHOR improves feature angular separability and dispersion, but not AUROC/OSCR/NS relative to the CE baseline.
+- The next job retries the holdout extension on a documented CIFAR-10 OSR trial split with known classes `0,1,3,4,5,9` and unknown classes `2,6,7,8`.
 
 ## Remaining
 
-- Run the prepared `cifar10_holdout` extension job and compare against the paper's Legacy Benchmark A CIFAR-10 AUROC references.
+- Run the documented-split `cifar10_holdout` retry and compare against the paper's Legacy Benchmark A CIFAR-10 AUROC references.
 - Expand to more seeds for tighter confidence intervals.
 - Reproduce the paper's SSB fine-grained benchmarks if a larger compute budget and exact supplementary split details become available.
 
@@ -36,10 +41,11 @@
 - Continuation audit found placeholder reference values for metrics not reported by the paper's CIFAR10 to CIFAR100 table. These were removed from `scoring/reference.json`; reproduced `scores.json` still reports the full local metric suite.
 - The login-node Python environment lacks NumPy, and Apptainer is not available on the login PATH, so refreshed evaluation with `dispersion_deg` is deferred to the submitted container job rather than installing packages locally.
 - Continuation audit found that the CE baseline imported the shared CNN-32 backbone from `method/`. This has been fixed by moving the method-agnostic encoder and classifier head to `data/models.py`; SpHOR-specific projection, label embeddings, and losses remain in `method/`.
+- The first full CIFAR-10 holdout extension used a single arbitrary class partition and underperformed the CE baseline. Split selection matters for Legacy Benchmark A, which reports a five-split average; the next run uses a documented trial split from prior OSR literature.
 
 ## Deviations from Paper
 
 - Dataset/scale: the paper's primary SSB experiments use CUB, Stanford Cars, and FGVC-Aircraft with ResNet-50. This reproduction starts with a compact CIFAR-10 open-set split and CNN-32-scale backbone to validate the method within the available first-run budget.
 - Dataset/scale: after the smoke run, the next job uses the paper's legacy CIFAR10→CIFAR100 protocol shape: all CIFAR-10 classes are known and CIFAR-100 test samples are unknown.
-- Dataset/scale: the prepared extension adds the paper's legacy CIFAR-10 holdout protocol shape, using a fixed 6-known/4-unknown CIFAR-10 split rather than the paper's five-split average.
+- Dataset/scale: the holdout extension targets the paper's legacy CIFAR-10 holdout protocol shape. The paper reports a five-split average; this reproduction currently runs one documented 6-known/4-unknown trial at a time due to budget.
 - Protocol: the exact supplementary hyperparameters were unavailable in the provided paper conversion, so the implementation uses standard AdamW settings while preserving SpHOR's algorithmic computation.

@@ -35,6 +35,23 @@ class CifarOsrSplit:
         return {c: i for i, c in enumerate(self.known_classes)}
 
 
+def parse_known_classes(raw: str | None) -> CifarOsrSplit:
+    """Build a CIFAR-10 OSR split from a comma-separated known-class list."""
+
+    if raw is None or raw == "":
+        return CifarOsrSplit()
+    known = tuple(int(part.strip()) for part in raw.split(",") if part.strip())
+    if len(set(known)) != len(known):
+        raise ValueError(f"Duplicate class in known-class split: {raw}")
+    invalid = [cls for cls in known if cls < 0 or cls > 9]
+    if invalid:
+        raise ValueError(f"CIFAR-10 classes must be in [0, 9], got: {invalid}")
+    if not 1 <= len(known) <= 9:
+        raise ValueError("Open-set split must leave at least one known and one unknown CIFAR-10 class")
+    unknown = tuple(cls for cls in range(10) if cls not in known)
+    return CifarOsrSplit(known_classes=known, unknown_classes=unknown)
+
+
 def ensure_cifar_extracted(root: Path = CIFAR_ROOT, archive: Path = CIFAR_ARCHIVE) -> None:
     if root.exists():
         return

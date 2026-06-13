@@ -8,4 +8,4 @@ The same experiment also includes a scored ablation artifact. It keeps the train
 
 ## cifar10_holdout
 
-This experiment adds a second legacy setting using CIFAR-10 only: train on a fixed subset of known classes and evaluate against held-out CIFAR-10 classes. It is intended to show whether the same open-set benefit appears when the unknowns come from the same dataset rather than CIFAR-100.
+This experiment adds a second legacy setting using CIFAR-10 only: train on a scripted subset of known classes and evaluate against held-out CIFAR-10 classes. It is intended to show whether the same open-set benefit appears when the unknowns come from the same dataset rather than CIFAR-100. The paper reports this benchmark as a five-split average; this compact gym records the explicit split used by the reproduction scripts.

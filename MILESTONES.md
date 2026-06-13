@@ -13,3 +13,8 @@
 - Continuation audit found no scored `cifar10_holdout` artifacts yet, so the extension remains unverified and the milestone stays at `core_claim`.
 - Moved the shared CNN-32 encoder and classifier head out of `method/` into `data/models.py` so the baseline no longer imports from the paper-method package.
 - Prepared a GPU job to run the CIFAR-10 holdout baseline, full SpHOR, no-orthogonality ablation, and refreshed evaluation.
+
+### [2026-06-13 22:43] - core_claim
+- CIFAR-10 holdout extension job completed and validated structurally, but the fixed split did not reproduce the paper's benefit: CE baseline AUROC 73.52, SpHOR AUROC 71.89, no-orthogonality AUROC 72.25.
+- Kept the milestone at `core_claim` because the additional setting does not support SpHOR over the baseline.
+- Added configurable CIFAR-10 known-class splits and prepared a retry on a documented OSR trial split rather than the arbitrary default split.

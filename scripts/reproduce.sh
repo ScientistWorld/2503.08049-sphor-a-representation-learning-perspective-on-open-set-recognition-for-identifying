@@ -19,6 +19,7 @@ set -euo pipefail
 cd /home/user
 
 COMMON=(--batch-size 256 --num-workers 2 --max-train-per-class 5000 --max-test-per-class 100)
+HOLDOUT_KNOWN_CLASSES=0,1,3,4,5,9
 
 bash scripts/baseline.sh \
   --output-dir outputs/ce_cifar10_osr \
@@ -46,6 +47,7 @@ python -m method.train_sphor \
 bash scripts/baseline.sh \
   --output-dir outputs/ce_cifar10_holdout \
   --dataset cifar10_holdout \
+  --known-classes "$HOLDOUT_KNOWN_CLASSES" \
   --epochs 80 \
   "${COMMON[@]}"
 
@@ -53,6 +55,7 @@ bash scripts/method.sh \
   --output-dir outputs/sphor_cifar10_holdout \
   --method-name sphor \
   --dataset cifar10_holdout \
+  --known-classes "$HOLDOUT_KNOWN_CLASSES" \
   --stage1-epochs 80 \
   --stage2-epochs 25 \
   "${COMMON[@]}"
@@ -61,6 +64,7 @@ python -m method.train_sphor \
   --output-dir outputs/sphor_no_orthogonal_cifar10_holdout \
   --method-name sphor_no_orthogonal \
   --dataset cifar10_holdout \
+  --known-classes "$HOLDOUT_KNOWN_CLASSES" \
   --stage1-epochs 80 \
   --stage2-epochs 25 \
   "${COMMON[@]}" \

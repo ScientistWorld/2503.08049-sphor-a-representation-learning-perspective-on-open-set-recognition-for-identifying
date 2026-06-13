@@ -14,7 +14,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 from torchvision import transforms
 
-from data.cifar_osr import Cifar10ToCifar100OpenSet, CifarOpenSet, CifarOsrSplit
+from data.cifar_osr import Cifar10ToCifar100OpenSet, CifarOpenSet, parse_known_classes
 from data.models import ClassifierHead
 from method.sphor_model import (
     SphorNet,
@@ -38,6 +38,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--label-smoothing", type=float, default=0.1)
     parser.add_argument("--max-train-per-class", type=int, default=1000)
     parser.add_argument("--max-test-per-class", type=int, default=500)
+    parser.add_argument(
+        "--known-classes",
+        default=None,
+        help="Comma-separated CIFAR-10 known classes for cifar10_holdout; unknowns are the complement.",
+    )
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--num-workers", type=int, default=2)
     parser.add_argument("--no-orthogonal", action="store_true")
@@ -178,6 +183,7 @@ def save_artifacts(
         original_labels=original.numpy(),
         experiment=np.asarray(experiment, dtype=object),
         method=np.asarray(args.method_name, dtype=object),
+        known_classes=np.asarray(args.known_classes or "default", dtype=object),
     )
     torch.save(
         {
@@ -206,20 +212,23 @@ def main() -> None:
         )
         args.num_classes = Cifar10ToCifar100OpenSet.num_known_classes
     else:
+        osr_split = parse_known_classes(args.known_classes)
         train_data = CifarOpenSet(
             "train",
+            osr_split=osr_split,
             train_known_only=True,
             transform=make_transforms(train=True),
             max_per_class=args.max_train_per_class,
         )
         test_data = CifarOpenSet(
             "test",
+            osr_split=osr_split,
             train_known_only=False,
             include_unknown=True,
             transform=make_transforms(train=False),
             max_per_class=args.max_test_per_class,
         )
-        args.num_classes = len(CifarOsrSplit().known_classes)
+        args.num_classes = len(osr_split.known_classes)
 
     train_loader = DataLoader(train_data, batch_size=args.batch_size, shuffle=True, num_workers=args.num_workers, pin_memory=True)
     eval_train_loader = DataLoader(train_data, batch_size=args.batch_size, shuffle=True, num_workers=args.num_workers, pin_memory=True)

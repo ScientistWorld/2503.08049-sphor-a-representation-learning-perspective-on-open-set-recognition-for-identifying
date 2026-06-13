@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import random
 from pathlib import Path
 
@@ -13,7 +14,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 from torchvision import transforms
 
-from data.cifar_osr import Cifar10ToCifar100OpenSet, CifarOpenSet, CifarOsrSplit
+from data.cifar_osr import Cifar10ToCifar100OpenSet, CifarOpenSet, parse_known_classes
 from data.models import ClassifierHead, Cnn32Encoder
 
 
@@ -26,6 +27,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--max-train-per-class", type=int, default=1000)
     parser.add_argument("--max-test-per-class", type=int, default=500)
+    parser.add_argument(
+        "--known-classes",
+        default=None,
+        help="Comma-separated CIFAR-10 known classes for cifar10_holdout; unknowns are the complement.",
+    )
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--num-workers", type=int, default=2)
     return parser.parse_args()
@@ -47,7 +53,15 @@ def make_transforms(train: bool):
 
 
 @torch.no_grad()
-def save_artifacts(encoder, classifier, loader, output_dir: Path, device: torch.device, dataset: str) -> None:
+def save_artifacts(
+    encoder,
+    classifier,
+    loader,
+    output_dir: Path,
+    device: torch.device,
+    dataset: str,
+    known_classes: str | None,
+) -> None:
     encoder.eval()
     classifier.eval()
     features, logits, labels, known, original = [], [], [], [], []
@@ -70,6 +84,7 @@ def save_artifacts(encoder, classifier, loader, output_dir: Path, device: torch.
         original_labels=torch.cat(original).numpy(),
         experiment=np.asarray(experiment, dtype=object),
         method=np.asarray("ce_baseline", dtype=object),
+        known_classes=np.asarray(known_classes or "default", dtype=object),
     )
 
 
@@ -86,9 +101,22 @@ def main() -> None:
         )
         num_classes = Cifar10ToCifar100OpenSet.num_known_classes
     else:
-        train_data = CifarOpenSet("train", train_known_only=True, transform=make_transforms(True), max_per_class=args.max_train_per_class)
-        test_data = CifarOpenSet("test", include_unknown=True, transform=make_transforms(False), max_per_class=args.max_test_per_class)
-        num_classes = len(CifarOsrSplit().known_classes)
+        osr_split = parse_known_classes(args.known_classes)
+        train_data = CifarOpenSet(
+            "train",
+            osr_split=osr_split,
+            train_known_only=True,
+            transform=make_transforms(True),
+            max_per_class=args.max_train_per_class,
+        )
+        test_data = CifarOpenSet(
+            "test",
+            osr_split=osr_split,
+            include_unknown=True,
+            transform=make_transforms(False),
+            max_per_class=args.max_test_per_class,
+        )
+        num_classes = len(osr_split.known_classes)
     train_loader = DataLoader(train_data, batch_size=args.batch_size, shuffle=True, num_workers=args.num_workers, pin_memory=True)
     test_loader = DataLoader(test_data, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers, pin_memory=True)
     encoder = Cnn32Encoder().to(device)
@@ -111,7 +139,9 @@ def main() -> None:
             total += float(loss.detach()) * images.shape[0]
         scheduler.step()
         print(f"baseline epoch={epoch + 1}/{args.epochs} loss={total / len(train_data):.4f}", flush=True)
-    save_artifacts(encoder, classifier, test_loader, Path(args.output_dir), device, args.dataset)
+    output_dir = Path(args.output_dir)
+    save_artifacts(encoder, classifier, test_loader, output_dir, device, args.dataset, args.known_classes)
+    (output_dir / "run_config.json").write_text(json.dumps(vars(args), indent=2) + "\n")
 
 
 if __name__ == "__main__":
