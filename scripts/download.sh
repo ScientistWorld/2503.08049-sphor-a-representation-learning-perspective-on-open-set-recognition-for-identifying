@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0.17 GB
-# Estimated disk usage after extraction: 0.34 GB
+# Estimated total download size: 0.33 GB
+# Estimated disk usage after extraction: 0.68 GB
 #
 set -e
 
@@ -25,4 +25,13 @@ fi
 
 if [ ! -d data/downloads/cifar-10-batches-py ]; then
   tar -xzf data/downloads/cifar-10-python.tar.gz -C data/downloads
+fi
+
+if [ ! -e data/downloads/cifar-100-python.tar.gz ]; then
+  wget -O data/downloads/cifar-100-python.tar.gz \
+    https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz
+fi
+
+if [ ! -d data/downloads/cifar-100-python ]; then
+  tar -xzf data/downloads/cifar-100-python.tar.gz -C data/downloads
 fi

@@ -14,7 +14,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 from torchvision import transforms
 
-from data.cifar_osr import CifarOpenSet, CifarOsrSplit
+from data.cifar_osr import Cifar10ToCifar100OpenSet, CifarOpenSet, CifarOsrSplit
 from method.sphor_model import (
     ClassifierHead,
     SphorNet,
@@ -28,6 +28,7 @@ from method.sphor_model import (
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", default="outputs/sphor_cifar10_osr")
+    parser.add_argument("--dataset", choices=["cifar10_cifar100", "cifar10_holdout"], default="cifar10_cifar100")
     parser.add_argument("--stage1-epochs", type=int, default=20)
     parser.add_argument("--stage2-epochs", type=int, default=8)
     parser.add_argument("--batch-size", type=int, default=256)
@@ -37,6 +38,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-train-per-class", type=int, default=1000)
     parser.add_argument("--max-test-per-class", type=int, default=500)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--num-workers", type=int, default=2)
     parser.add_argument("--no-orthogonal", action="store_true")
     parser.add_argument("--no-mixup", action="store_true")
     return parser.parse_args()
@@ -71,7 +73,8 @@ def make_transforms(train: bool):
 def train_stage_one(model: SphorNet, loader: DataLoader, args: argparse.Namespace, device: torch.device) -> None:
     model.train()
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
-    num_classes = len(CifarOsrSplit().known_classes)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(args.stage1_epochs, 1))
+    num_classes = args.num_classes
     for epoch in range(args.stage1_epochs):
         total = 0.0
         for images, labels, is_known, _ in loader:
@@ -97,6 +100,7 @@ def train_stage_one(model: SphorNet, loader: DataLoader, args: argparse.Namespac
             loss.backward()
             opt.step()
             total += float(loss.detach()) * all_images.shape[0]
+        scheduler.step()
         print(f"stage1 epoch={epoch + 1}/{args.stage1_epochs} loss={total / max(len(loader.dataset), 1):.4f}", flush=True)
 
 
@@ -121,8 +125,9 @@ def extract_features(model: SphorNet, loader: DataLoader, device: torch.device):
 def train_stage_two(model: SphorNet, loader: DataLoader, args: argparse.Namespace, device: torch.device) -> ClassifierHead:
     for p in model.encoder.parameters():
         p.requires_grad_(False)
-    classifier = ClassifierHead(feature_dim=128, num_classes=len(CifarOsrSplit().known_classes)).to(device)
+    classifier = ClassifierHead(feature_dim=128, num_classes=args.num_classes).to(device)
     opt = torch.optim.AdamW(classifier.parameters(), lr=args.lr, weight_decay=1e-4)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(args.stage2_epochs, 1))
     ce = nn.CrossEntropyLoss()
     for epoch in range(args.stage2_epochs):
         classifier.train()
@@ -139,6 +144,7 @@ def train_stage_two(model: SphorNet, loader: DataLoader, args: argparse.Namespac
             loss.backward()
             opt.step()
             total += float(loss.detach()) * max(int(is_known.sum()), 1)
+        scheduler.step()
         print(f"stage2 epoch={epoch + 1}/{args.stage2_epochs} loss={total / max(len(loader.dataset), 1):.4f}", flush=True)
     return classifier
 
@@ -180,23 +186,34 @@ def main() -> None:
     args = parse_args()
     set_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    train_data = CifarOpenSet(
-        "train",
-        train_known_only=True,
-        transform=make_transforms(train=True),
-        max_per_class=args.max_train_per_class,
-    )
-    test_data = CifarOpenSet(
-        "test",
-        train_known_only=False,
-        include_unknown=True,
-        transform=make_transforms(train=False),
-        max_per_class=args.max_test_per_class,
-    )
-    train_loader = DataLoader(train_data, batch_size=args.batch_size, shuffle=True, num_workers=4, pin_memory=True)
-    eval_train_loader = DataLoader(train_data, batch_size=args.batch_size, shuffle=True, num_workers=4, pin_memory=True)
-    test_loader = DataLoader(test_data, batch_size=args.batch_size, shuffle=False, num_workers=4, pin_memory=True)
-    model = SphorNet(num_classes=len(CifarOsrSplit().known_classes)).to(device)
+    if args.dataset == "cifar10_cifar100":
+        train_data = Cifar10ToCifar100OpenSet(
+            "train", transform=make_transforms(train=True), include_unknown=False, max_per_class=args.max_train_per_class
+        )
+        test_data = Cifar10ToCifar100OpenSet(
+            "test", transform=make_transforms(train=False), include_unknown=True, max_per_class=args.max_test_per_class
+        )
+        args.num_classes = Cifar10ToCifar100OpenSet.num_known_classes
+    else:
+        train_data = CifarOpenSet(
+            "train",
+            train_known_only=True,
+            transform=make_transforms(train=True),
+            max_per_class=args.max_train_per_class,
+        )
+        test_data = CifarOpenSet(
+            "test",
+            train_known_only=False,
+            include_unknown=True,
+            transform=make_transforms(train=False),
+            max_per_class=args.max_test_per_class,
+        )
+        args.num_classes = len(CifarOsrSplit().known_classes)
+
+    train_loader = DataLoader(train_data, batch_size=args.batch_size, shuffle=True, num_workers=args.num_workers, pin_memory=True)
+    eval_train_loader = DataLoader(train_data, batch_size=args.batch_size, shuffle=True, num_workers=args.num_workers, pin_memory=True)
+    test_loader = DataLoader(test_data, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers, pin_memory=True)
+    model = SphorNet(num_classes=args.num_classes).to(device)
     train_stage_one(model, train_loader, args, device)
     classifier = train_stage_two(model, eval_train_loader, args, device)
     save_artifacts(model, classifier, test_loader, Path(args.output_dir), device, args)

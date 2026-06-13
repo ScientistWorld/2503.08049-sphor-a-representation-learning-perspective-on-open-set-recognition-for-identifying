@@ -21,6 +21,8 @@ KNOWN_CLASSES = (0, 1, 2, 3, 4, 5)
 UNKNOWN_CLASSES = (6, 7, 8, 9)
 CIFAR_ARCHIVE = Path("data/downloads/cifar-10-python.tar.gz")
 CIFAR_ROOT = Path("data/downloads/cifar-10-batches-py")
+CIFAR100_ARCHIVE = Path("data/downloads/cifar-100-python.tar.gz")
+CIFAR100_ROOT = Path("data/downloads/cifar-100-python")
 
 
 @dataclass(frozen=True)
@@ -34,6 +36,17 @@ class CifarOsrSplit:
 
 
 def ensure_cifar_extracted(root: Path = CIFAR_ROOT, archive: Path = CIFAR_ARCHIVE) -> None:
+    if root.exists():
+        return
+    if not archive.exists():
+        raise FileNotFoundError(
+            f"Missing {archive}. Run scripts/download.sh on a machine with internet first."
+        )
+    with tarfile.open(archive, "r:gz") as tar:
+        tar.extractall(path=archive.parent)
+
+
+def ensure_cifar100_extracted(root: Path = CIFAR100_ROOT, archive: Path = CIFAR100_ARCHIVE) -> None:
     if root.exists():
         return
     if not archive.exists():
@@ -64,6 +77,17 @@ def load_cifar10(split: str) -> tuple[np.ndarray, np.ndarray]:
     if split == "test":
         return _load_batch(CIFAR_ROOT / "test_batch")
     raise ValueError(f"Unknown split: {split}")
+
+
+def load_cifar100(split: str) -> tuple[np.ndarray, np.ndarray]:
+    ensure_cifar100_extracted()
+    if split not in {"train", "test"}:
+        raise ValueError(f"Unknown split: {split}")
+    with (CIFAR100_ROOT / split).open("rb") as f:
+        obj = pickle.load(f, encoding="latin1")
+    data = obj["data"].reshape(-1, 3, 32, 32).transpose(0, 2, 3, 1)
+    labels = np.asarray(obj["fine_labels"], dtype=np.int64)
+    return data, labels
 
 
 class CifarOpenSet(Dataset):
@@ -101,6 +125,62 @@ class CifarOpenSet(Dataset):
         class_to_index = self.osr_split.class_to_index
         self.is_known = np.asarray([int(y in class_to_index) for y in self.original_labels], dtype=np.int64)
         self.labels = np.asarray([class_to_index.get(int(y), -1) for y in self.original_labels], dtype=np.int64)
+
+    def __len__(self) -> int:
+        return int(self.labels.shape[0])
+
+    def __getitem__(self, index: int):
+        image = Image.fromarray(self.images[index])
+        if self.transform is not None:
+            image = self.transform(image)
+        return image, int(self.labels[index]), int(self.is_known[index]), int(self.original_labels[index])
+
+
+class Cifar10ToCifar100OpenSet(Dataset):
+    """Legacy benchmark B shape: CIFAR-10 known classes, CIFAR-100 unknowns."""
+
+    num_known_classes = 10
+
+    def __init__(
+        self,
+        split: str,
+        transform=None,
+        include_unknown: bool = True,
+        max_per_class: int | None = None,
+    ) -> None:
+        self.transform = transform
+        cifar10_images, cifar10_labels = load_cifar10(split)
+        known_indices: list[int] = []
+        for cls in range(self.num_known_classes):
+            idx = np.flatnonzero(cifar10_labels == cls)
+            if max_per_class is not None:
+                idx = idx[:max_per_class]
+            known_indices.extend(idx.tolist())
+        known_indices = sorted(known_indices)
+
+        images = [cifar10_images[known_indices]]
+        labels = [cifar10_labels[known_indices]]
+        is_known = [np.ones(len(known_indices), dtype=np.int64)]
+        original = [cifar10_labels[known_indices]]
+
+        if split == "test" and include_unknown:
+            cifar100_images, cifar100_labels = load_cifar100("test")
+            unknown_indices: list[int] = []
+            for cls in range(100):
+                idx = np.flatnonzero(cifar100_labels == cls)
+                if max_per_class is not None:
+                    idx = idx[:max_per_class]
+                unknown_indices.extend(idx.tolist())
+            unknown_indices = sorted(unknown_indices)
+            images.append(cifar100_images[unknown_indices])
+            labels.append(np.full(len(unknown_indices), -1, dtype=np.int64))
+            is_known.append(np.zeros(len(unknown_indices), dtype=np.int64))
+            original.append(cifar100_labels[unknown_indices])
+
+        self.images = np.concatenate(images)
+        self.labels = np.concatenate(labels).astype(np.int64)
+        self.is_known = np.concatenate(is_known).astype(np.int64)
+        self.original_labels = np.concatenate(original).astype(np.int64)
 
     def __len__(self) -> int:
         return int(self.labels.shape[0])
