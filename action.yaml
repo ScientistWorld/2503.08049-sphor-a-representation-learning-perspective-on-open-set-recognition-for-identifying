@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: none
-notes: "Implemented reusable method-independent evaluation layer for OSR artifacts; no compute job submitted."
+notes: "Run the first GPU smoke job: train CE baseline and scaled SpHOR on CIFAR-10 OSR, evaluate artifacts, and compare scores."
