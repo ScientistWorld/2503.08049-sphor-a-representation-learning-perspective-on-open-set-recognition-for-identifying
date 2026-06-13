@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Run the first GPU smoke job: train CE baseline and scaled SpHOR on CIFAR-10 OSR, evaluate artifacts, and compare scores."
+test: false
+milestone: method_runs
+notes: "Run fuller CIFAR10-to-CIFAR100 legacy OSR experiment with full CIFAR-10 known training data, CE baseline, SpHOR, artifact evaluation, and validator comparison."
