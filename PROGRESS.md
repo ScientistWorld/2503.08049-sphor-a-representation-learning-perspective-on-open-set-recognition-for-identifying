@@ -31,6 +31,7 @@
 - The paper states exact hyperparameters and SSB splits are in supplementary material, but the provided markdown does not include them.
 - No public SpHOR code release was found in the paper text or a quick web search.
 - The ablation job's training/evaluation completed, but the first validator pass failed because `sphor_no_orthogonal` was missing from `reference.json`; the reference metadata now includes the paper-reported ablation AUROC/DTACC values.
+- Continuation audit found placeholder reference values for metrics not reported by the paper's CIFAR10 to CIFAR100 table. These were removed from `scoring/reference.json`; reproduced `scores.json` still reports the full local metric suite.
 
 ## Deviations from Paper
 

@@ -20,4 +20,9 @@ cd /home/user
 
 bash scripts/baseline.sh
 bash scripts/method.sh
+python -m method.train_sphor \
+  --output-dir outputs/sphor_no_orthogonal_cifar10_osr \
+  --method-name sphor_no_orthogonal \
+  --dataset cifar10_cifar100 \
+  --no-orthogonal
 bash scripts/evaluate.sh outputs

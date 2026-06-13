@@ -137,6 +137,8 @@ def train_stage_two(model: SphorNet, loader: DataLoader, args: argparse.Namespac
             images = images.to(device)
             labels = labels.to(device)
             is_known = is_known.bool().to(device)
+            if not bool(is_known.any()):
+                continue
             with torch.no_grad():
                 features = model.encoder(images[is_known])
             logits = classifier(features)

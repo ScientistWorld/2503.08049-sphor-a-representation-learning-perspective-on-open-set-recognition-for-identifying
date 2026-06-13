@@ -15,21 +15,13 @@
       "results": {
         "ce_baseline": {
           "type": "baseline",
-          "closed_set_acc": 79.8,
           "auroc": 86.3,
-          "oscr": 65.0,
-          "dtacc": 79.8,
-          "as": 0.78,
-          "ns": 70.0
+          "dtacc": 79.8
         },
         "sphor": {
           "type": "proposed",
-          "closed_set_acc": 86.4,
           "auroc": 93.2,
-          "oscr": 75.0,
-          "dtacc": 86.4,
-          "as": 0.72,
-          "ns": 84.0
+          "dtacc": 86.4
         },
         "sphor_no_orthogonal": {
           "type": "proposed",
