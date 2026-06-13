@@ -23,4 +23,4 @@
 - The ablation validates a secondary paper component while preserving the core claim environment.
 
 ## Stop Justification
-- Stopping at `secondary_claims`: the core SpHOR method, CE baseline, and orthogonality ablation run end to end with reusable artifact evaluation. Remaining paper coverage would require larger fine-grained SSB runs and supplementary split details not available in the provided paper conversion.
+- Completed at milestone `secondary_claims`.
