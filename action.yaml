@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Held-out unknown-category split; 42 train metrics and 42 test metrics populated with no nulls; CIFAR10-OSR AUROC train/test gaps <=0.99, CIFAR10-holdout test AUROC is 2.9-5.2 points higher than train but same-scale; no byte-identical split or saturation caveats."
+milestone: core_claim
+notes: "Core claim supported on CIFAR10->CIFAR100: SpHOR beats CE on AUROC 86.71 vs 83.15, OSCR 81.66 vs 77.62, closed-set acc 90.80 vs 89.30, DTACC 93.04 vs 92.05, and feature separation; train/test split scores also populated with 42 metrics per slice and no nulls."
