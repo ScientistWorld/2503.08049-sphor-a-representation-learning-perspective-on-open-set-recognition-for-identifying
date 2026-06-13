@@ -47,7 +47,7 @@ def make_transforms(train: bool):
 
 
 @torch.no_grad()
-def save_artifacts(encoder, classifier, loader, output_dir: Path, device: torch.device) -> None:
+def save_artifacts(encoder, classifier, loader, output_dir: Path, device: torch.device, dataset: str) -> None:
     encoder.eval()
     classifier.eval()
     features, logits, labels, known, original = [], [], [], [], []
@@ -60,6 +60,7 @@ def save_artifacts(encoder, classifier, loader, output_dir: Path, device: torch.
         known.append(is_known)
         original.append(original_y)
     output_dir.mkdir(parents=True, exist_ok=True)
+    experiment = "cifar10_osr" if dataset == "cifar10_cifar100" else "cifar10_holdout"
     np.savez(
         output_dir / "cifar10_osr_ce_baseline.npz",
         logits=torch.cat(logits).numpy(),
@@ -67,7 +68,7 @@ def save_artifacts(encoder, classifier, loader, output_dir: Path, device: torch.
         is_known=torch.cat(known).numpy(),
         features=torch.cat(features).numpy(),
         original_labels=torch.cat(original).numpy(),
-        experiment=np.asarray("cifar10_osr", dtype=object),
+        experiment=np.asarray(experiment, dtype=object),
         method=np.asarray("ce_baseline", dtype=object),
     )
 
@@ -110,7 +111,7 @@ def main() -> None:
             total += float(loss.detach()) * images.shape[0]
         scheduler.step()
         print(f"baseline epoch={epoch + 1}/{args.epochs} loss={total / len(train_data):.4f}", flush=True)
-    save_artifacts(encoder, classifier, test_loader, Path(args.output_dir), device)
+    save_artifacts(encoder, classifier, test_loader, Path(args.output_dir), device, args.dataset)
 
 
 if __name__ == "__main__":

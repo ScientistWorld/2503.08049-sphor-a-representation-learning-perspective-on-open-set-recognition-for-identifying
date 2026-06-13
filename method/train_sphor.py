@@ -168,6 +168,7 @@ def save_artifacts(
     for chunk in features.split(1024):
         logits.append(classifier(chunk.to(device)).cpu())
     output_dir.mkdir(parents=True, exist_ok=True)
+    experiment = "cifar10_osr" if args.dataset == "cifar10_cifar100" else "cifar10_holdout"
     np.savez(
         output_dir / "cifar10_osr_sphor.npz",
         logits=torch.cat(logits).numpy(),
@@ -175,11 +176,18 @@ def save_artifacts(
         is_known=known.numpy(),
         features=features.numpy(),
         original_labels=original.numpy(),
-        experiment=np.asarray("cifar10_osr", dtype=object),
+        experiment=np.asarray(experiment, dtype=object),
         method=np.asarray(args.method_name, dtype=object),
     )
     torch.save(
-        {"encoder": model.encoder.state_dict(), "classifier": classifier.state_dict(), "args": vars(args)},
+        {
+            "encoder": model.encoder.state_dict(),
+            "projector": model.projector.state_dict(),
+            "label_embeddings": model.label_embeddings.detach().cpu(),
+            "normalized_label_embeddings": model.normalized_label_embeddings().detach().cpu(),
+            "classifier": classifier.state_dict(),
+            "args": vars(args),
+        },
         output_dir / "checkpoint.pt",
     )
     (output_dir / "run_config.json").write_text(json.dumps(vars(args), indent=2) + "\n")

@@ -42,6 +42,7 @@ def compute_metrics(
     dtacc = float(_detection_accuracy(known, confidence) * 100.0)
     angular_sep = float(_angular_separability(features, known))
     norm_sep = float(roc_auc_score(known.astype(np.int32), np.linalg.norm(features, axis=1)) * 100.0)
+    dispersion = float(_class_dispersion(features, labels, known))
 
     return {
         "closed_set_acc": closed_set_acc,
@@ -50,6 +51,7 @@ def compute_metrics(
         "dtacc": dtacc,
         "as": angular_sep,
         "ns": norm_sep,
+        "dispersion_deg": dispersion,
     }
 
 
@@ -87,3 +89,24 @@ def _angular_separability(features: np.ndarray, known: np.ndarray) -> float:
     unknown_features = normalized[~known]
     max_unknown_to_known = unknown_features @ known_features.T
     return float(max_unknown_to_known.max(axis=1).mean())
+
+
+def _class_dispersion(features: np.ndarray, labels: np.ndarray, known: np.ndarray) -> float:
+    """Average angular distance in degrees between known-class mean features."""
+
+    means = []
+    for label in sorted(set(labels[known].tolist())):
+        class_features = features[known & (labels == label)]
+        if len(class_features) == 0:
+            continue
+        mean = class_features.mean(axis=0)
+        norm = np.linalg.norm(mean)
+        if norm > 1e-12:
+            means.append(mean / norm)
+    if len(means) < 2:
+        return float("nan")
+
+    means_arr = np.stack(means)
+    cosines = np.clip(means_arr @ means_arr.T, -1.0, 1.0)
+    mask = ~np.eye(cosines.shape[0], dtype=bool)
+    return float(np.degrees(np.arccos(cosines[mask])).mean())

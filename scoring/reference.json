@@ -1,8 +1,8 @@
 {
   "experiments": {
     "cifar10_osr": {
-      "description": "Legacy-style CIFAR-10 open-set recognition with known classes versus held-out unknown classes. Paper reference is Legacy Benchmark B, CIFAR10 to CIFAR100, CNN-32 backbone.",
-      "weight": 1.0,
+      "description": "Legacy Benchmark B: CIFAR-10 known classes versus CIFAR-100 unknown classes with a CNN-32 backbone.",
+      "weight": 0.7,
       "primary_metric": "auroc",
       "metrics": {
         "closed_set_acc": {"higher_is_better": true, "coefficient": 0.4},
@@ -10,7 +10,8 @@
         "oscr": {"higher_is_better": true, "coefficient": 0.8},
         "dtacc": {"higher_is_better": true, "coefficient": 0.4},
         "as": {"higher_is_better": false, "coefficient": -0.25},
-        "ns": {"higher_is_better": true, "coefficient": 0.25}
+        "ns": {"higher_is_better": true, "coefficient": 0.25},
+        "dispersion_deg": {"higher_is_better": true, "coefficient": 0.25}
       },
       "results": {
         "ce_baseline": {
@@ -27,6 +28,34 @@
           "type": "proposed",
           "auroc": 92.8,
           "dtacc": 86.7
+        }
+      }
+    },
+    "cifar10_holdout": {
+      "description": "Legacy Benchmark A: CIFAR-10 open-set recognition averaged over known/unknown class splits with a CNN-32 backbone.",
+      "weight": 0.3,
+      "primary_metric": "auroc",
+      "metrics": {
+        "closed_set_acc": {"higher_is_better": true, "coefficient": 0.4},
+        "auroc": {"higher_is_better": true, "coefficient": 1.0},
+        "oscr": {"higher_is_better": true, "coefficient": 0.8},
+        "dtacc": {"higher_is_better": true, "coefficient": 0.4},
+        "as": {"higher_is_better": false, "coefficient": -0.25},
+        "ns": {"higher_is_better": true, "coefficient": 0.25},
+        "dispersion_deg": {"higher_is_better": true, "coefficient": 0.25}
+      },
+      "results": {
+        "ce_baseline": {
+          "type": "baseline",
+          "auroc": 93.6
+        },
+        "sphor": {
+          "type": "proposed",
+          "auroc": 94.5
+        },
+        "sphor_no_orthogonal": {
+          "type": "proposed",
+          "auroc": 94.2
         }
       }
     }

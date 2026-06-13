@@ -9,37 +9,40 @@
 # Make sure all data, code, and dependencies are already in the
 # workspace or baked into the container before submitting.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
+# Extension job: add the paper's legacy CIFAR-10 holdout setting. Existing
+# CIFAR10->CIFAR100 artifacts remain under outputs/ and are re-scored below.
 bash scripts/baseline.sh \
-  --dataset cifar10_cifar100 \
-  --epochs 20 \
-  --max-train-per-class 1000 \
-  --max-test-per-class 500 \
+  --output-dir outputs/ce_cifar10_holdout \
+  --dataset cifar10_holdout \
+  --epochs 80 \
+  --max-train-per-class 5000 \
+  --max-test-per-class 100 \
   --batch-size 256 \
   --num-workers 2
 
 python -m method.train_sphor \
-  --output-dir outputs/sphor_cifar10_osr \
+  --output-dir outputs/sphor_cifar10_holdout \
   --method-name sphor \
-  --dataset cifar10_cifar100 \
-  --stage1-epochs 20 \
-  --stage2-epochs 8 \
-  --max-train-per-class 1000 \
-  --max-test-per-class 500 \
+  --dataset cifar10_holdout \
+  --stage1-epochs 80 \
+  --stage2-epochs 25 \
+  --max-train-per-class 5000 \
+  --max-test-per-class 100 \
   --batch-size 256 \
   --num-workers 2
 
 python -m method.train_sphor \
-  --output-dir outputs/sphor_no_orthogonal_cifar10_osr \
+  --output-dir outputs/sphor_no_orthogonal_cifar10_holdout \
   --method-name sphor_no_orthogonal \
-  --dataset cifar10_cifar100 \
-  --stage1-epochs 20 \
-  --stage2-epochs 8 \
-  --max-train-per-class 1000 \
-  --max-test-per-class 500 \
+  --dataset cifar10_holdout \
+  --stage1-epochs 80 \
+  --stage2-epochs 25 \
+  --max-train-per-class 5000 \
+  --max-test-per-class 100 \
   --batch-size 256 \
   --num-workers 2 \
   --no-orthogonal

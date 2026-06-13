@@ -14,15 +14,56 @@
 # You do not need to run this, but keep this in good shape
 # so other agents can easily run a full loop of reproduction and get the paper's numbers.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-bash scripts/baseline.sh
-bash scripts/method.sh
+COMMON=(--batch-size 256 --num-workers 2 --max-train-per-class 5000 --max-test-per-class 100)
+
+bash scripts/baseline.sh \
+  --output-dir outputs/ce_cifar10_osr \
+  --dataset cifar10_cifar100 \
+  --epochs 80 \
+  "${COMMON[@]}"
+
+bash scripts/method.sh \
+  --output-dir outputs/sphor_cifar10_osr \
+  --method-name sphor \
+  --dataset cifar10_cifar100 \
+  --stage1-epochs 80 \
+  --stage2-epochs 25 \
+  "${COMMON[@]}"
+
 python -m method.train_sphor \
   --output-dir outputs/sphor_no_orthogonal_cifar10_osr \
   --method-name sphor_no_orthogonal \
   --dataset cifar10_cifar100 \
+  --stage1-epochs 80 \
+  --stage2-epochs 25 \
+  "${COMMON[@]}" \
   --no-orthogonal
+
+bash scripts/baseline.sh \
+  --output-dir outputs/ce_cifar10_holdout \
+  --dataset cifar10_holdout \
+  --epochs 80 \
+  "${COMMON[@]}"
+
+bash scripts/method.sh \
+  --output-dir outputs/sphor_cifar10_holdout \
+  --method-name sphor \
+  --dataset cifar10_holdout \
+  --stage1-epochs 80 \
+  --stage2-epochs 25 \
+  "${COMMON[@]}"
+
+python -m method.train_sphor \
+  --output-dir outputs/sphor_no_orthogonal_cifar10_holdout \
+  --method-name sphor_no_orthogonal \
+  --dataset cifar10_holdout \
+  --stage1-epochs 80 \
+  --stage2-epochs 25 \
+  "${COMMON[@]}" \
+  --no-orthogonal
+
 bash scripts/evaluate.sh outputs

@@ -19,11 +19,13 @@
 - No-orthogonality ablation completed on the same CIFAR10→CIFAR100 protocol:
   - SpHOR without the orthogonality regularizer: closed-set accuracy 90.90, AUROC 86.30, OSCR 81.54, DTACC 93.08, AS 0.780, NS 80.60.
   - Compared with full SpHOR, the regularizer modestly improves AUROC, OSCR, and NS in this scaled run, while DTACC/closed accuracy are within run noise.
-- This reaches `secondary_claims`: the core result is reproduced and the paper's orthogonality ablation is represented by a runnable method variant and scored artifact.
+- This supports part of the paper's secondary analysis: the orthogonality ablation is represented by a runnable method variant and scored artifact. The broader Mixup/label-smoothing ablation remains future work.
+- Current submission prepares a second paper-backed legacy setting, `cifar10_holdout`, using the same SpHOR and baseline pipelines. The next job will generate those artifacts and re-score both experiments with the newly added `dispersion_deg` metric.
 
 ## Remaining
 
-- Expand to more seeds or a second split for tighter confidence intervals.
+- Run the prepared `cifar10_holdout` extension job and compare against the paper's Legacy Benchmark A CIFAR-10 AUROC references.
+- Expand to more seeds for tighter confidence intervals.
 - Reproduce the paper's SSB fine-grained benchmarks if a larger compute budget and exact supplementary split details become available.
 
 ## Issues
@@ -32,9 +34,11 @@
 - No public SpHOR code release was found in the paper text or a quick web search.
 - The ablation job's training/evaluation completed, but the first validator pass failed because `sphor_no_orthogonal` was missing from `reference.json`; the reference metadata now includes the paper-reported ablation AUROC/DTACC values.
 - Continuation audit found placeholder reference values for metrics not reported by the paper's CIFAR10 to CIFAR100 table. These were removed from `scoring/reference.json`; reproduced `scores.json` still reports the full local metric suite.
+- The login-node Python environment lacks NumPy, and Apptainer is not available on the login PATH, so refreshed evaluation with `dispersion_deg` is deferred to the submitted container job rather than installing packages locally.
 
 ## Deviations from Paper
 
 - Dataset/scale: the paper's primary SSB experiments use CUB, Stanford Cars, and FGVC-Aircraft with ResNet-50. This reproduction starts with a compact CIFAR-10 open-set split and CNN-32-scale backbone to validate the method within the available first-run budget.
 - Dataset/scale: after the smoke run, the next job uses the paper's legacy CIFAR10→CIFAR100 protocol shape: all CIFAR-10 classes are known and CIFAR-100 test samples are unknown.
+- Dataset/scale: the prepared extension adds the paper's legacy CIFAR-10 holdout protocol shape, using a fixed 6-known/4-unknown CIFAR-10 split rather than the paper's five-split average.
 - Protocol: the exact supplementary hyperparameters were unavailable in the provided paper conversion, so the implementation uses standard AdamW settings while preserving SpHOR's algorithmic computation.

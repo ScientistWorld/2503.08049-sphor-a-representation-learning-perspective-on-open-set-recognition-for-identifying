@@ -6,7 +6,7 @@ Use the CNN-32-scale encoder family provided in this workspace for the `cifar10_
 
 ## Data
 
-Use only the CIFAR-10 data downloaded by `scripts/download.sh` and the fixed known/unknown split in `data/cifar_osr.py`. Do not add external labeled data, pretrained feature extractors, CIFAR-100 examples, or web images for this compact gym experiment.
+Use only the CIFAR-10 and CIFAR-100 data downloaded by `scripts/download.sh` and the fixed known/unknown splits in `data/cifar_osr.py`. Do not add external labeled data, pretrained feature extractors, additional datasets, or web images for these compact gym experiments.
 
 ## Evaluation
 
@@ -14,7 +14,7 @@ Write artifacts in the same format consumed by `scripts/evaluate.sh`, and do not
 
 ## Compliance Checklist
 
-- [ ] Uses the fixed CIFAR-10 known/unknown class split from `data/cifar_osr.py`
+- [ ] Uses the fixed CIFAR-10/CIFAR-100 known/unknown splits from `data/cifar_osr.py`
 - [ ] Uses a CNN-32-scale encoder, not a larger pretrained backbone
 - [ ] Uses no external training images or labels
 - [ ] Evaluates through `scripts/evaluate.sh` without importing method code
