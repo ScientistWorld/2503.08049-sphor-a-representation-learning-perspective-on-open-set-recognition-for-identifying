@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh over existing outputs artifacts; populate scoring/scores_{train,test}.json."
+notes: "Held-out unknown-category split; 42 train metrics and 42 test metrics populated with no nulls; CIFAR10-OSR AUROC train/test gaps <=0.99, CIFAR10-holdout test AUROC is 2.9-5.2 points higher than train but same-scale; no byte-identical split or saturation caveats."
