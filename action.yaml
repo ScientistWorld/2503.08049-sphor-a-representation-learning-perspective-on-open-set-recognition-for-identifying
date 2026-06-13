@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Core claim supported on CIFAR10->CIFAR100: SpHOR beats CE on AUROC 86.71 vs 83.15, OSCR 81.66 vs 77.62, closed-set acc 90.80 vs 89.30, DTACC 93.04 vs 92.05, and feature separation; train/test split scores also populated with 42 metrics per slice and no nulls."
+notes: "Packaging audit complete: CIFAR fetches are executable public downloads, paths line up, and no committed shared references were found."
