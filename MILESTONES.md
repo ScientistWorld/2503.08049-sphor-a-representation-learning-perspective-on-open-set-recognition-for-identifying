@@ -18,3 +18,8 @@
 - CIFAR-10 holdout extension job completed and validated structurally, but the fixed split did not reproduce the paper's benefit: CE baseline AUROC 73.52, SpHOR AUROC 71.89, no-orthogonality AUROC 72.25.
 - Kept the milestone at `core_claim` because the additional setting does not support SpHOR over the baseline.
 - Added configurable CIFAR-10 known-class splits and prepared a retry on a documented OSR trial split rather than the arbitrary default split.
+
+### [2026-06-13 23:13] - core_claim
+- Documented CIFAR-10 holdout split retry completed successfully with known classes `0,1,3,4,5,9` and unknown classes `2,6,7,8`.
+- The retry improved over the arbitrary split but still did not reproduce the paper's AUROC benefit: CE baseline AUROC 83.83, SpHOR AUROC 83.24, no-orthogonality AUROC 83.38.
+- Kept the final milestone at `core_claim`: the CIFAR10 to CIFAR100 experiment supports the central SpHOR claim, while the added holdout setting remains a scored negative extension rather than `core_claim_plus`.

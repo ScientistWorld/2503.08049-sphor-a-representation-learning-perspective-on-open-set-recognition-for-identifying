@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Retry CIFAR-10 holdout on documented known-class split 0,1,3,4,5,9 after the arbitrary fixed split failed to support the method; run baseline, full SpHOR, no-orthogonality ablation, and refreshed scoring."
+notes: "Core claim reproduced and validated on CIFAR10->CIFAR100. A CIFAR-10 holdout extension was attempted on two splits, including documented split 0,1,3,4,5,9, but did not beat CE in AUROC, so the final honest milestone remains core_claim."

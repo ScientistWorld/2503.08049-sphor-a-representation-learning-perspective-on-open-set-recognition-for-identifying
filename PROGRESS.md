@@ -26,10 +26,15 @@
   - SpHOR without orthogonality: closed-set accuracy 91.17, AUROC 72.25, OSCR 68.81, DTACC 69.20, AS 0.880, NS 64.84, dispersion 88.22 degrees.
 - This holdout split does not support `core_claim_plus`: SpHOR improves feature angular separability and dispersion, but not AUROC/OSCR/NS relative to the CE baseline.
 - The next job retries the holdout extension on a documented CIFAR-10 OSR trial split with known classes `0,1,3,4,5,9` and unknown classes `2,6,7,8`.
+- Documented CIFAR-10 holdout split retry completed:
+  - CE baseline: closed-set accuracy 91.83, AUROC 83.83, OSCR 79.59, DTACC 75.20, AS 0.916, NS 79.66, dispersion 83.78 degrees.
+  - SpHOR: closed-set accuracy 92.83, AUROC 83.24, OSCR 79.59, DTACC 75.70, AS 0.883, NS 79.02, dispersion 88.88 degrees.
+  - SpHOR without orthogonality: closed-set accuracy 92.00, AUROC 83.38, OSCR 79.45, DTACC 76.60, AS 0.887, NS 79.37, dispersion 89.19 degrees.
+- This retry improves the holdout setting substantially over the arbitrary split and shows better closed-set accuracy, DTACC, and feature dispersion for SpHOR, but it still does not beat the CE baseline in AUROC. The final milestone remains `core_claim`, supported by the CIFAR10 to CIFAR100 experiment.
 
 ## Remaining
 
-- Run the documented-split `cifar10_holdout` retry and compare against the paper's Legacy Benchmark A CIFAR-10 AUROC references.
+- Reproduce the paper's full five-split Legacy Benchmark A CIFAR-10 protocol if the exact split list and budget are available.
 - Expand to more seeds for tighter confidence intervals.
 - Reproduce the paper's SSB fine-grained benchmarks if a larger compute budget and exact supplementary split details become available.
 
@@ -42,6 +47,7 @@
 - The login-node Python environment lacks NumPy, and Apptainer is not available on the login PATH, so refreshed evaluation with `dispersion_deg` is deferred to the submitted container job rather than installing packages locally.
 - Continuation audit found that the CE baseline imported the shared CNN-32 backbone from `method/`. This has been fixed by moving the method-agnostic encoder and classifier head to `data/models.py`; SpHOR-specific projection, label embeddings, and losses remain in `method/`.
 - The first full CIFAR-10 holdout extension used a single arbitrary class partition and underperformed the CE baseline. Split selection matters for Legacy Benchmark A, which reports a five-split average; the next run uses a documented trial split from prior OSR literature.
+- The documented CIFAR-10 holdout retry also did not show a SpHOR AUROC gain over CE on the single tested split, so this workspace should not claim `core_claim_plus` without further split/seed evidence. The scored artifact is kept as a negative extension result.
 
 ## Deviations from Paper
 
