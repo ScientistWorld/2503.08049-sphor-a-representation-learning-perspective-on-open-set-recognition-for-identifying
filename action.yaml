@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim
-notes: "Final verification complete: core_claim is justified and the gym is ready with compact CIFAR-style scope."
+notes: "Revalidate CIFAR10->CIFAR100 SpHOR after fixing Stage-2 frozen encoder BatchNorm behavior, then run Mixup/label-smoothing ablations."

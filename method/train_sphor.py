@@ -131,6 +131,9 @@ def extract_features(model: SphorNet, loader: DataLoader, device: torch.device):
 def train_stage_two(model: SphorNet, loader: DataLoader, args: argparse.Namespace, device: torch.device) -> ClassifierHead:
     for p in model.encoder.parameters():
         p.requires_grad_(False)
+    # Stage two trains only the classifier on frozen unnormalized features.
+    # Keep BatchNorm running statistics fixed as part of the frozen encoder.
+    model.encoder.eval()
     classifier = ClassifierHead(feature_dim=128, num_classes=args.num_classes).to(device)
     opt = torch.optim.AdamW(classifier.parameters(), lr=args.lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(args.stage2_epochs, 1))
@@ -145,6 +148,7 @@ def train_stage_two(model: SphorNet, loader: DataLoader, args: argparse.Namespac
             if not bool(is_known.any()):
                 continue
             with torch.no_grad():
+                model.encoder.eval()
                 features = model.encoder(images[is_known])
             logits = classifier(features)
             loss = ce(logits, labels[is_known])

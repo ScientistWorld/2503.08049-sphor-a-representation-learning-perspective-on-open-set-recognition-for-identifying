@@ -10,6 +10,7 @@ categories is less likely to transfer to the hidden slice.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,7 +23,7 @@ from eval.metrics import compute_metrics
 
 
 SLICE = "train"
-SPLIT_SEED = 250308049
+SPLIT_SALT = "2503.08049-train-test-split"
 
 
 def main() -> None:
@@ -103,7 +104,6 @@ def _slice_mask(labels: np.ndarray, known: np.ndarray, original_labels: np.ndarr
         if original_labels.shape[0] != labels.shape[0]:
             raise ValueError("original_labels must have the same row count as labels")
 
-    rng = np.random.default_rng(SPLIT_SEED)
     selected = np.zeros(labels.shape[0], dtype=bool)
     buckets: dict[tuple[int, int], list[int]] = {}
     for index, (label, is_known) in enumerate(zip(labels.tolist(), known.tolist())):
@@ -117,20 +117,28 @@ def _slice_mask(labels: np.ndarray, known: np.ndarray, original_labels: np.ndarr
     if original_labels is not None:
         unknown_categories = sorted(key[1] for key in buckets if key[0] == 0)
         if len(unknown_categories) >= 2:
-            shuffled_categories = rng.permutation(np.asarray(unknown_categories, dtype=np.int64))
-            train_unknown_categories = {int(value) for value in shuffled_categories[: len(shuffled_categories) // 2]}
+            ordered_categories = _stable_order([int(value) for value in unknown_categories], "unknown-category")
+            train_unknown_categories = set(ordered_categories[: len(ordered_categories) // 2])
 
     for key in sorted(buckets):
-        indices = np.asarray(buckets[key], dtype=np.int64)
+        indices = _stable_order(buckets[key], f"{key[0]}:{key[1]}")
         if key[0] == 0 and train_unknown_categories:
             selected[indices] = key[1] in train_unknown_categories
         else:
-            shuffled = rng.permutation(indices)
-            midpoint = len(shuffled) // 2
-            selected[shuffled[:midpoint]] = True
+            midpoint = len(indices) // 2
+            selected[indices[:midpoint]] = True
 
     _validate_slice(selected, known)
     return selected
+
+
+def _stable_order(values: list[int], namespace: str) -> list[int]:
+    return sorted(values, key=lambda value: _stable_digest(namespace, value))
+
+
+def _stable_digest(namespace: str, value: int) -> str:
+    payload = f"{SPLIT_SALT}:{namespace}:{value}".encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
 
 
 def _validate_slice(mask: np.ndarray, known: np.ndarray) -> None:
