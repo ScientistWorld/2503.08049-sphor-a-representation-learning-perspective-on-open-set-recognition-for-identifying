@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Run fuller CIFAR10-to-CIFAR100 legacy OSR experiment with full CIFAR-10 known training data, CE baseline, SpHOR, artifact evaluation, and validator comparison."
+milestone: core_claim
+notes: "Run the SpHOR no-orthogonality ablation on CIFAR10-to-CIFAR100, then evaluate it alongside the completed CE and SpHOR artifacts."
