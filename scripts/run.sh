@@ -15,24 +15,17 @@ cd /home/user
 
 bash scripts/download.sh
 
-rm -rf outputs/ce_cifar10_osr outputs/sphor_cifar10_osr
-
-python -m baseline.train_ce \
-  --dataset cifar10_cifar100 \
-  --epochs 40 \
-  --max-train-per-class 5000 \
-  --max-test-per-class 100 \
-  --batch-size 256 \
-  --num-workers 2
-
 python -m method.train_sphor \
+  --output-dir outputs/sphor_no_orthogonal_cifar10_osr \
+  --method-name sphor_no_orthogonal \
   --dataset cifar10_cifar100 \
   --stage1-epochs 80 \
   --stage2-epochs 25 \
   --max-train-per-class 5000 \
   --max-test-per-class 100 \
   --batch-size 256 \
-  --num-workers 2
+  --num-workers 2 \
+  --no-orthogonal
 
 bash scripts/evaluate.sh outputs
 python validate.py --compare

@@ -28,6 +28,7 @@ from method.sphor_model import (
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", default="outputs/sphor_cifar10_osr")
+    parser.add_argument("--method-name", default="sphor")
     parser.add_argument("--dataset", choices=["cifar10_cifar100", "cifar10_holdout"], default="cifar10_cifar100")
     parser.add_argument("--stage1-epochs", type=int, default=20)
     parser.add_argument("--stage2-epochs", type=int, default=8)
@@ -173,7 +174,7 @@ def save_artifacts(
         features=features.numpy(),
         original_labels=original.numpy(),
         experiment=np.asarray("cifar10_osr", dtype=object),
-        method=np.asarray("sphor", dtype=object),
+        method=np.asarray(args.method_name, dtype=object),
     )
     torch.save(
         {"encoder": model.encoder.state_dict(), "classifier": classifier.state_dict(), "args": vars(args)},

@@ -12,12 +12,15 @@
   - CE baseline: closed-set accuracy 56.39, AUROC 45.36, OSCR 31.69, DTACC 60.00, AS 0.987, NS 47.26.
   - SpHOR: closed-set accuracy 62.89, AUROC 54.87, OSCR 39.51, DTACC 60.83, AS 0.974, NS 49.82.
 - This reaches `method_runs`: the actual SpHOR training procedure executes end to end and improves over the baseline, but the result is too weak for `core_claim`.
+- Fuller CIFAR10→CIFAR100 legacy run completed:
+  - CE baseline: closed-set accuracy 89.30, AUROC 83.15, OSCR 77.62, DTACC 92.05, AS 0.879, NS 76.46.
+  - SpHOR: closed-set accuracy 90.80, AUROC 86.71, OSCR 81.66, DTACC 93.04, AS 0.783, NS 80.97.
+- This reaches `core_claim`: SpHOR improves open-set detection, joint OSR/classification, known-class accuracy, and representation separability over the CE baseline.
 
 ## Remaining
 
-- Run the fuller CIFAR10→CIFAR100 legacy benchmark, matching the paper's Table 3 setting more closely than the initial holdout proxy.
-- Inspect `scoring/scores.json` and iterate if SpHOR does not outperform the baseline on AUROC/OSCR by a meaningful margin.
-- Expand to more seeds or a second split after the core claim is supported.
+- Add the no-orthogonality ablation from the paper to test whether the regularizer changes the same metrics in this scaled environment.
+- Expand to more seeds or a second split if additional budget remains after the ablation.
 
 ## Issues
 
