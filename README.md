@@ -118,12 +118,39 @@ Train only on the configured known classes. Evaluate on a mixed test set contain
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 18m | **GPU**: 0.9h
+- **Jobs**: 5 total (4 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-13 22:03] - core_claim
+- Implemented the actual SpHOR two-stage method: vMF alignment on normalized projections, learnable normalized label embeddings, representation-stage Mixup and label smoothing, orthogonality regularization, and frozen-feature classifier training.
+- Reproduced the central open-set claim on the CIFAR10 to CIFAR100 legacy setting: SpHOR improves AUROC, OSCR, closed-set accuracy, and feature separability over the CE/MaxLogit baseline.
+- Added a no-orthogonality ablation and method-independent feature metrics, including AS, NS, and dispersion, for deeper secondary-claim analysis.
+
+### [2026-06-13 22:08] - core_claim
+- Continuation audit found no scored `cifar10_holdout` artifacts yet, so the extension remains unverified and the milestone stays at `core_claim`.
+- Moved the shared CNN-32 encoder and classifier head out of `method/` into `data/models.py` so the baseline no longer imports from the paper-method package.
+- Prepared a GPU job to run the CIFAR-10 holdout baseline, full SpHOR, no-orthogonality ablation, and refreshed evaluation.
+
+### [2026-06-13 22:43] - core_claim
+- CIFAR-10 holdout extension job completed and validated structurally, but the fixed split did not reproduce the paper's benefit: CE baseline AUROC 73.52, SpHOR AUROC 71.89, no-orthogonality AUROC 72.25.
+- Kept the milestone at `core_claim` because the additional setting does not support SpHOR over the baseline.
+- Added configurable CIFAR-10 known-class splits and prepared a retry on a documented OSR trial split rather than the arbitrary default split.
+
+### [2026-06-13 23:13] - core_claim
+- Documented CIFAR-10 holdout split retry completed successfully with known classes `0,1,3,4,5,9` and unknown classes `2,6,7,8`.
+- The retry improved over the arbitrary split but still did not reproduce the paper's AUROC benefit: CE baseline AUROC 83.83, SpHOR AUROC 83.24, no-orthogonality AUROC 83.38.
+- Kept the final milestone at `core_claim`: the CIFAR10 to CIFAR100 experiment supports the central SpHOR claim, while the added holdout setting remains a scored negative extension rather than `core_claim_plus`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
-
-## Stop Justification
-- Completed at milestone `core_claim_plus`.
+**Current: core_claim**
