@@ -41,6 +41,11 @@
   - SpHOR: closed-set accuracy 90.60, AUROC 86.56, OSCR 81.70, DTACC 93.03, AS 0.766, NS 81.30.
   - SpHOR without orthogonality: closed-set accuracy 90.40, AUROC 86.12, OSCR 81.06, DTACC 93.02, AS 0.764, NS 80.67.
 - `scripts/reproduce.sh` is now resumable; `scripts/run.sh` removes only the two stale holdout method directories before resuming and refreshing `scores.json`, `scores_train.json`, and `scores_test.json`.
+- Continuation verification completed successfully. `python validate.py --compare` passed all checks, including import separation, artifact-only evaluation, train/test split wiring, method-key alignment, and no committed `shared/` references.
+- Final refreshed holdout extension scores:
+  - CE baseline: closed-set accuracy 91.83, AUROC 83.50, OSCR 79.10, DTACC 76.20, AS 0.921, NS 79.18, dispersion 81.62 degrees.
+  - SpHOR: closed-set accuracy 92.17, AUROC 83.88, OSCR 80.10, DTACC 76.30, AS 0.864, NS 80.27, dispersion 92.02 degrees.
+  - SpHOR without orthogonality: closed-set accuracy 92.67, AUROC 83.80, OSCR 80.15, DTACC 76.40, AS 0.874, NS 80.66, dispersion 92.40 degrees.
 
 ## Remaining
 
@@ -59,7 +64,7 @@
 - The first full CIFAR-10 holdout extension used a single arbitrary class partition and underperformed the CE baseline. Split selection matters for Legacy Benchmark A, which reports a five-split average; the next run uses a documented trial split from prior OSR literature.
 - The documented CIFAR-10 holdout retry also did not show a SpHOR AUROC gain over CE on the single tested split, so this workspace should not claim `core_claim_plus` without further split/seed evidence. The scored artifact is kept as a negative extension result.
 - Stage 2 BatchNorm mutation was identified as a fidelity issue after the previous core result. The code is fixed, and the core claim is being revalidated by rerunning SpHOR-side artifacts before wrap-up.
-- The first final verification job timed out after one hour before rerunning both holdout method artifacts and before refreshing train/test scores. A continuation job is submitted with the run narrowed to the stale holdout method artifacts plus final scoring.
+- The first final verification job timed out after one hour before rerunning both holdout method artifacts and before refreshing train/test scores. The continuation job completed successfully and refreshed all score files.
 
 ## Deviations from Paper
 

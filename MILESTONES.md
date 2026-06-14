@@ -38,3 +38,8 @@
 - The full final verification job timed out after one hour, not because of divergence or code failure; it refreshed the CIFAR10-to-CIFAR100 core artifacts and the holdout CE baseline before being killed near the end of the holdout SpHOR rerun.
 - Made `scripts/reproduce.sh` resumable so complete artifacts are skipped and final canonical/train/test scoring still runs at the end.
 - Prepared a continuation job that removes only the stale holdout method outputs, reruns those two artifacts with the fixed Stage-2 frozen encoder, and refreshes all score files.
+
+### [2026-06-14 01:13] - core_claim
+- Continuation verification job completed successfully and `python validate.py --compare` passed all scoring and structure checks.
+- Refreshed `scores.json`, `scores_train.json`, and `scores_test.json` after rerunning the stale holdout method artifacts.
+- Final verified milestone remains `core_claim`: the CIFAR10-to-CIFAR100 experiment supports the paper's central claim, while the single CIFAR-10 holdout extension is useful but not strong enough to claim `core_claim_plus`.

@@ -29,9 +29,9 @@ The workspace entered final verification at `core_claim`. The claim is justified
 
 ## Final Judgment
 
-The workspace is close to ready, but final sign-off is pending the submitted continuation job. The first final verification job refreshed the core CIFAR10-to-CIFAR100 artifacts and preserved the `core_claim` improvement, but it timed out before rerunning the two holdout method artifacts and before refreshing train/test score files.
+The workspace is ready to serve as a research gym. The continuation job completed successfully, reran the stale holdout method artifacts, refreshed canonical/train/test score files, and `python validate.py --compare` passed all scoring and structure checks. The central CIFAR10-to-CIFAR100 result still supports `core_claim`; the CIFAR-10 holdout extension is included as a useful additional setting but does not justify raising the milestone.
 
 - Milestone: core_claim
-- Ready for gym use: partial
-- Confidence: medium
+- Ready for gym use: yes
+- Confidence: high
 - Key limitation: compact CIFAR-style reproduction rather than the full fine-grained SSB/ResNet-50 experiments from the paper.
