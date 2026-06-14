@@ -25,10 +25,11 @@ The workspace entered final verification at `core_claim`. The claim is justified
 - Updated `scripts/reproduce.sh` to evaluate only the six official artifact directories and to refresh canonical, train-slice, and test-slice score files.
 - Updated `scripts/run.sh` to call `scripts/reproduce.sh` for the final end-to-end verification job.
 - Updated `DESIGN_NOTES.md` and `scoring/TARGETS.md` to reflect the current split-score design.
+- After the first final verification job timed out at one hour, made `scripts/reproduce.sh` resumable, changed per-method scripts to score only the artifact they just produced, and added explicit Stage-2 frozen-encoder metadata to new SpHOR artifacts.
 
 ## Final Judgment
 
-The workspace is close to ready, but final sign-off is pending the submitted end-to-end verification job because the current score files predate the Stage 2 frozen-encoder fix. If that job preserves the `cifar10_osr` improvement over the CE baseline, the `core_claim` milestone remains justified.
+The workspace is close to ready, but final sign-off is pending the submitted continuation job. The first final verification job refreshed the core CIFAR10-to-CIFAR100 artifacts and preserved the `core_claim` improvement, but it timed out before rerunning the two holdout method artifacts and before refreshing train/test score files.
 
 - Milestone: core_claim
 - Ready for gym use: partial

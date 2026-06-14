@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Final verification run: regenerate all official artifacts and refresh canonical/train/test scores after cleanup and the Stage-2 frozen-encoder fix."
+notes: "Continuation final verification run: rerun the two stale holdout method artifacts after timeout, then refresh canonical/train/test scores."

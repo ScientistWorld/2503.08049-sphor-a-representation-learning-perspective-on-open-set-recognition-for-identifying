@@ -36,6 +36,11 @@
 - Final verification cleanup removed generated job logs, trajectory files, and CUDA cache files from git tracking; `.gitignore` now covers `jobs/` and `.nv/`.
 - `scripts/reproduce.sh` now refreshes `scores.json`, `scores_train.json`, and `scores_test.json` from the six official artifact directories only, preventing stray outputs from entering the score contract.
 - `scripts/run.sh` now delegates to `scripts/reproduce.sh` for the final verification job, so all official score keys are regenerated after the Stage 2 frozen-encoder fix.
+- The first final verification job hit the scheduler's one-hour timeout while rerunning the holdout SpHOR method. The run was healthy: losses were finite and decreasing, and the refreshed CIFAR10-to-CIFAR100 core artifacts still support `core_claim`:
+  - CE baseline: closed-set accuracy 90.70, AUROC 84.43, OSCR 79.61, DTACC 91.84, AS 0.870, NS 77.80.
+  - SpHOR: closed-set accuracy 90.60, AUROC 86.56, OSCR 81.70, DTACC 93.03, AS 0.766, NS 81.30.
+  - SpHOR without orthogonality: closed-set accuracy 90.40, AUROC 86.12, OSCR 81.06, DTACC 93.02, AS 0.764, NS 80.67.
+- `scripts/reproduce.sh` is now resumable; `scripts/run.sh` removes only the two stale holdout method directories before resuming and refreshing `scores.json`, `scores_train.json`, and `scores_test.json`.
 
 ## Remaining
 
@@ -54,7 +59,7 @@
 - The first full CIFAR-10 holdout extension used a single arbitrary class partition and underperformed the CE baseline. Split selection matters for Legacy Benchmark A, which reports a five-split average; the next run uses a documented trial split from prior OSR literature.
 - The documented CIFAR-10 holdout retry also did not show a SpHOR AUROC gain over CE on the single tested split, so this workspace should not claim `core_claim_plus` without further split/seed evidence. The scored artifact is kept as a negative extension result.
 - Stage 2 BatchNorm mutation was identified as a fidelity issue after the previous core result. The code is fixed, and the core claim is being revalidated by rerunning SpHOR-side artifacts before wrap-up.
-- The final verification job must complete before signaling done because the current tracked score files predate the Stage 2 frozen-encoder fix.
+- The first final verification job timed out after one hour before rerunning both holdout method artifacts and before refreshing train/test scores. A continuation job is submitted with the run narrowed to the stale holdout method artifacts plus final scoring.
 
 ## Deviations from Paper
 

@@ -30,13 +30,26 @@ OFFICIAL_OUTPUTS=(
   outputs/sphor_no_orthogonal_cifar10_holdout
 )
 
-bash scripts/baseline.sh \
+run_if_missing() {
+  local output_dir="$1"
+  local artifact="$2"
+  shift 2
+  if [ -s "$output_dir/$artifact" ] && [ -s "$output_dir/run_config.json" ]; then
+    echo "Skipping existing artifact: $output_dir/$artifact"
+    return 0
+  fi
+  "$@"
+}
+
+run_if_missing outputs/ce_cifar10_osr cifar10_osr_ce_baseline.npz \
+  bash scripts/baseline.sh \
   --output-dir outputs/ce_cifar10_osr \
   --dataset cifar10_cifar100 \
   --epochs 80 \
   "${COMMON[@]}"
 
-bash scripts/method.sh \
+run_if_missing outputs/sphor_cifar10_osr cifar10_osr_sphor.npz \
+  bash scripts/method.sh \
   --output-dir outputs/sphor_cifar10_osr \
   --method-name sphor \
   --dataset cifar10_cifar100 \
@@ -44,7 +57,8 @@ bash scripts/method.sh \
   --stage2-epochs 25 \
   "${COMMON[@]}"
 
-python -m method.train_sphor \
+run_if_missing outputs/sphor_no_orthogonal_cifar10_osr cifar10_osr_sphor.npz \
+  python -m method.train_sphor \
   --output-dir outputs/sphor_no_orthogonal_cifar10_osr \
   --method-name sphor_no_orthogonal \
   --dataset cifar10_cifar100 \
@@ -53,14 +67,16 @@ python -m method.train_sphor \
   "${COMMON[@]}" \
   --no-orthogonal
 
-bash scripts/baseline.sh \
+run_if_missing outputs/ce_cifar10_holdout cifar10_osr_ce_baseline.npz \
+  bash scripts/baseline.sh \
   --output-dir outputs/ce_cifar10_holdout \
   --dataset cifar10_holdout \
   --known-classes "$HOLDOUT_KNOWN_CLASSES" \
   --epochs 80 \
   "${COMMON[@]}"
 
-bash scripts/method.sh \
+run_if_missing outputs/sphor_cifar10_holdout cifar10_osr_sphor.npz \
+  bash scripts/method.sh \
   --output-dir outputs/sphor_cifar10_holdout \
   --method-name sphor \
   --dataset cifar10_holdout \
@@ -69,7 +85,8 @@ bash scripts/method.sh \
   --stage2-epochs 25 \
   "${COMMON[@]}"
 
-python -m method.train_sphor \
+run_if_missing outputs/sphor_no_orthogonal_cifar10_holdout cifar10_osr_sphor.npz \
+  python -m method.train_sphor \
   --output-dir outputs/sphor_no_orthogonal_cifar10_holdout \
   --method-name sphor_no_orthogonal \
   --dataset cifar10_holdout \

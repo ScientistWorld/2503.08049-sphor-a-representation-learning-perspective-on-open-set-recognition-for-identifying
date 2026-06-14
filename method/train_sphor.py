@@ -189,6 +189,9 @@ def save_artifacts(
         method=np.asarray(args.method_name, dtype=object),
         known_classes=np.asarray(args.known_classes or "default", dtype=object),
     )
+    config = vars(args).copy()
+    config["stage2_encoder_eval_mode"] = True
+    config["artifact_schema_version"] = 2
     torch.save(
         {
             "encoder": model.encoder.state_dict(),
@@ -196,11 +199,11 @@ def save_artifacts(
             "label_embeddings": model.label_embeddings.detach().cpu(),
             "normalized_label_embeddings": model.normalized_label_embeddings().detach().cpu(),
             "classifier": classifier.state_dict(),
-            "args": vars(args),
+            "args": config,
         },
         output_dir / "checkpoint.pt",
     )
-    (output_dir / "run_config.json").write_text(json.dumps(vars(args), indent=2) + "\n")
+    (output_dir / "run_config.json").write_text(json.dumps(config, indent=2) + "\n")
 
 
 def main() -> None:

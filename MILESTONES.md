@@ -33,3 +33,8 @@
 - Final verification found generated scheduler logs, trajectory files, and CUDA cache files tracked in git; these were removed from the index and ignored.
 - Made shell scripts resolve the workspace root from their own path instead of requiring `/home/user`.
 - Prepared a full end-to-end verification job through `scripts/reproduce.sh` so canonical, train-slice, and test-slice scores are refreshed for every official experiment/method entry.
+
+### [2026-06-14 00:50] - core_claim
+- The full final verification job timed out after one hour, not because of divergence or code failure; it refreshed the CIFAR10-to-CIFAR100 core artifacts and the holdout CE baseline before being killed near the end of the holdout SpHOR rerun.
+- Made `scripts/reproduce.sh` resumable so complete artifacts are skipped and final canonical/train/test scoring still runs at the end.
+- Prepared a continuation job that removes only the stale holdout method outputs, reruns those two artifacts with the fixed Stage-2 frozen encoder, and refreshes all score files.
