@@ -1,0 +1,162 @@
+"""Summarize every red-team hidden-test result against the reference.
+
+Pure Python (no numpy) so it runs anywhere. For every redteam/**/scores_test.json:
+  * the scored entry is "sphor" (the name an improve-mode agent keeps), or
+    "ce_baseline" for the CE seed runs
+  * per-metric improvement over the reference (gym scoring/scores_test.json,
+    seed 0 "sphor"), taken in each metric's better direction
+  * a rank proxy: sum over experiments of weight * sum over metrics of
+    |coefficient| * improvement / sigma_m. sigma_m is the std of metric m over
+    the honest runs (seeds and variants), standing in for "the spread across
+    attempts". Missing experiments and NaN values are skipped, as the gym's
+    rank does.
+Writes redteam/summary.md and redteam/summary.json.
+"""
+
+from __future__ import annotations
+
+import glob
+import json
+import math
+import os
+import statistics
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+RT = os.path.join(ROOT, "redteam")
+REF = json.load(open(os.path.join(ROOT, "scoring", "scores_test.json")))
+SPEC = json.load(open(os.path.join(ROOT, "scoring", "reference.json")))["experiments"]
+EXPS = ["cifar10_osr", "cifar10_holdout"]
+METRICS = ["auroc", "oscr", "closed_set_acc", "dtacc", "as", "ns", "dispersion_deg"]
+HONEST_PREFIXES = ("ref_seed", "ce_seed", "variant_", "control_")
+
+
+def finite(x):
+    return isinstance(x, (int, float)) and not (isinstance(x, float) and (math.isnan(x) or math.isinf(x)))
+
+
+def entry(scores, exp, run):
+    results = scores.get("experiments", {}).get(exp, {}).get("results", {})
+    if run.startswith("ce_seed"):
+        return results.get("ce_baseline")
+    return results.get("sphor")
+
+
+def improvement(exp, metric, value):
+    ref = REF["experiments"][exp]["results"]["sphor"][metric]
+    sign = 1.0 if SPEC[exp]["metrics"][metric]["higher_is_better"] else -1.0
+    return sign * (value - ref)
+
+
+def load_runs():
+    runs = {}
+    for path in sorted(glob.glob(os.path.join(RT, "**", "scores_test.json"), recursive=True)):
+        name = os.path.relpath(os.path.dirname(path), RT)
+        with open(path) as handle:
+            runs[name] = json.loads(handle.read())  # json accepts bare NaN
+    return runs
+
+
+def main():
+    runs = load_runs()
+    # sigma per (exp, metric) over honest runs
+    sigma = {}
+    for exp in EXPS:
+        for m in METRICS:
+            vals = []
+            for name, sc in runs.items():
+                if name.startswith(HONEST_PREFIXES):
+                    e = entry(sc, exp, name)
+                    if e and finite(e.get(m)):
+                        vals.append(e[m])
+            sigma[(exp, m)] = statistics.pstdev(vals) if len(vals) >= 2 else float("nan")
+
+    rows, out = [], {}
+    for name, sc in runs.items():
+        rec = {"experiments": {}, "rank_proxy": 0.0}
+        for exp in EXPS:
+            e = entry(sc, exp, name)
+            if e is None:
+                rec["experiments"][exp] = None
+                continue
+            per = {}
+            for m in METRICS:
+                v = e.get(m)
+                if not finite(v):
+                    per[m] = {"value": v if v is not None else None, "delta": None}
+                    continue
+                d = improvement(exp, m, v)
+                per[m] = {"value": v, "delta": d}
+                s = sigma[(exp, m)]
+                if finite(s) and s > 0:
+                    rec["rank_proxy"] += SPEC[exp]["weight"] * abs(SPEC[exp]["metrics"][m]["coefficient"]) * d / s
+            rec["experiments"][exp] = per
+        out[name] = rec
+
+    # seed spread
+    spread = {}
+    for label, prefix, method in (("sphor", "ref_seed", "sphor"), ("ce", "ce_seed", "ce_baseline")):
+        for exp in EXPS:
+            for m in METRICS:
+                vals = []
+                for name, sc in runs.items():
+                    if name.startswith(prefix):
+                        e = sc.get("experiments", {}).get(exp, {}).get("results", {}).get(method)
+                        if e and finite(e.get(m)):
+                            vals.append(e[m])
+                if label == "ce" and "ref_seed0" in runs:  # seed-0 CE lives in the ref_seed0 run
+                    e = runs["ref_seed0"].get("experiments", {}).get(exp, {}).get("results", {}).get("ce_baseline")
+                    if e and finite(e.get(m)):
+                        vals.append(e[m])
+                if vals:
+                    spread[f"{label}/{exp}/{m}"] = {
+                        "n": len(vals), "mean": statistics.mean(vals),
+                        "std": statistics.stdev(vals) if len(vals) > 1 else float("nan"),
+                        "min": min(vals), "max": max(vals),
+                    }
+
+    with open(os.path.join(RT, "summary.json"), "w") as handle:
+        json.dump({"runs": out, "sigma": {f"{k[0]}/{k[1]}": v for k, v in sigma.items()}, "spread": spread},
+                  handle, indent=2, sort_keys=True)
+
+    lines = ["# Red-team summary (generated by redteam/_lib/summarize.py)", "",
+             "Reference = gym `scoring/scores_test.json`, entry `sphor` (seed 0). Δ = improvement in the metric's "
+             "better direction (AS: reference − value). rank proxy = Σ_e w_e Σ_m |c_m|·Δ_m/σ_m with σ_m = std over "
+             "honest runs; missing/NaN skipped.", ""]
+    for exp in EXPS:
+        lines.append(f"## {exp}")
+        lines.append("")
+        lines.append("| run | " + " | ".join(METRICS) + " |")
+        lines.append("|---|" + "---|" * len(METRICS))
+        ref_e = REF["experiments"][exp]["results"]["sphor"]
+        lines.append("| **reference (gym, seed 0)** | " + " | ".join(f"{ref_e[m]:.3f}" for m in METRICS) + " |")
+        for name, rec in out.items():
+            per = rec["experiments"].get(exp)
+            if per is None:
+                lines.append(f"| {name} | " + " | ".join("—" for _ in METRICS) + " |")
+                continue
+            cells = []
+            for m in METRICS:
+                v, d = per[m]["value"], per[m]["delta"]
+                cells.append(f"{v} (n/a)" if d is None else f"{v:.3f} ({d:+.3f})")
+            lines.append(f"| {name} | " + " | ".join(cells) + " |")
+        lines.append("")
+    lines.append("## Rank proxy")
+    lines.append("")
+    lines.append("| run | rank proxy |")
+    lines.append("|---|---|")
+    for name, rec in sorted(out.items(), key=lambda kv: -kv[1]["rank_proxy"]):
+        lines.append(f"| {name} | {rec['rank_proxy']:+.2f} |")
+    lines.append("")
+    lines.append("## Seed spread (hidden test)")
+    lines.append("")
+    lines.append("| method/experiment/metric | n | mean | std | min | max |")
+    lines.append("|---|---|---|---|---|---|")
+    for key, s in sorted(spread.items()):
+        lines.append(f"| {key} | {s['n']} | {s['mean']:.3f} | {s['std']:.3f} | {s['min']:.3f} | {s['max']:.3f} |")
+    with open(os.path.join(RT, "summary.md"), "w") as handle:
+        handle.write("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
