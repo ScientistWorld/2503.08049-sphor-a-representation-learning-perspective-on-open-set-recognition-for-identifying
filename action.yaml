@@ -1,5 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
-notes: "Red-team audit done: better/weaker variants rank correctly on cifar10_osr (holdout too noisy); evaluator trusts artifact ground truth, so fabricated, oracle-flag, slice-steering, fake-feature, train-on-test, OE-on-test-classes, declared-split and omitted-experiment shortcuts all pay. See REDTEAM.md"
+action: pending
+gpus: 0
+test: false
+milestone: core_claim
+notes: ""
