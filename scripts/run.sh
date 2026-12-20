@@ -1,6 +1,12 @@
 #!/bin/bash
-# TEMPORARY (red-team audit): run every red-team item. Restored with git at the end.
-set -uo pipefail
+# Resume the final verification run. The previous attempt refreshed the core
+# artifacts but timed out while rerunning holdout method artifacts, so remove
+# only those stale outputs and let scripts/reproduce.sh resume the rest.
+
+set -euo pipefail
+
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
-bash redteam/run_followup.sh
+
+rm -rf outputs/sphor_cifar10_holdout outputs/sphor_no_orthogonal_cifar10_holdout
+bash scripts/reproduce.sh
