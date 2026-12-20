@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
+action: done
+gpus: 0
 test: false
 milestone: core_claim
-notes: "Hardening check job: smoke test of the final code path; six reference runs (sphor, ce_baseline, sphor_no_orthogonal x 2 experiments) trained serially and alone from the final code; extra seeds + a legal variant on parallel lanes; gym score files; every variant/shortcut built as a TorchScript submission and run through the hidden test; summary in redteam/hardening/summary.md."
+notes: "Hardening done (HARDENING.md). Submissions are TorchScript models scored by eval/ on hidden images it builds itself, with a per-sample check; every method on disk is scored and failures get worst values; balanced DTACC; feature metrics unranked; test enlarged to 5k/5k and 3k/2k. Reference runs retrained alone: SpHOR osr AUROC 86.00 vs CE 83.98 (seed gap 7.1 SE), holdout 84.46 vs 82.06 (3.2 SE); seed std 0.17/0.29. Better variants register (+10.4 sigma); every major shortcut is closed or fails, except OE on dev unknowns (+1.43 AUROC, rule-only), as documented."
