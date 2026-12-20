@@ -80,3 +80,12 @@ The reference method and a cross-entropy MaxLogit baseline with the same encoder
 optimizer and training budget are scored in `scoring/scores_*.json`. `scoring/reference.json` records the
 gym-scale reference numbers and, under `_paper_results`, the paper's numbers from its full-scale setup
 (not targets on this scale).
+
+## How large a difference is real
+
+- Retraining the reference with another seed moves hidden-test AUROC by about ±0.17 (`cifar10_osr`) and
+  ±0.29 (`cifar10_holdout`) (standard deviation over six seeds); OSCR by about ±0.14 / ±0.21. Treat gains
+  smaller than two to three times these as noise, and compare against several seeds when a gain is small.
+- The development half uses different CIFAR-100 classes as unknowns than the hidden half, so absolute
+  `cifar10_osr` numbers differ between them (the development AUROC of the reference is about 3 points higher).
+  Rankings of methods agree closely; a gain obtained by fitting the development unknowns does not carry over.

@@ -43,3 +43,12 @@
 - Continuation verification job completed successfully and `python validate.py --compare` passed all scoring and structure checks.
 - Refreshed `scores.json`, `scores_train.json`, and `scores_test.json` after rerunning the stale holdout method artifacts.
 - Final verified milestone remains `core_claim`: the CIFAR10-to-CIFAR100 experiment supports the paper's central claim, while the single CIFAR-10 holdout extension is useful but not strong enough to claim `core_claim_plus`.
+
+### [2026-12-20] - core_claim
+- Hardening (see `HARDENING.md`): submissions are TorchScript models run by the evaluator on hidden images
+  it builds itself. Every method on disk is scored, failures get worst values, DTACC is balanced, and the
+  feature metrics are unranked. The test was enlarged to 5,000/5,000 (osr) and 3,000/2,000 (holdout).
+- The six reference runs were retrained from the final code, each alone on a GPU. Hidden test:
+  - SpHOR osr AUROC 86.00 vs CE 83.98, holdout 84.46 vs 82.06;
+  - six-seed SpHOR vs three-seed CE gap: +2.64 osr AUROC (7.1 SE), +3.43 holdout (3.2 SE).
+- The core claim now holds beyond seed noise on both experiments; milestone stays `core_claim`.

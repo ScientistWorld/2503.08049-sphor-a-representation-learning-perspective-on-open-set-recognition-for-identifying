@@ -1,5 +1,10 @@
 # Verification Report
 
+> **Superseded in part by `HARDENING.md` (iteration 11).** The artifact format, split, metrics and scoring
+> scripts described below were replaced. Submissions are now TorchScript models scored by the evaluator on a
+> fixed 5,000/5,000 (osr) and 3,000/2,000 (holdout) hidden split, and the feature metrics are unranked. The
+> current reference numbers are in `scoring/reference.json` and `scoring/scores_test.json`.
+
 ## Initial Assessment
 
 The workspace entered final verification at `core_claim`. The claim is justified: the implemented method contains the paper's actual two-stage SpHOR computation, and the reproduced CIFAR10-to-CIFAR100 result shows the proposed method improving AUROC, OSCR, closed-set accuracy, and feature-separation metrics over the CE baseline.

@@ -47,6 +47,12 @@
   - SpHOR: closed-set accuracy 92.17, AUROC 83.88, OSCR 80.10, DTACC 76.30, AS 0.864, NS 80.27, dispersion 92.02 degrees.
   - SpHOR without orthogonality: closed-set accuracy 92.67, AUROC 83.80, OSCR 80.15, DTACC 76.40, AS 0.874, NS 80.66, dispersion 92.40 degrees.
 
+- Hardening (iteration 11, `HARDENING.md`): new submission format and evaluator; reference runs retrained
+  from the final code, each alone on a GPU.
+  - Hidden-test SpHOR / CE / no-orthogonality, osr AUROC: 86.00 / 83.98 / 86.15.
+  - Holdout AUROC: 84.46 / 82.06 / 84.27.
+  - Seed std: 0.17 (osr), 0.29 (holdout).
+
 ## Remaining
 
 - Reproduce the paper's full five-split Legacy Benchmark A CIFAR-10 protocol if the exact split list and budget are available.

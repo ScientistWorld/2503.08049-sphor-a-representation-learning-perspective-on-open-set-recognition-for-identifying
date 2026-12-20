@@ -1,28 +1,21 @@
-# Train/Test Evaluation Design Notes
+# Train/Test Evaluation Design Notes (final, after hardening)
 
-## Checked
+See `HARDENING.md` for the audit that motivated this design and the check results.
 
-- Read `eval/train/`, `eval/test/`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `scoring/reference.json` side by side.
-- Confirmed the test script calls `eval.test.evaluate`, writes `scoring/scores_test.json`, and aligns test entries to `scoring/scores_train.json` when present.
-- Grepped for train/test cross-imports, hardcoded `METHOD_NAME` defaults, paper-agreement metric names, and accidental writes to `scoring/scores.json`.
-- Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` are present and aligned with the canonical score method keys.
-- Ran `bash -n` on both split evaluation scripts.
-
-## Changed
-
-- Replaced the unknown-row random split with a held-out unknown-category split when artifacts contain `original_labels`.
-  - Known examples are still split within known class.
-  - Unknown examples are split by original unknown category, with balanced category counts between train and test.
-  - This makes a method tuned to the visible unknown categories more likely to regress on the held-out test slice.
-- Added artifact sanity checks for `original_labels` metadata.
-  - `cifar10_holdout` labels and known flags must match `original_labels` plus `known_classes`.
-  - `cifar10_osr` unknown rows must have label `-1`; known rows must have CIFAR-10 labels matching their original labels.
-  - This reduces the shortcut where a method emits convenient labels or known flags inside its own artifact.
-- Added duplicate experiment/method detection so later artifacts cannot silently overwrite earlier scores.
-- Added the required metric `description` fields in `scoring/reference.json` without changing experiments or paper-reported result entries.
-
-## Runtime Concerns For Runner Iteration
-
-- The stronger unknown-category split should be checked on actual artifacts for enough per-slice unknown coverage, especially the compact `cifar10_holdout` split with only four unknown CIFAR-10 classes.
-- Ground-truth validation is strongest for `.npz` artifacts that include `original_labels` and `known_classes`. If a future method emits another supported format without those fields, the evaluator can still score it but cannot fully verify label/known integrity.
-- Metric-choice review was based on the paper markdown, existing repo documentation, method outputs, and scoring files.
+- **Submission:** `outputs/<method>/<experiment>/model.pt`, a TorchScript module.
+  - Input: float32 `[B,3,32,32]` RGB in [0,1].
+  - Output: dict with `logits [B,C]`, plus optional `score [B]` (higher = known) and optional
+    `features [B,D]`.
+- **The evaluator runs the model itself.** `eval/train/` (dev half) and `eval/test/` (hidden half) share no
+  code; `eval/train/osr_scoring.py` is a copy.
+  - Fixed shuffled order, batch 250, TF32 off.
+  - 256 rows are re-run one at a time on a fresh load (per-sample check).
+- **Ground truth is built only in `eval/test/split.py`**, from the md5-checked, still-packed archives in
+  `eval/test/downloads/`.
+  - Fixed hash split (salt `sphor-osr-gym-split-v2`).
+  - CIFAR-10 test: half of each class goes to each side.
+  - CIFAR-100 test: 50 classes to each side, balanced within superclasses.
+  - `eval/test/export_dev.py` writes only the dev half to `eval/train/downloads/dev_set.npz`.
+- **Ranked:** AUROC, OSCR, closed-set accuracy, balanced DTACC. AS/NS/dispersion are unranked diagnostics.
+- **Failure:** every directory under `outputs/` (except `.`/`_` names) is scored. A failure or task failure
+  gets the worst value of every ranked metric, and stale score files are deleted first.

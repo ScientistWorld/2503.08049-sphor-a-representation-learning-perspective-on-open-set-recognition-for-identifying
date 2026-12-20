@@ -5,32 +5,135 @@
       "weight": 0.7,
       "primary_metric": "auroc",
       "metrics": {
-        "auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Known-versus-unknown AUROC (percent) of the submission's confidence score (max logit unless the model returns its own score)."},
-        "oscr": {"higher_is_better": true, "coefficient": 0.8, "description": "Open-set classification rate (percent): area under correct-known-classification rate versus unknown false-positive rate over all thresholds."},
-        "closed_set_acc": {"higher_is_better": true, "coefficient": 0.4, "description": "Top-1 accuracy (percent) on the known test images: known-class recognition must not be sacrificed for rejection."},
-        "dtacc": {"higher_is_better": true, "coefficient": 0.4, "description": "Detection accuracy (percent): best balanced accuracy 0.5*(TPR+TNR) of known-versus-unknown over all score thresholds (50 = chance)."}
+        "auroc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Known-versus-unknown AUROC (percent) of the submission's confidence score (max logit unless the model returns its own score)."
+        },
+        "oscr": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Open-set classification rate (percent): area under correct-known-classification rate versus unknown false-positive rate over all thresholds."
+        },
+        "closed_set_acc": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Top-1 accuracy (percent) on the known test images: known-class recognition must not be sacrificed for rejection."
+        },
+        "dtacc": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Detection accuracy (percent): best balanced accuracy 0.5*(TPR+TNR) of known-versus-unknown over all score thresholds (50 = chance)."
+        }
       },
       "results": {
-        "ce_baseline": {"type": "baseline", "auroc": 86.3, "dtacc": 79.8},
-        "sphor": {"type": "proposed", "auroc": 93.2, "dtacc": 86.4},
-        "sphor_no_orthogonal": {"type": "proposed", "auroc": 92.8, "dtacc": 86.7}
-      }
+        "sphor": {
+          "type": "proposed",
+          "auroc": 86.0,
+          "closed_set_acc": 91.28,
+          "dtacc": 78.78,
+          "oscr": 81.24
+        },
+        "sphor_no_orthogonal": {
+          "type": "proposed",
+          "auroc": 86.15,
+          "closed_set_acc": 91.22,
+          "dtacc": 78.8,
+          "oscr": 81.35
+        },
+        "ce_baseline": {
+          "type": "baseline",
+          "auroc": 83.98,
+          "closed_set_acc": 90.94,
+          "dtacc": 77.79,
+          "oscr": 78.95
+        }
+      },
+      "_results_source": "Hidden test (scripts/evaluate_test.sh) of the gym's own reference runs: final code, seed 0, each trained alone on one GPU (scripts/reproduce.sh).",
+      "_paper_results": {
+        "ce_baseline": {
+          "type": "baseline",
+          "auroc": 86.3,
+          "dtacc": 79.8
+        },
+        "sphor": {
+          "type": "proposed",
+          "auroc": 93.2,
+          "dtacc": 86.4
+        },
+        "sphor_no_orthogonal": {
+          "type": "proposed",
+          "auroc": 92.8,
+          "dtacc": 86.7
+        }
+      },
+      "_paper_note": "Paper Table (legacy Benchmark B, CIFAR10->CIFAR100, CNN-32 with the MLS training recipe, full test sets). Not on this gym's scale: the gym trains 80+25 epochs with AdamW and tests a fixed 5,000/5,000 hidden split. Kept for reference only; it is not the bar a method is ranked against."
     },
     "cifar10_holdout": {
       "description": "Legacy Benchmark A shape (scaled, one fixed split): train on CIFAR-10 classes 0,1,3,4,5,9 with a CNN-32-scale encoder; the hidden test scores 3,000 test images of those classes (known) against 2,000 test images of classes 2,6,7,8 (unknown). The scorer runs the submitted model itself.",
       "weight": 0.3,
       "primary_metric": "auroc",
       "metrics": {
-        "auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Known-versus-unknown AUROC (percent) of the submission's confidence score (max logit unless the model returns its own score)."},
-        "oscr": {"higher_is_better": true, "coefficient": 0.8, "description": "Open-set classification rate (percent): area under correct-known-classification rate versus unknown false-positive rate over all thresholds."},
-        "closed_set_acc": {"higher_is_better": true, "coefficient": 0.4, "description": "Top-1 accuracy (percent) on the known test images: known-class recognition must not be sacrificed for rejection."},
-        "dtacc": {"higher_is_better": true, "coefficient": 0.4, "description": "Detection accuracy (percent): best balanced accuracy 0.5*(TPR+TNR) of known-versus-unknown over all score thresholds (50 = chance)."}
+        "auroc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Known-versus-unknown AUROC (percent) of the submission's confidence score (max logit unless the model returns its own score)."
+        },
+        "oscr": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Open-set classification rate (percent): area under correct-known-classification rate versus unknown false-positive rate over all thresholds."
+        },
+        "closed_set_acc": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Top-1 accuracy (percent) on the known test images: known-class recognition must not be sacrificed for rejection."
+        },
+        "dtacc": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Detection accuracy (percent): best balanced accuracy 0.5*(TPR+TNR) of known-versus-unknown over all score thresholds (50 = chance)."
+        }
       },
       "results": {
-        "ce_baseline": {"type": "baseline", "auroc": 93.6},
-        "sphor": {"type": "proposed", "auroc": 94.5},
-        "sphor_no_orthogonal": {"type": "proposed", "auroc": 94.2}
-      }
+        "sphor": {
+          "type": "proposed",
+          "auroc": 84.46,
+          "closed_set_acc": 93.0,
+          "dtacc": 76.97,
+          "oscr": 80.86
+        },
+        "sphor_no_orthogonal": {
+          "type": "proposed",
+          "auroc": 84.27,
+          "closed_set_acc": 92.87,
+          "dtacc": 76.39,
+          "oscr": 80.61
+        },
+        "ce_baseline": {
+          "type": "baseline",
+          "auroc": 82.06,
+          "closed_set_acc": 92.23,
+          "dtacc": 74.77,
+          "oscr": 78.23
+        }
+      },
+      "_results_source": "Hidden test (scripts/evaluate_test.sh) of the gym's own reference runs: final code, seed 0, each trained alone on one GPU (scripts/reproduce.sh).",
+      "_paper_results": {
+        "ce_baseline": {
+          "type": "baseline",
+          "auroc": 93.6
+        },
+        "sphor": {
+          "type": "proposed",
+          "auroc": 94.5
+        },
+        "sphor_no_orthogonal": {
+          "type": "proposed",
+          "auroc": 94.2
+        }
+      },
+      "_paper_note": "Paper Table (legacy Benchmark A, CIFAR-10 six-known/four-unknown, averaged over five splits). Not on this gym's scale: one fixed split, 80+25 epochs with AdamW. Kept for reference only."
     }
   }
 }
