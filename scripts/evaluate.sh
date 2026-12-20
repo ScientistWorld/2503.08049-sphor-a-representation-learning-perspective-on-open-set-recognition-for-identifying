@@ -1,34 +1,26 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Evaluation script: the standard way to score work in this environment.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+# Scores every method directory under outputs/ (or the directory given as the
+# first argument) on the visible development slice and writes
+# scoring/scores.json (ranked metrics) and scoring/diagnostics.json (unranked
+# feature diagnostics and run status). Uses only code in eval/; never imports
+# method/.
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
+# Submission format: outputs/<method>/<experiment>/model.pt, a TorchScript
+# module mapping float32 [B,3,32,32] RGB images in [0,1] to a dict with
+# "logits" [B,C] (required), "score" [B] (optional, higher = known) and
+# "features" [B,D] (optional). See briefing/evaluation.md.
 #
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
+# Usage:
+#   bash scripts/evaluate.sh            # all methods under outputs/
+#   bash scripts/evaluate.sh my_outputs # all methods under my_outputs/
 
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+OUTPUTS_DIR="${1:-outputs}"
 mkdir -p scoring
-
-if [ "$#" -lt 1 ]; then
-  set -- outputs
-fi
-
-python -m eval.evaluate "$@" --output scoring/scores.json
+python -m eval.train.evaluate --outputs "$OUTPUTS_DIR" --output scoring/scores.json --diagnostics scoring/diagnostics.json

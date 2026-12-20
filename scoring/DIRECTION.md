@@ -2,16 +2,27 @@
 
 ## Research Problem
 
-The task is open-set image recognition: train on known categories, classify known-category test images, and reject images from unseen categories. Improvements should address the relationship between learned feature representations and open-set detection, not only closed-set classification.
+Open-set image recognition: train on known categories, classify known-category test images, and reject
+images from unseen categories, including unseen categories that look like known ones.
 
 ## Research Focus
 
-Future work should improve how training produces features and confidence scores that keep unknown-class examples away from known-class decision regions while preserving known-class classification.
+Improve how training shapes features and confidence scores so that unknown-class images land away from
+known-class decision regions, without losing known-class accuracy, at a fixed model scale and training
+budget.
 
 ## Approach Scope
 
-In-bounds work includes changes to feature learning, confidence scoring, class-conditional structure, handling of ambiguous training examples, and classifier training, as long as the fixed data, model scale, and evaluation protocol are preserved.
+In bounds: representation-learning objectives, regularizers, handling of ambiguous or mixed training
+examples, classifier training, augmentation, optimization within the budget, and the scoring rule that
+turns a model's per-image outputs into a confidence score (logit-, feature- or hybrid-based, including
+scores that use stored features of the allowed training images).
 
 ## Out of Bounds
 
-Do not replace the problem with generic OOD detection using external outlier data. Do not rely on a larger pretrained backbone, generative model, ensemble, or external labeled data to win by scale. Do not change the fixed known/unknown split or tune thresholds on unknown test labels.
+- Winning by scale: more training epochs than the budget, larger or pretrained backbones, ensembles.
+- Using unknown-class data in any form: CIFAR-100, CIFAR-10 classes 2, 6, 7, 8 in `cifar10_holdout`,
+  external outlier datasets, or the development/test images.
+- Transductive or batch-dependent inference, test-time adaptation, or anything that makes an image's
+  score depend on other test images.
+- Changing the known/unknown split, the scorers or the reference file.

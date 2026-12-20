@@ -1,9 +1,12 @@
 #!/bin/bash
-# Evaluate method artifacts on the visible train slice.
+# Development slice: score every method under outputs/ (no arguments).
 #
-# Mirrors scripts/evaluate.sh:
-#   ./evaluate_train.sh <artifact_or_dir> [more artifacts...]
-# Defaults to recursively scoring .npz artifacts under outputs/.
+# Same submission contract and failure rules as the hidden test, on the
+# development data in eval/train/downloads/dev_set.npz (built by
+# scripts/download.sh): CIFAR-10 test images and CIFAR-100 classes that the
+# hidden test does not use.
+#
+# Writes scoring/scores_train.json and scoring/diagnostics_train.json.
 
 set -euo pipefail
 
@@ -11,9 +14,6 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 mkdir -p scoring
+rm -f scoring/scores_train.json scoring/diagnostics_train.json
 
-if [ "$#" -lt 1 ]; then
-  set -- outputs
-fi
-
-python -m eval.train.evaluate "$@" --output scoring/scores_train.json
+python -m eval.train.evaluate --outputs outputs --output scoring/scores_train.json --diagnostics scoring/diagnostics_train.json

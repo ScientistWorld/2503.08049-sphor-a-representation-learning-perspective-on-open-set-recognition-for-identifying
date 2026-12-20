@@ -1,31 +1,13 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# Train the cross-entropy (MaxLogit) baseline on one experiment and write its submission.
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   bash scripts/baseline.sh --experiment cifar10_osr --output-dir outputs/ce_baseline/cifar10_osr [train_ce args...]
+# Writes <output-dir>/model.pt (scored by scripts/evaluate*.sh), checkpoint.pt, run_config.json.
 
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-OUTPUT_DIR="outputs"
-for ((i = 1; i <= $#; i++)); do
-  if [ "${!i}" = "--output-dir" ]; then
-    next=$((i + 1))
-    OUTPUT_DIR="${!next}"
-    break
-  fi
-done
-
 python -m baseline.train_ce "$@"
-bash scripts/evaluate.sh "$OUTPUT_DIR"

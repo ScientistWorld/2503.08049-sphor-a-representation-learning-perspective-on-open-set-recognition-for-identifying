@@ -232,3 +232,7 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Hidden-test archives (fetched by scripts/download.sh) and the derived dev set.
+eval/test/downloads/
+eval/train/downloads/

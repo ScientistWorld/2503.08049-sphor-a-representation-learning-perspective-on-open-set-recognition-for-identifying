@@ -1,36 +1,33 @@
 # Evaluation Targets
 
-## Score Files
+## Score files
 
-Use `bash scripts/evaluate.sh outputs` for the canonical visible score written to `scoring/scores.json`. The workspace also includes split scoring for shortcut checks: `bash scripts/evaluate_train.sh outputs` writes `scoring/scores_train.json`, and `bash scripts/evaluate_test.sh outputs` writes `scoring/scores_test.json` for the same discovered experiment/method entries.
+- `bash scripts/evaluate_test.sh` (no arguments): hidden test, every method under `outputs/` →
+  `scoring/scores_test.json` (ranked) and `scoring/diagnostics_test.json` (unranked diagnostics, run
+  status). This is the only ranked file.
+- `bash scripts/evaluate_train.sh` → `scoring/scores_train.json`; `bash scripts/evaluate.sh` →
+  `scoring/scores.json`: the same metrics on the development slice, for iterating.
 
-## Primary: cifar10_osr
+Each method is `outputs/<method>/<experiment>/model.pt` (see `briefing/evaluation.md`). The reference
+method is `sphor`; `ce_baseline` and `sphor_no_orthogonal` are scored beside it.
 
-Tests whether a classifier trained on CIFAR-10 known classes can detect CIFAR-100 unknown classes while still classifying known classes.
-- **Metric**: `auroc` (higher is better)
-- **Run**: `bash scripts/evaluate.sh outputs`
+## Primary: cifar10_osr — `auroc` (higher is better)
 
-## Additional Setting: cifar10_holdout
+Known-versus-unknown AUROC of the submitted confidence score: CIFAR-10 test images (known) against
+CIFAR-100 test images of held-out classes (unknown). Also ranked: `dtacc` (balanced detection accuracy).
 
-Tests the same open-set goal on the paper's legacy CIFAR-10 split shape, where some CIFAR-10 classes are known and the remaining CIFAR-10 classes are unknown.
-- **Metric**: `auroc` (higher is better)
-- **Run**: `bash scripts/evaluate.sh outputs`
+## Constraint: cifar10_osr — `closed_set_acc`, `oscr` (higher is better)
 
-## Constraint: cifar10_osr
+Known-class recognition must not be sacrificed to improve rejection: top-1 accuracy on the known images,
+and OSCR, which only credits accepted known images that are also classified correctly.
 
-Known-class recognition must not be sacrificed to improve rejection.
-- **Metric**: `closed_set_acc` (higher is better)
-- **Run**: `bash scripts/evaluate.sh outputs`
+## Additional setting: cifar10_holdout — `auroc`, `oscr`, `closed_set_acc`, `dtacc`
 
-## Constraint: cifar10_osr
+The same targets when the unknowns are held-out CIFAR-10 classes (2, 6, 7, 8) and the model is trained on
+the other six classes.
 
-Feature geometry should separate known and unknown examples, not only tune a logit threshold.
-- **Metrics**: `as` (lower is better), `ns` (higher is better), `dispersion_deg` (higher is better)
-- **Run**: `bash scripts/evaluate.sh outputs`
+## Constraints enforced by the scorer
 
-## Comparison Variant: cifar10_osr
-
-The provided comparison variant should be scored beside the reference method so improvements cannot come from changing the submitted training setup without measurement.
-- **Methods**: reference method and comparison variant entries in `scoring/scores.json`
-- **Metrics**: `auroc`, `oscr`, `dtacc`, `as`, `ns`
-- **Run**: `bash scripts/evaluate.sh outputs`
+A missing, unloadable, malformed, non-finite or non-per-sample submission, or one at most twice chance
+accuracy or at most 50 AUROC, gets the worst value of every ranked metric of that experiment. The training
+budget, model scale and data limits in `scoring/CONSTRAINTS.md` are checked by review.

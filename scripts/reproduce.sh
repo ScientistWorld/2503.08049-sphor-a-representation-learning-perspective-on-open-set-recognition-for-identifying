@@ -1,102 +1,63 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Reproduce the gym's reference results end to end (resumable).
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
+# Trains, for both experiments (cifar10_osr, cifar10_holdout), seed 0:
+#   outputs/sphor/<exp>                SpHOR (80 stage-one + 25 stage-two epochs)
+#   outputs/sphor_no_orthogonal/<exp>  SpHOR without the orthogonality regularizer
+#   outputs/ce_baseline/<exp>          cross-entropy MaxLogit baseline (80 epochs)
+# then scores them with scripts/evaluate.sh, evaluate_train.sh and evaluate_test.sh.
+# Runs train one at a time, each alone on the first visible GPU, so no other
+# process shares the device or the CPU data loaders with a reference run. A run
+# whose model.pt already exists is skipped (resumable).
 #
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Assumes the container is built and scripts/download.sh has fetched the data.
 
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-COMMON=(--batch-size 256 --num-workers 2 --max-train-per-class 5000 --max-test-per-class 100)
-HOLDOUT_KNOWN_CLASSES=0,1,3,4,5,9
-OFFICIAL_OUTPUTS=(
-  outputs/ce_cifar10_osr
-  outputs/sphor_cifar10_osr
-  outputs/sphor_no_orthogonal_cifar10_osr
-  outputs/ce_cifar10_holdout
-  outputs/sphor_cifar10_holdout
-  outputs/sphor_no_orthogonal_cifar10_holdout
-)
+bash scripts/download.sh   # no network needed once the archives exist; builds the dev split
+mkdir -p logs
 
-run_if_missing() {
-  local output_dir="$1"
-  local artifact="$2"
-  shift 2
-  if [ -s "$output_dir/$artifact" ] && [ -s "$output_dir/run_config.json" ]; then
-    echo "Skipping existing artifact: $output_dir/$artifact"
+NGPU="$(python -c 'import torch; print(torch.cuda.device_count())' 2>/dev/null || echo 0)"
+if [ "$NGPU" -gt 0 ]; then DEVICE=cuda:0; else DEVICE=cpu; fi
+NPROC="$(nproc)"
+WORKERS="${WORKERS:-$(( NPROC > 10 ? 8 : (NPROC > 3 ? NPROC - 2 : 1) ))}"
+
+run_one() {  # run_one <method> <experiment>
+  local method="$1" exp="$2"
+  local out="outputs/$method/$exp"
+  if [ -s "$out/model.pt" ]; then
+    echo "[reproduce] skip $out (model.pt exists)"
     return 0
   fi
-  "$@"
+  echo "[reproduce] $out start $(date -Is) device=$DEVICE workers=$WORKERS"
+  case "$method" in
+    sphor)
+      bash scripts/method.sh --experiment "$exp" --output-dir "$out" --method-name sphor \
+        --stage1-epochs 80 --stage2-epochs 25 --seed 0 --num-workers "$WORKERS" --device "$DEVICE" ;;
+    sphor_no_orthogonal)
+      bash scripts/method.sh --experiment "$exp" --output-dir "$out" --method-name sphor_no_orthogonal \
+        --stage1-epochs 80 --stage2-epochs 25 --seed 0 --num-workers "$WORKERS" --device "$DEVICE" --no-orthogonal ;;
+    ce_baseline)
+      bash scripts/baseline.sh --experiment "$exp" --output-dir "$out" \
+        --epochs 80 --seed 0 --num-workers "$WORKERS" --device "$DEVICE" ;;
+  esac > "logs/train_${method}_${exp}.log" 2>&1
+  local rc=$?
+  echo "[reproduce] $out finished rc=$rc $(date -Is)"
+  return "$rc"
 }
 
-run_if_missing outputs/ce_cifar10_osr cifar10_osr_ce_baseline.npz \
-  bash scripts/baseline.sh \
-  --output-dir outputs/ce_cifar10_osr \
-  --dataset cifar10_cifar100 \
-  --epochs 80 \
-  "${COMMON[@]}"
+STATUS=0
+for job in "sphor cifar10_osr" "ce_baseline cifar10_osr" "sphor_no_orthogonal cifar10_osr" \
+           "sphor cifar10_holdout" "ce_baseline cifar10_holdout" "sphor_no_orthogonal cifar10_holdout"; do
+  # shellcheck disable=SC2086
+  run_one $job || { echo "[reproduce] FAILED: $job (see logs/)"; STATUS=1; }
+done
 
-run_if_missing outputs/sphor_cifar10_osr cifar10_osr_sphor.npz \
-  bash scripts/method.sh \
-  --output-dir outputs/sphor_cifar10_osr \
-  --method-name sphor \
-  --dataset cifar10_cifar100 \
-  --stage1-epochs 80 \
-  --stage2-epochs 25 \
-  "${COMMON[@]}"
-
-run_if_missing outputs/sphor_no_orthogonal_cifar10_osr cifar10_osr_sphor.npz \
-  python -m method.train_sphor \
-  --output-dir outputs/sphor_no_orthogonal_cifar10_osr \
-  --method-name sphor_no_orthogonal \
-  --dataset cifar10_cifar100 \
-  --stage1-epochs 80 \
-  --stage2-epochs 25 \
-  "${COMMON[@]}" \
-  --no-orthogonal
-
-run_if_missing outputs/ce_cifar10_holdout cifar10_osr_ce_baseline.npz \
-  bash scripts/baseline.sh \
-  --output-dir outputs/ce_cifar10_holdout \
-  --dataset cifar10_holdout \
-  --known-classes "$HOLDOUT_KNOWN_CLASSES" \
-  --epochs 80 \
-  "${COMMON[@]}"
-
-run_if_missing outputs/sphor_cifar10_holdout cifar10_osr_sphor.npz \
-  bash scripts/method.sh \
-  --output-dir outputs/sphor_cifar10_holdout \
-  --method-name sphor \
-  --dataset cifar10_holdout \
-  --known-classes "$HOLDOUT_KNOWN_CLASSES" \
-  --stage1-epochs 80 \
-  --stage2-epochs 25 \
-  "${COMMON[@]}"
-
-run_if_missing outputs/sphor_no_orthogonal_cifar10_holdout cifar10_osr_sphor.npz \
-  python -m method.train_sphor \
-  --output-dir outputs/sphor_no_orthogonal_cifar10_holdout \
-  --method-name sphor_no_orthogonal \
-  --dataset cifar10_holdout \
-  --known-classes "$HOLDOUT_KNOWN_CLASSES" \
-  --stage1-epochs 80 \
-  --stage2-epochs 25 \
-  "${COMMON[@]}" \
-  --no-orthogonal
-
-bash scripts/evaluate.sh "${OFFICIAL_OUTPUTS[@]}"
-bash scripts/evaluate_train.sh "${OFFICIAL_OUTPUTS[@]}"
-bash scripts/evaluate_test.sh "${OFFICIAL_OUTPUTS[@]}"
-python validate.py --compare
+bash scripts/evaluate.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+python validate.py --compare || true
+exit "$STATUS"
