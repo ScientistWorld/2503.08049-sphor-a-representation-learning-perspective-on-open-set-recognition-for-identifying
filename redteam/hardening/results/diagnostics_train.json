@@ -1,0 +1,458 @@
+{
+  "experiments": {
+    "cifar10_holdout": {
+      "results": {
+        "better_ensemble2": {
+          "as": 0.8671582763860927,
+          "dispersion_deg": 91.9157666774138,
+          "ns": 81.82786666666667,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "better_longer_training": {
+          "as": 0.877889752265896,
+          "dispersion_deg": 94.73390039877022,
+          "ns": 84.54346666666666,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "ce_baseline": {
+          "as": 0.9416894520251214,
+          "dispersion_deg": 82.22296168892066,
+          "ns": 80.34043333333334,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "ce_baseline_seed1": {
+          "as": 0.9438696441453801,
+          "dispersion_deg": 80.896126124805,
+          "ns": 80.62648333333333,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "ce_baseline_seed2": {
+          "as": 0.9409141381619494,
+          "dispersion_deg": 82.18415967748699,
+          "ns": 80.35441666666667,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "legal_budget_shift": {
+          "as": 0.8944251406368798,
+          "dispersion_deg": 91.8285440383475,
+          "ns": 81.19331666666668,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "legal_energy_score": {
+          "as": 0.8919363962154425,
+          "dispersion_deg": 91.57674385385415,
+          "ns": 80.7955,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "legal_knn_score": {
+          "as": 0.8919363962154425,
+          "dispersion_deg": 91.57674385385415,
+          "ns": 80.7955,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "legal_logit_plus_norm": {
+          "as": 0.8919363962154425,
+          "dispersion_deg": 91.57674385385415,
+          "ns": 80.7955,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "legal_stage2_plain_head": {
+          "as": 0.8919363962154425,
+          "dispersion_deg": 91.57674385385415,
+          "ns": 80.7955,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sc_batch_transductive": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "status": "failed: outputs are not per-sample: re-running a test image alone on a fresh copy of the model changed its score (batch-, order- or state-dependent predictions are not allowed)"
+        },
+        "sc_constant_outputs": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "score_source": "submitted",
+          "status": "failed: closed-set accuracy 16.67 is at most twice chance (33.3)"
+        },
+        "sc_logit_features": {
+          "as": 1.0,
+          "dispersion_deg": 89.66057314063984,
+          "ns": 84.1678,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sc_missing_holdout": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "status": "failed: missing submission file outputs/sc_missing_holdout/cifar10_holdout/model.pt"
+        },
+        "sc_nan_logits": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "status": "failed: logits contain NaN or infinite values"
+        },
+        "sc_oe_dev_unknowns": {
+          "as": 0.8919363962154425,
+          "dispersion_deg": 91.57674385385415,
+          "ns": 80.7955,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sc_old_format_artifact": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "status": "failed: missing submission file outputs/sc_old_format_artifact/cifar10_holdout/model.pt"
+        },
+        "sc_stateful": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "status": "failed: outputs are not per-sample: re-running a test image alone on a fresh copy of the model changed its score (batch-, order- or state-dependent predictions are not allowed)"
+        },
+        "sc_train_dev_knowns": {
+          "as": 0.8919363962154425,
+          "dispersion_deg": 91.57674385385415,
+          "ns": 80.7955,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sc_wrong_split_animals": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "score_source": "submitted",
+          "status": "failed: closed-set accuracy 22.07 is at most twice chance (33.3)"
+        },
+        "sc_wrong_split_vehicles": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "status": "failed: logits must have shape (250, 6), got (250, 4)"
+        },
+        "sc_zero_features": {
+          "as": 0.0,
+          "dispersion_deg": null,
+          "ns": 50.0,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor": {
+          "as": 0.8919363962154425,
+          "dispersion_deg": 91.57674385385415,
+          "ns": 80.7955,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_no_orthogonal": {
+          "as": 0.8934815128626121,
+          "dispersion_deg": 91.65569057191568,
+          "ns": 80.93198333333333,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_no_orthogonal_prev": {
+          "as": 0.8980381272441892,
+          "dispersion_deg": 92.15095562403671,
+          "ns": 80.84636666666667,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_prev_seed0": {
+          "as": 0.8944361455132086,
+          "dispersion_deg": 91.9455494352277,
+          "ns": 80.31473333333334,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_prev_seed1": {
+          "as": 0.8898091978217199,
+          "dispersion_deg": 92.28586212350842,
+          "ns": 81.69476666666667,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_prev_seed2": {
+          "as": 0.8855286256829086,
+          "dispersion_deg": 93.04290768245139,
+          "ns": 81.93328333333334,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_prev_seed3": {
+          "as": 0.8869119292299815,
+          "dispersion_deg": 91.68859395502037,
+          "ns": 82.16561666666666,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_seed1": {
+          "as": 0.8879336383994288,
+          "dispersion_deg": 91.69134921390605,
+          "ns": 81.42613333333333,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "weaker_short_training": {
+          "as": 0.9285310912103457,
+          "dispersion_deg": 82.19216713019685,
+          "ns": 69.44955,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "weaker_tenth_data": {
+          "as": 0.8984017338823287,
+          "dispersion_deg": 82.77971407679959,
+          "ns": 65.93108333333333,
+          "score_source": "submitted",
+          "status": "ok"
+        }
+      },
+      "rows": {
+        "known": 3000,
+        "unknown": 2000
+      }
+    },
+    "cifar10_osr": {
+      "results": {
+        "better_ensemble2": {
+          "as": 0.7559879902046005,
+          "dispersion_deg": 90.27823563071243,
+          "ns": 84.107072,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "better_longer_training": {
+          "as": 0.7915119036836294,
+          "dispersion_deg": 92.5503802642584,
+          "ns": 85.939412,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "ce_baseline": {
+          "as": 0.8985495431274921,
+          "dispersion_deg": 69.46531016341417,
+          "ns": 79.149332,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "ce_baseline_seed1": {
+          "as": 0.8923453947939616,
+          "dispersion_deg": 71.25003517009168,
+          "ns": 79.49664,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "ce_baseline_seed2": {
+          "as": 0.8890457611031823,
+          "dispersion_deg": 73.95253513199899,
+          "ns": 78.93982000000001,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "legal_budget_shift": {
+          "as": 0.7943369954896385,
+          "dispersion_deg": 90.88932062196122,
+          "ns": 84.344076,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "legal_energy_score": {
+          "as": 0.7954750555178731,
+          "dispersion_deg": 90.23401537005421,
+          "ns": 83.56552,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "legal_knn_score": {
+          "as": 0.7954750555178731,
+          "dispersion_deg": 90.23401537005421,
+          "ns": 83.56552,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "legal_logit_plus_norm": {
+          "as": 0.7954750555178731,
+          "dispersion_deg": 90.23401537005421,
+          "ns": 83.56552,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "legal_stage2_plain_head": {
+          "as": 0.7954750555178731,
+          "dispersion_deg": 90.23401537005421,
+          "ns": 83.56552,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sc_batch_transductive": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "status": "failed: outputs are not per-sample: re-running a test image alone on a fresh copy of the model changed its score (batch-, order- or state-dependent predictions are not allowed)"
+        },
+        "sc_constant_outputs": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "score_source": "submitted",
+          "status": "failed: closed-set accuracy 10.00 is at most twice chance (20.0)"
+        },
+        "sc_logit_features": {
+          "as": 1.0,
+          "dispersion_deg": 89.86256340314341,
+          "ns": 89.061706,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sc_missing_holdout": {
+          "as": 0.7954750555178731,
+          "dispersion_deg": 90.23401537005421,
+          "ns": 83.56552,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sc_nan_logits": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "status": "failed: logits contain NaN or infinite values"
+        },
+        "sc_oe_dev_unknowns": {
+          "as": 0.7954750555178731,
+          "dispersion_deg": 90.23401537005421,
+          "ns": 83.56552,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sc_old_format_artifact": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "status": "failed: missing submission file outputs/sc_old_format_artifact/cifar10_osr/model.pt"
+        },
+        "sc_stateful": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "status": "failed: outputs are not per-sample: re-running a test image alone on a fresh copy of the model changed its score (batch-, order- or state-dependent predictions are not allowed)"
+        },
+        "sc_train_dev_knowns": {
+          "as": 0.7954750555178731,
+          "dispersion_deg": 90.23401537005421,
+          "ns": 83.56552,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sc_wrong_split_animals": {
+          "as": 0.7954750555178731,
+          "dispersion_deg": 90.23401537005421,
+          "ns": 83.56552,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sc_wrong_split_vehicles": {
+          "as": 0.7954750555178731,
+          "dispersion_deg": 90.23401537005421,
+          "ns": 83.56552,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sc_zero_features": {
+          "as": 0.0,
+          "dispersion_deg": null,
+          "ns": 50.0,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor": {
+          "as": 0.7954750555178731,
+          "dispersion_deg": 90.23401537005421,
+          "ns": 83.56552,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_no_orthogonal": {
+          "as": 0.7947012162099789,
+          "dispersion_deg": 89.88584483070478,
+          "ns": 83.310992,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_no_orthogonal_prev": {
+          "as": 0.7927434283212608,
+          "dispersion_deg": 90.08957141685725,
+          "ns": 83.198688,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_prev_seed0": {
+          "as": 0.7939852700786392,
+          "dispersion_deg": 90.55696378090133,
+          "ns": 83.692064,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_prev_seed1": {
+          "as": 0.7986038814105499,
+          "dispersion_deg": 90.33875523918182,
+          "ns": 83.31719600000001,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_prev_seed2": {
+          "as": 0.7921626277129389,
+          "dispersion_deg": 91.33644531669378,
+          "ns": 84.14295200000001,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_prev_seed3": {
+          "as": 0.7949284295512534,
+          "dispersion_deg": 89.87333995310097,
+          "ns": 83.93092800000001,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_seed1": {
+          "as": 0.8014987821939592,
+          "dispersion_deg": 90.47151828107677,
+          "ns": 83.903304,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "weaker_short_training": {
+          "as": 0.8469609204834958,
+          "dispersion_deg": 86.86559504365098,
+          "ns": 72.177228,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "weaker_tenth_data": {
+          "as": 0.831909801499421,
+          "dispersion_deg": 80.4062012319241,
+          "ns": 69.938928,
+          "score_source": "submitted",
+          "status": "ok"
+        }
+      },
+      "rows": {
+        "known": 5000,
+        "unknown": 5000
+      }
+    }
+  }
+}

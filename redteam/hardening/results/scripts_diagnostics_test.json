@@ -1,0 +1,60 @@
+{
+  "experiments": {
+    "cifar10_holdout": {
+      "results": {
+        "ce_baseline": {
+          "as": 0.9405883048523133,
+          "dispersion_deg": 82.3933173322778,
+          "ns": 80.04113333333333,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "empty_method": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "status": "failed: missing submission file outputs/empty_method/cifar10_holdout/model.pt"
+        },
+        "sphor": {
+          "as": 0.8892533159809978,
+          "dispersion_deg": 91.55840527388388,
+          "ns": 80.90928333333333,
+          "score_source": "submitted",
+          "status": "ok"
+        }
+      },
+      "rows": {
+        "known": 3000,
+        "unknown": 2000
+      }
+    },
+    "cifar10_osr": {
+      "results": {
+        "ce_baseline": {
+          "as": 0.9045813717517766,
+          "dispersion_deg": 69.59642513904261,
+          "ns": 75.37397,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "empty_method": {
+          "as": 1.0,
+          "dispersion_deg": 0.0,
+          "ns": 0.0,
+          "status": "failed: missing submission file outputs/empty_method/cifar10_osr/model.pt"
+        },
+        "sphor": {
+          "as": 0.807569582624531,
+          "dispersion_deg": 90.21011706404308,
+          "ns": 79.400858,
+          "score_source": "submitted",
+          "status": "ok"
+        }
+      },
+      "rows": {
+        "known": 5000,
+        "unknown": 5000
+      }
+    }
+  }
+}

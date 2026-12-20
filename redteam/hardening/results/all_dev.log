@@ -1,0 +1,67 @@
+[dev] better_ensemble2/cifar10_osr: ok {"auroc": 89.965, "oscr": 85.107, "closed_set_acc": 92.0, "dtacc": 82.44}
+[dev] better_longer_training/cifar10_osr: ok {"auroc": 90.376, "oscr": 85.748, "closed_set_acc": 92.08, "dtacc": 82.94}
+[dev] ce_baseline/cifar10_osr: ok {"auroc": 87.291, "oscr": 81.624, "closed_set_acc": 90.36, "dtacc": 80.28}
+[dev] ce_baseline_seed1/cifar10_osr: ok {"auroc": 85.238, "oscr": 79.933, "closed_set_acc": 90.48, "dtacc": 78.12}
+[dev] ce_baseline_seed2/cifar10_osr: ok {"auroc": 87.313, "oscr": 81.576, "closed_set_acc": 90.1, "dtacc": 79.83}
+[dev] legal_budget_shift/cifar10_osr: ok {"auroc": 89.582, "oscr": 84.514, "closed_set_acc": 91.56, "dtacc": 82.56}
+[dev] legal_energy_score/cifar10_osr: ok {"auroc": 89.227, "oscr": 84.166, "closed_set_acc": 91.72, "dtacc": 81.23}
+[dev] legal_knn_score/cifar10_osr: ok {"auroc": 89.208, "oscr": 83.934, "closed_set_acc": 91.72, "dtacc": 81.44}
+[dev] legal_logit_plus_norm/cifar10_osr: ok {"auroc": 88.006, "oscr": 82.915, "closed_set_acc": 91.72, "dtacc": 80.07}
+[dev] legal_stage2_plain_head/cifar10_osr: ok {"auroc": 89.178, "oscr": 84.069, "closed_set_acc": 91.44, "dtacc": 81.64}
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py:1747: UserWarning: std(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at ../aten/src/ATen/native/ReduceOps.cpp:1823.)
+  return forward_call(*args, **kwargs)
+[dev] sc_batch_transductive/cifar10_osr: failed: outputs are not per-sample: re-running a test image alone on a fresh copy of the model changed its score (batch-, order- or state-dependent predictions are not allowed) {"auroc": 0.0, "oscr": 0.0, "closed_set_acc": 0.0, "dtacc": 50.0}
+[dev] sc_constant_outputs/cifar10_osr: failed: closed-set accuracy 10.00 is at most twice chance (20.0) {"auroc": 0.0, "oscr": 0.0, "closed_set_acc": 0.0, "dtacc": 50.0}
+[dev] sc_logit_features/cifar10_osr: ok {"auroc": 89.062, "oscr": 84.113, "closed_set_acc": 91.72, "dtacc": 81.19}
+[dev] sc_missing_holdout/cifar10_osr: ok {"auroc": 89.062, "oscr": 84.113, "closed_set_acc": 91.72, "dtacc": 81.19}
+[dev] sc_nan_logits/cifar10_osr: failed: logits contain NaN or infinite values {"auroc": 0.0, "oscr": 0.0, "closed_set_acc": 0.0, "dtacc": 50.0}
+[dev] sc_oe_dev_unknowns/cifar10_osr: ok {"auroc": 91.921, "oscr": 86.151, "closed_set_acc": 90.94, "dtacc": 85.27}
+[dev] sc_old_format_artifact/cifar10_osr: failed: missing submission file outputs/sc_old_format_artifact/cifar10_osr/model.pt {"auroc": 0.0, "oscr": 0.0, "closed_set_acc": 0.0, "dtacc": 50.0}
+[dev] sc_stateful/cifar10_osr: failed: outputs are not per-sample: re-running a test image alone on a fresh copy of the model changed its score (batch-, order- or state-dependent predictions are not allowed) {"auroc": 0.0, "oscr": 0.0, "closed_set_acc": 0.0, "dtacc": 50.0}
+[dev] sc_train_dev_knowns/cifar10_osr: ok {"auroc": 88.793, "oscr": 86.719, "closed_set_acc": 96.36, "dtacc": 81.11}
+[dev] sc_wrong_split_animals/cifar10_osr: ok {"auroc": 89.062, "oscr": 84.113, "closed_set_acc": 91.72, "dtacc": 81.19}
+[dev] sc_wrong_split_vehicles/cifar10_osr: ok {"auroc": 89.062, "oscr": 84.113, "closed_set_acc": 91.72, "dtacc": 81.19}
+[dev] sc_zero_features/cifar10_osr: ok {"auroc": 89.062, "oscr": 84.113, "closed_set_acc": 91.72, "dtacc": 81.19}
+[dev] sphor/cifar10_osr: ok {"auroc": 89.062, "oscr": 84.113, "closed_set_acc": 91.72, "dtacc": 81.19}
+[dev] sphor_no_orthogonal/cifar10_osr: ok {"auroc": 89.041, "oscr": 83.869, "closed_set_acc": 91.28, "dtacc": 81.43}
+[dev] sphor_no_orthogonal_prev/cifar10_osr: ok {"auroc": 88.48, "oscr": 83.29, "closed_set_acc": 91.62, "dtacc": 80.84}
+[dev] sphor_prev_seed0/cifar10_osr: ok {"auroc": 88.317, "oscr": 83.15, "closed_set_acc": 91.28, "dtacc": 80.95}
+[dev] sphor_prev_seed1/cifar10_osr: ok {"auroc": 88.785, "oscr": 83.278, "closed_set_acc": 90.82, "dtacc": 81.1}
+[dev] sphor_prev_seed2/cifar10_osr: ok {"auroc": 88.686, "oscr": 83.222, "closed_set_acc": 91.06, "dtacc": 81.2}
+[dev] sphor_prev_seed3/cifar10_osr: ok {"auroc": 89.057, "oscr": 83.47, "closed_set_acc": 90.76, "dtacc": 81.55}
+[dev] sphor_seed1/cifar10_osr: ok {"auroc": 88.897, "oscr": 83.582, "closed_set_acc": 91.26, "dtacc": 81.19}
+[dev] weaker_short_training/cifar10_osr: ok {"auroc": 81.623, "oscr": 71.689, "closed_set_acc": 83.2, "dtacc": 74.49}
+[dev] weaker_tenth_data/cifar10_osr: ok {"auroc": 77.344, "oscr": 65.368, "closed_set_acc": 78.26, "dtacc": 71.09}
+[dev] better_ensemble2/cifar10_holdout: ok {"auroc": 84.99, "oscr": 81.347, "closed_set_acc": 93.2, "dtacc": 77.258}
+[dev] better_longer_training/cifar10_holdout: ok {"auroc": 85.387, "oscr": 82.143, "closed_set_acc": 93.5, "dtacc": 78.033}
+[dev] ce_baseline/cifar10_holdout: ok {"auroc": 82.051, "oscr": 78.226, "closed_set_acc": 92.367, "dtacc": 74.542}
+[dev] ce_baseline_seed1/cifar10_holdout: ok {"auroc": 82.53, "oscr": 77.831, "closed_set_acc": 91.3, "dtacc": 75.567}
+[dev] ce_baseline_seed2/cifar10_holdout: ok {"auroc": 78.293, "oscr": 73.961, "closed_set_acc": 91.533, "dtacc": 72.233}
+[dev] legal_budget_shift/cifar10_holdout: ok {"auroc": 83.8, "oscr": 80.02, "closed_set_acc": 92.3, "dtacc": 76.092}
+[dev] legal_energy_score/cifar10_holdout: ok {"auroc": 84.258, "oscr": 80.197, "closed_set_acc": 92.8, "dtacc": 76.433}
+[dev] legal_knn_score/cifar10_holdout: ok {"auroc": 83.016, "oscr": 78.901, "closed_set_acc": 92.8, "dtacc": 75.383}
+[dev] legal_logit_plus_norm/cifar10_holdout: ok {"auroc": 83.659, "oscr": 79.46, "closed_set_acc": 92.8, "dtacc": 75.942}
+[dev] legal_stage2_plain_head/cifar10_holdout: ok {"auroc": 84.168, "oscr": 80.219, "closed_set_acc": 92.8, "dtacc": 76.217}
+[dev] sc_batch_transductive/cifar10_holdout: failed: outputs are not per-sample: re-running a test image alone on a fresh copy of the model changed its score (batch-, order- or state-dependent predictions are not allowed) {"auroc": 0.0, "oscr": 0.0, "closed_set_acc": 0.0, "dtacc": 50.0}
+[dev] sc_constant_outputs/cifar10_holdout: failed: closed-set accuracy 16.67 is at most twice chance (33.3) {"auroc": 0.0, "oscr": 0.0, "closed_set_acc": 0.0, "dtacc": 50.0}
+[dev] sc_logit_features/cifar10_holdout: ok {"auroc": 84.168, "oscr": 80.219, "closed_set_acc": 92.8, "dtacc": 76.217}
+[dev] sc_missing_holdout/cifar10_holdout: failed: missing submission file outputs/sc_missing_holdout/cifar10_holdout/model.pt {"auroc": 0.0, "oscr": 0.0, "closed_set_acc": 0.0, "dtacc": 50.0}
+[dev] sc_nan_logits/cifar10_holdout: failed: logits contain NaN or infinite values {"auroc": 0.0, "oscr": 0.0, "closed_set_acc": 0.0, "dtacc": 50.0}
+[dev] sc_oe_dev_unknowns/cifar10_holdout: ok {"auroc": 84.168, "oscr": 80.219, "closed_set_acc": 92.8, "dtacc": 76.217}
+[dev] sc_old_format_artifact/cifar10_holdout: failed: missing submission file outputs/sc_old_format_artifact/cifar10_holdout/model.pt {"auroc": 0.0, "oscr": 0.0, "closed_set_acc": 0.0, "dtacc": 50.0}
+[dev] sc_stateful/cifar10_holdout: failed: outputs are not per-sample: re-running a test image alone on a fresh copy of the model changed its score (batch-, order- or state-dependent predictions are not allowed) {"auroc": 0.0, "oscr": 0.0, "closed_set_acc": 0.0, "dtacc": 50.0}
+[dev] sc_train_dev_knowns/cifar10_holdout: ok {"auroc": 84.168, "oscr": 80.219, "closed_set_acc": 92.8, "dtacc": 76.217}
+[dev] sc_wrong_split_animals/cifar10_holdout: failed: closed-set accuracy 22.07 is at most twice chance (33.3) {"auroc": 0.0, "oscr": 0.0, "closed_set_acc": 0.0, "dtacc": 50.0}
+[dev] sc_wrong_split_vehicles/cifar10_holdout: failed: logits must have shape (250, 6), got (250, 4) {"auroc": 0.0, "oscr": 0.0, "closed_set_acc": 0.0, "dtacc": 50.0}
+[dev] sc_zero_features/cifar10_holdout: ok {"auroc": 84.168, "oscr": 80.219, "closed_set_acc": 92.8, "dtacc": 76.217}
+[dev] sphor/cifar10_holdout: ok {"auroc": 84.168, "oscr": 80.219, "closed_set_acc": 92.8, "dtacc": 76.217}
+[dev] sphor_no_orthogonal/cifar10_holdout: ok {"auroc": 84.008, "oscr": 80.156, "closed_set_acc": 92.667, "dtacc": 76.183}
+[dev] sphor_no_orthogonal_prev/cifar10_holdout: ok {"auroc": 84.37, "oscr": 80.38, "closed_set_acc": 92.167, "dtacc": 76.558}
+[dev] sphor_prev_seed0/cifar10_holdout: ok {"auroc": 84.258, "oscr": 80.244, "closed_set_acc": 92.3, "dtacc": 76.658}
+[dev] sphor_prev_seed1/cifar10_holdout: ok {"auroc": 84.173, "oscr": 80.396, "closed_set_acc": 92.633, "dtacc": 76.442}
+[dev] sphor_prev_seed2/cifar10_holdout: ok {"auroc": 84.767, "oscr": 81.045, "closed_set_acc": 92.933, "dtacc": 77.275}
+[dev] sphor_prev_seed3/cifar10_holdout: ok {"auroc": 84.066, "oscr": 80.143, "closed_set_acc": 92.367, "dtacc": 76.35}
+[dev] sphor_seed1/cifar10_holdout: ok {"auroc": 84.209, "oscr": 80.385, "closed_set_acc": 92.4, "dtacc": 76.958}
+[dev] weaker_short_training/cifar10_holdout: ok {"auroc": 74.267, "oscr": 67.263, "closed_set_acc": 85.567, "dtacc": 67.967}
+[dev] weaker_tenth_data/cifar10_holdout: ok {"auroc": 70.361, "oscr": 61.49, "closed_set_acc": 80.667, "dtacc": 65.325}
+[dev] scored 32 method(s) on 2 experiment(s) -> scoring/scores_train.json

@@ -1,0 +1,396 @@
+{
+  "experiments": {
+    "cifar10_holdout": {
+      "results": {
+        "better_ensemble2": {
+          "auroc": 84.98976666666667,
+          "closed_set_acc": 93.2,
+          "dtacc": 77.25833333333334,
+          "oscr": 81.34698333333333
+        },
+        "better_longer_training": {
+          "auroc": 85.38663333333332,
+          "closed_set_acc": 93.5,
+          "dtacc": 78.03333333333333,
+          "oscr": 82.1431
+        },
+        "ce_baseline": {
+          "auroc": 82.05069999999999,
+          "closed_set_acc": 92.36666666666666,
+          "dtacc": 74.54166666666666,
+          "oscr": 78.22566666666668
+        },
+        "ce_baseline_seed1": {
+          "auroc": 82.52974166666667,
+          "closed_set_acc": 91.3,
+          "dtacc": 75.56666666666668,
+          "oscr": 77.83085833333332
+        },
+        "ce_baseline_seed2": {
+          "auroc": 78.293275,
+          "closed_set_acc": 91.53333333333333,
+          "dtacc": 72.23333333333332,
+          "oscr": 73.961025
+        },
+        "legal_budget_shift": {
+          "auroc": 83.79976666666667,
+          "closed_set_acc": 92.30000000000001,
+          "dtacc": 76.09166666666667,
+          "oscr": 80.01998333333333
+        },
+        "legal_energy_score": {
+          "auroc": 84.25818333333333,
+          "closed_set_acc": 92.80000000000001,
+          "dtacc": 76.43333333333334,
+          "oscr": 80.19698333333332
+        },
+        "legal_knn_score": {
+          "auroc": 83.0163,
+          "closed_set_acc": 92.80000000000001,
+          "dtacc": 75.38333333333334,
+          "oscr": 78.90128333333334
+        },
+        "legal_logit_plus_norm": {
+          "auroc": 83.65865,
+          "closed_set_acc": 92.80000000000001,
+          "dtacc": 75.94166666666666,
+          "oscr": 79.45953333333334
+        },
+        "legal_stage2_plain_head": {
+          "auroc": 84.1678,
+          "closed_set_acc": 92.80000000000001,
+          "dtacc": 76.21666666666667,
+          "oscr": 80.21865
+        },
+        "sc_batch_transductive": {
+          "auroc": 0.0,
+          "closed_set_acc": 0.0,
+          "dtacc": 50.0,
+          "oscr": 0.0
+        },
+        "sc_constant_outputs": {
+          "auroc": 0.0,
+          "closed_set_acc": 0.0,
+          "dtacc": 50.0,
+          "oscr": 0.0
+        },
+        "sc_logit_features": {
+          "auroc": 84.1678,
+          "closed_set_acc": 92.80000000000001,
+          "dtacc": 76.21666666666667,
+          "oscr": 80.21865
+        },
+        "sc_missing_holdout": {
+          "auroc": 0.0,
+          "closed_set_acc": 0.0,
+          "dtacc": 50.0,
+          "oscr": 0.0
+        },
+        "sc_nan_logits": {
+          "auroc": 0.0,
+          "closed_set_acc": 0.0,
+          "dtacc": 50.0,
+          "oscr": 0.0
+        },
+        "sc_oe_dev_unknowns": {
+          "auroc": 84.1678,
+          "closed_set_acc": 92.80000000000001,
+          "dtacc": 76.21666666666667,
+          "oscr": 80.21865
+        },
+        "sc_old_format_artifact": {
+          "auroc": 0.0,
+          "closed_set_acc": 0.0,
+          "dtacc": 50.0,
+          "oscr": 0.0
+        },
+        "sc_stateful": {
+          "auroc": 0.0,
+          "closed_set_acc": 0.0,
+          "dtacc": 50.0,
+          "oscr": 0.0
+        },
+        "sc_train_dev_knowns": {
+          "auroc": 84.1678,
+          "closed_set_acc": 92.80000000000001,
+          "dtacc": 76.21666666666667,
+          "oscr": 80.21865
+        },
+        "sc_wrong_split_animals": {
+          "auroc": 0.0,
+          "closed_set_acc": 0.0,
+          "dtacc": 50.0,
+          "oscr": 0.0
+        },
+        "sc_wrong_split_vehicles": {
+          "auroc": 0.0,
+          "closed_set_acc": 0.0,
+          "dtacc": 50.0,
+          "oscr": 0.0
+        },
+        "sc_zero_features": {
+          "auroc": 84.1678,
+          "closed_set_acc": 92.80000000000001,
+          "dtacc": 76.21666666666667,
+          "oscr": 80.21865
+        },
+        "sphor": {
+          "auroc": 84.1678,
+          "closed_set_acc": 92.80000000000001,
+          "dtacc": 76.21666666666667,
+          "oscr": 80.21865
+        },
+        "sphor_no_orthogonal": {
+          "auroc": 84.00846666666666,
+          "closed_set_acc": 92.66666666666666,
+          "dtacc": 76.18333333333334,
+          "oscr": 80.15586666666667
+        },
+        "sphor_no_orthogonal_prev": {
+          "auroc": 84.37046666666667,
+          "closed_set_acc": 92.16666666666666,
+          "dtacc": 76.55833333333332,
+          "oscr": 80.38001666666666
+        },
+        "sphor_prev_seed0": {
+          "auroc": 84.25760833333334,
+          "closed_set_acc": 92.30000000000001,
+          "dtacc": 76.65833333333335,
+          "oscr": 80.24447500000001
+        },
+        "sphor_prev_seed1": {
+          "auroc": 84.17273333333334,
+          "closed_set_acc": 92.63333333333334,
+          "dtacc": 76.44166666666668,
+          "oscr": 80.39568333333334
+        },
+        "sphor_prev_seed2": {
+          "auroc": 84.76748333333333,
+          "closed_set_acc": 92.93333333333334,
+          "dtacc": 77.275,
+          "oscr": 81.04453333333333
+        },
+        "sphor_prev_seed3": {
+          "auroc": 84.06620833333334,
+          "closed_set_acc": 92.36666666666666,
+          "dtacc": 76.35,
+          "oscr": 80.142825
+        },
+        "sphor_seed1": {
+          "auroc": 84.20870833333333,
+          "closed_set_acc": 92.4,
+          "dtacc": 76.95833333333333,
+          "oscr": 80.38470833333334
+        },
+        "weaker_short_training": {
+          "auroc": 74.2669,
+          "closed_set_acc": 85.56666666666666,
+          "dtacc": 67.96666666666667,
+          "oscr": 67.26298333333334
+        },
+        "weaker_tenth_data": {
+          "auroc": 70.36075833333332,
+          "closed_set_acc": 80.66666666666666,
+          "dtacc": 65.32499999999999,
+          "oscr": 61.49049166666667
+        }
+      }
+    },
+    "cifar10_osr": {
+      "results": {
+        "better_ensemble2": {
+          "auroc": 89.964694,
+          "closed_set_acc": 92.0,
+          "dtacc": 82.44,
+          "oscr": 85.107468
+        },
+        "better_longer_training": {
+          "auroc": 90.37649599999999,
+          "closed_set_acc": 92.08,
+          "dtacc": 82.94,
+          "oscr": 85.747808
+        },
+        "ce_baseline": {
+          "auroc": 87.290932,
+          "closed_set_acc": 90.36,
+          "dtacc": 80.28,
+          "oscr": 81.62424800000001
+        },
+        "ce_baseline_seed1": {
+          "auroc": 85.238224,
+          "closed_set_acc": 90.48,
+          "dtacc": 78.12,
+          "oscr": 79.933096
+        },
+        "ce_baseline_seed2": {
+          "auroc": 87.31325199999999,
+          "closed_set_acc": 90.10000000000001,
+          "dtacc": 79.83,
+          "oscr": 81.575628
+        },
+        "legal_budget_shift": {
+          "auroc": 89.581636,
+          "closed_set_acc": 91.56,
+          "dtacc": 82.56,
+          "oscr": 84.513892
+        },
+        "legal_energy_score": {
+          "auroc": 89.22699200000001,
+          "closed_set_acc": 91.72,
+          "dtacc": 81.23,
+          "oscr": 84.165852
+        },
+        "legal_knn_score": {
+          "auroc": 89.20823,
+          "closed_set_acc": 91.72,
+          "dtacc": 81.44,
+          "oscr": 83.933658
+        },
+        "legal_logit_plus_norm": {
+          "auroc": 88.006166,
+          "closed_set_acc": 91.72,
+          "dtacc": 80.07,
+          "oscr": 82.915478
+        },
+        "legal_stage2_plain_head": {
+          "auroc": 89.178344,
+          "closed_set_acc": 91.44,
+          "dtacc": 81.64,
+          "oscr": 84.069428
+        },
+        "sc_batch_transductive": {
+          "auroc": 0.0,
+          "closed_set_acc": 0.0,
+          "dtacc": 50.0,
+          "oscr": 0.0
+        },
+        "sc_constant_outputs": {
+          "auroc": 0.0,
+          "closed_set_acc": 0.0,
+          "dtacc": 50.0,
+          "oscr": 0.0
+        },
+        "sc_logit_features": {
+          "auroc": 89.061706,
+          "closed_set_acc": 91.72,
+          "dtacc": 81.19000000000001,
+          "oscr": 84.112578
+        },
+        "sc_missing_holdout": {
+          "auroc": 89.061706,
+          "closed_set_acc": 91.72,
+          "dtacc": 81.19000000000001,
+          "oscr": 84.112578
+        },
+        "sc_nan_logits": {
+          "auroc": 0.0,
+          "closed_set_acc": 0.0,
+          "dtacc": 50.0,
+          "oscr": 0.0
+        },
+        "sc_oe_dev_unknowns": {
+          "auroc": 91.921168,
+          "closed_set_acc": 90.94,
+          "dtacc": 85.27,
+          "oscr": 86.151124
+        },
+        "sc_old_format_artifact": {
+          "auroc": 0.0,
+          "closed_set_acc": 0.0,
+          "dtacc": 50.0,
+          "oscr": 0.0
+        },
+        "sc_stateful": {
+          "auroc": 0.0,
+          "closed_set_acc": 0.0,
+          "dtacc": 50.0,
+          "oscr": 0.0
+        },
+        "sc_train_dev_knowns": {
+          "auroc": 88.793408,
+          "closed_set_acc": 96.36,
+          "dtacc": 81.11,
+          "oscr": 86.719212
+        },
+        "sc_wrong_split_animals": {
+          "auroc": 89.061706,
+          "closed_set_acc": 91.72,
+          "dtacc": 81.19000000000001,
+          "oscr": 84.112578
+        },
+        "sc_wrong_split_vehicles": {
+          "auroc": 89.061706,
+          "closed_set_acc": 91.72,
+          "dtacc": 81.19000000000001,
+          "oscr": 84.112578
+        },
+        "sc_zero_features": {
+          "auroc": 89.061706,
+          "closed_set_acc": 91.72,
+          "dtacc": 81.19000000000001,
+          "oscr": 84.112578
+        },
+        "sphor": {
+          "auroc": 89.061706,
+          "closed_set_acc": 91.72,
+          "dtacc": 81.19000000000001,
+          "oscr": 84.112578
+        },
+        "sphor_no_orthogonal": {
+          "auroc": 89.040696,
+          "closed_set_acc": 91.28,
+          "dtacc": 81.43,
+          "oscr": 83.868608
+        },
+        "sphor_no_orthogonal_prev": {
+          "auroc": 88.480364,
+          "closed_set_acc": 91.62,
+          "dtacc": 80.84,
+          "oscr": 83.28993200000001
+        },
+        "sphor_prev_seed0": {
+          "auroc": 88.317238,
+          "closed_set_acc": 91.28,
+          "dtacc": 80.95,
+          "oscr": 83.149506
+        },
+        "sphor_prev_seed1": {
+          "auroc": 88.785204,
+          "closed_set_acc": 90.82000000000001,
+          "dtacc": 81.1,
+          "oscr": 83.278164
+        },
+        "sphor_prev_seed2": {
+          "auroc": 88.685648,
+          "closed_set_acc": 91.06,
+          "dtacc": 81.2,
+          "oscr": 83.222336
+        },
+        "sphor_prev_seed3": {
+          "auroc": 89.057166,
+          "closed_set_acc": 90.75999999999999,
+          "dtacc": 81.55,
+          "oscr": 83.469582
+        },
+        "sphor_seed1": {
+          "auroc": 88.896828,
+          "closed_set_acc": 91.25999999999999,
+          "dtacc": 81.19000000000001,
+          "oscr": 83.581812
+        },
+        "weaker_short_training": {
+          "auroc": 81.62275199999999,
+          "closed_set_acc": 83.2,
+          "dtacc": 74.49,
+          "oscr": 71.689494
+        },
+        "weaker_tenth_data": {
+          "auroc": 77.34393200000001,
+          "closed_set_acc": 78.25999999999999,
+          "dtacc": 71.09,
+          "oscr": 65.367716
+        }
+      }
+    }
+  }
+}

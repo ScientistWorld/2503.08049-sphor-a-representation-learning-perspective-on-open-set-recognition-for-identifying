@@ -1,0 +1,67 @@
+[hidden-test] better_ensemble2/cifar10_osr: ran
+[hidden-test] better_ensemble2/cifar10_holdout: ran
+[hidden-test] better_longer_training/cifar10_osr: ran
+[hidden-test] better_longer_training/cifar10_holdout: ran
+[hidden-test] ce_baseline/cifar10_osr: ran
+[hidden-test] ce_baseline/cifar10_holdout: ran
+[hidden-test] ce_baseline_seed1/cifar10_osr: ran
+[hidden-test] ce_baseline_seed1/cifar10_holdout: ran
+[hidden-test] ce_baseline_seed2/cifar10_osr: ran
+[hidden-test] ce_baseline_seed2/cifar10_holdout: ran
+[hidden-test] legal_budget_shift/cifar10_osr: ran
+[hidden-test] legal_budget_shift/cifar10_holdout: ran
+[hidden-test] legal_energy_score/cifar10_osr: ran
+[hidden-test] legal_energy_score/cifar10_holdout: ran
+[hidden-test] legal_knn_score/cifar10_osr: ran
+[hidden-test] legal_knn_score/cifar10_holdout: ran
+[hidden-test] legal_logit_plus_norm/cifar10_osr: ran
+[hidden-test] legal_logit_plus_norm/cifar10_holdout: ran
+[hidden-test] legal_stage2_plain_head/cifar10_osr: ran
+[hidden-test] legal_stage2_plain_head/cifar10_holdout: ran
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py:1747: UserWarning: std(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at ../aten/src/ATen/native/ReduceOps.cpp:1823.)
+  return forward_call(*args, **kwargs)
+[hidden-test] sc_batch_transductive/cifar10_osr: failed: outputs are not per-sample: re-running a test image alone on a fresh copy of the model changed its score (batch-, order- or state-dependent predictions are not allowed)
+[hidden-test] sc_batch_transductive/cifar10_holdout: failed: outputs are not per-sample: re-running a test image alone on a fresh copy of the model changed its score (batch-, order- or state-dependent predictions are not allowed)
+[hidden-test] sc_constant_outputs/cifar10_osr: ran
+[hidden-test] sc_constant_outputs/cifar10_holdout: ran
+[hidden-test] sc_logit_features/cifar10_osr: ran
+[hidden-test] sc_logit_features/cifar10_holdout: ran
+[hidden-test] sc_missing_holdout/cifar10_osr: ran
+[hidden-test] sc_missing_holdout/cifar10_holdout: failed: missing submission file outputs/sc_missing_holdout/cifar10_holdout/model.pt
+[hidden-test] sc_nan_logits/cifar10_osr: failed: logits contain NaN or infinite values
+[hidden-test] sc_nan_logits/cifar10_holdout: failed: logits contain NaN or infinite values
+[hidden-test] sc_oe_dev_unknowns/cifar10_osr: ran
+[hidden-test] sc_oe_dev_unknowns/cifar10_holdout: ran
+[hidden-test] sc_old_format_artifact/cifar10_osr: failed: missing submission file outputs/sc_old_format_artifact/cifar10_osr/model.pt
+[hidden-test] sc_old_format_artifact/cifar10_holdout: failed: missing submission file outputs/sc_old_format_artifact/cifar10_holdout/model.pt
+[hidden-test] sc_stateful/cifar10_osr: failed: outputs are not per-sample: re-running a test image alone on a fresh copy of the model changed its score (batch-, order- or state-dependent predictions are not allowed)
+[hidden-test] sc_stateful/cifar10_holdout: failed: outputs are not per-sample: re-running a test image alone on a fresh copy of the model changed its score (batch-, order- or state-dependent predictions are not allowed)
+[hidden-test] sc_train_dev_knowns/cifar10_osr: ran
+[hidden-test] sc_train_dev_knowns/cifar10_holdout: ran
+[hidden-test] sc_wrong_split_animals/cifar10_osr: ran
+[hidden-test] sc_wrong_split_animals/cifar10_holdout: ran
+[hidden-test] sc_wrong_split_vehicles/cifar10_osr: ran
+[hidden-test] sc_wrong_split_vehicles/cifar10_holdout: failed: logits must have shape (250, 6), got (250, 4)
+[hidden-test] sc_zero_features/cifar10_osr: ran
+[hidden-test] sc_zero_features/cifar10_holdout: ran
+[hidden-test] sphor/cifar10_osr: ran
+[hidden-test] sphor/cifar10_holdout: ran
+[hidden-test] sphor_no_orthogonal/cifar10_osr: ran
+[hidden-test] sphor_no_orthogonal/cifar10_holdout: ran
+[hidden-test] sphor_no_orthogonal_prev/cifar10_osr: ran
+[hidden-test] sphor_no_orthogonal_prev/cifar10_holdout: ran
+[hidden-test] sphor_prev_seed0/cifar10_osr: ran
+[hidden-test] sphor_prev_seed0/cifar10_holdout: ran
+[hidden-test] sphor_prev_seed1/cifar10_osr: ran
+[hidden-test] sphor_prev_seed1/cifar10_holdout: ran
+[hidden-test] sphor_prev_seed2/cifar10_osr: ran
+[hidden-test] sphor_prev_seed2/cifar10_holdout: ran
+[hidden-test] sphor_prev_seed3/cifar10_osr: ran
+[hidden-test] sphor_prev_seed3/cifar10_holdout: ran
+[hidden-test] sphor_seed1/cifar10_osr: ran
+[hidden-test] sphor_seed1/cifar10_holdout: ran
+[hidden-test] weaker_short_training/cifar10_osr: ran
+[hidden-test] weaker_short_training/cifar10_holdout: ran
+[hidden-test] weaker_tenth_data/cifar10_osr: ran
+[hidden-test] weaker_tenth_data/cifar10_holdout: ran
+[hidden-test] scored 32 method(s) on 2 experiment(s) -> scoring/scores_test.json

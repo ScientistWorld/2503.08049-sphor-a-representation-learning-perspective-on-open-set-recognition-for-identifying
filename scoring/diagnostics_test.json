@@ -1,0 +1,62 @@
+{
+  "experiments": {
+    "cifar10_holdout": {
+      "results": {
+        "ce_baseline": {
+          "as": 0.9405883048523133,
+          "dispersion_deg": 82.3933173322778,
+          "ns": 80.04113333333333,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor": {
+          "as": 0.8892533159809978,
+          "dispersion_deg": 91.55840527388388,
+          "ns": 80.90928333333333,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_no_orthogonal": {
+          "as": 0.8911796419255529,
+          "dispersion_deg": 91.60134773205588,
+          "ns": 81.29103333333333,
+          "score_source": "submitted",
+          "status": "ok"
+        }
+      },
+      "rows": {
+        "known": 3000,
+        "unknown": 2000
+      }
+    },
+    "cifar10_osr": {
+      "results": {
+        "ce_baseline": {
+          "as": 0.9045813717517766,
+          "dispersion_deg": 69.59642513904261,
+          "ns": 75.37397,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor": {
+          "as": 0.807569582624531,
+          "dispersion_deg": 90.21011706404308,
+          "ns": 79.400858,
+          "score_source": "submitted",
+          "status": "ok"
+        },
+        "sphor_no_orthogonal": {
+          "as": 0.8079026513957442,
+          "dispersion_deg": 89.84991829634963,
+          "ns": 79.595466,
+          "score_source": "submitted",
+          "status": "ok"
+        }
+      },
+      "rows": {
+        "known": 5000,
+        "unknown": 5000
+      }
+    }
+  }
+}

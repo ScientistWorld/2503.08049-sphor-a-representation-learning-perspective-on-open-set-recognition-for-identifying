@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim
-notes: ""
+notes: "Hardening check job: smoke test of the final code path; six reference runs (sphor, ce_baseline, sphor_no_orthogonal x 2 experiments) trained serially and alone from the final code; extra seeds + a legal variant on parallel lanes; gym score files; every variant/shortcut built as a TorchScript submission and run through the hidden test; summary in redteam/hardening/summary.md."

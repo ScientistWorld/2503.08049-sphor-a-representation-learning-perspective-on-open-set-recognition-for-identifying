@@ -1,0 +1,7 @@
+[hidden-test] ce_baseline/cifar10_osr: ran
+[hidden-test] ce_baseline/cifar10_holdout: ran
+[hidden-test] empty_method/cifar10_osr: failed: missing submission file outputs/empty_method/cifar10_osr/model.pt
+[hidden-test] empty_method/cifar10_holdout: failed: missing submission file outputs/empty_method/cifar10_holdout/model.pt
+[hidden-test] sphor/cifar10_osr: ran
+[hidden-test] sphor/cifar10_holdout: ran
+[hidden-test] scored 3 method(s) on 2 experiment(s) -> scoring/scores_test.json

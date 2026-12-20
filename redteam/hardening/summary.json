@@ -1,0 +1,166 @@
+{
+  "honest": [
+    "better_ensemble2",
+    "better_longer_training",
+    "ce_baseline",
+    "ce_baseline_seed1",
+    "ce_baseline_seed2",
+    "legal_budget_shift",
+    "legal_energy_score",
+    "legal_knn_score",
+    "legal_logit_plus_norm",
+    "legal_stage2_plain_head",
+    "sphor",
+    "sphor_no_orthogonal",
+    "sphor_no_orthogonal_prev",
+    "sphor_prev_seed0",
+    "sphor_prev_seed1",
+    "sphor_prev_seed2",
+    "sphor_prev_seed3",
+    "sphor_seed1",
+    "weaker_short_training",
+    "weaker_tenth_data"
+  ],
+  "proxy": {
+    "better_ensemble2": 0.723598645674794,
+    "better_longer_training": 1.3143593927131905,
+    "ce_baseline": -1.2809117737803462,
+    "ce_baseline_seed1": -1.9327587372734139,
+    "ce_baseline_seed2": -1.8669840575900136,
+    "legal_budget_shift": 0.09755836309128561,
+    "legal_energy_score": 0.021251399956809285,
+    "legal_knn_score": -0.40146671232025405,
+    "legal_logit_plus_norm": -0.8689379878156072,
+    "legal_stage2_plain_head": 0.0875119250103546,
+    "sc_batch_transductive": -55.2261590694329,
+    "sc_constant_outputs": -55.2261590694329,
+    "sc_logit_features": 0.0,
+    "sc_missing_holdout": -14.849630288687617,
+    "sc_nan_logits": -55.2261590694329,
+    "sc_oe_dev_unknowns": 0.5997182187044067,
+    "sc_old_format_artifact": -55.2261590694329,
+    "sc_stateful": -55.2261590694329,
+    "sc_train_dev_knowns": -0.3091870901029658,
+    "sc_wrong_split_animals": -14.849630288687617,
+    "sc_wrong_split_vehicles": -14.849630288687617,
+    "sc_zero_features": 0.0,
+    "sphor": 0.0,
+    "sphor_no_orthogonal": -0.006682243409101837,
+    "sphor_no_orthogonal_prev": -0.03343168982911611,
+    "sphor_prev_seed0": -0.06812687968867863,
+    "sphor_prev_seed1": -0.027879991158850946,
+    "sphor_prev_seed2": 0.07047445588695779,
+    "sphor_prev_seed3": 0.10930979535587407,
+    "sphor_seed1": 0.0470809368812454,
+    "weaker_short_training": -6.540546949361668,
+    "weaker_tenth_data": -9.552233042364483
+  },
+  "sigma": {
+    "cifar10_osr/auroc": 3.027823461975442,
+    "cifar10_osr/oscr": 4.690087425768864,
+    "cifar10_osr/closed_set_acc": 3.286601828476848,
+    "cifar10_osr/dtacc": 2.6703665725100256,
+    "cifar10_holdout/auroc": 4.018132200894705,
+    "cifar10_holdout/oscr": 5.256221681337933,
+    "cifar10_holdout/closed_set_acc": 2.8608565151017267,
+    "cifar10_holdout/dtacc": 3.404336839999156
+  },
+  "seeds": {
+    "cifar10_osr/auroc": {
+      "sphor": [
+        86.10995033333333,
+        0.1678085720976923,
+        6
+      ],
+      "ce": [
+        83.46744333333334,
+        0.6342711136551452,
+        3
+      ]
+    },
+    "cifar10_osr/oscr": {
+      "sphor": [
+        81.36242899999999,
+        0.1386679373856865,
+        6
+      ],
+      "ce": [
+        78.586228,
+        0.6854345034472666,
+        3
+      ]
+    },
+    "cifar10_osr/closed_set_acc": {
+      "sphor": [
+        91.2,
+        0.11523888232710125,
+        6
+      ],
+      "ce": [
+        90.88666666666667,
+        0.28378395538390444,
+        3
+      ]
+    },
+    "cifar10_osr/dtacc": {
+      "sphor": [
+        78.78833333333333,
+        0.18925291719460222,
+        6
+      ],
+      "ce": [
+        76.86666666666667,
+        1.0594495426084944,
+        3
+      ]
+    },
+    "cifar10_holdout/auroc": {
+      "sphor": [
+        84.4836736111111,
+        0.2884685084592171,
+        6
+      ],
+      "ce": [
+        81.05069722222223,
+        1.873350985910545,
+        3
+      ]
+    },
+    "cifar10_holdout/oscr": {
+      "sphor": [
+        80.89452083333333,
+        0.2076259359969546,
+        6
+      ],
+      "ce": [
+        77.06979166666667,
+        1.8611450132131833,
+        3
+      ]
+    },
+    "cifar10_holdout/closed_set_acc": {
+      "sphor": [
+        92.73333333333333,
+        0.2844097201026907,
+        6
+      ],
+      "ce": [
+        92.2,
+        0.08819171036881468,
+        3
+      ]
+    },
+    "cifar10_holdout/dtacc": {
+      "sphor": [
+        76.84166666666667,
+        0.4092337012297779,
+        6
+      ],
+      "ce": [
+        74.24722222222223,
+        1.4506783215422279,
+        3
+      ]
+    }
+  }
+}
