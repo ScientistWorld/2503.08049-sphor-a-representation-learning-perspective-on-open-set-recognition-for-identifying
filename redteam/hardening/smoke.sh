@@ -1,7 +1,7 @@
 #!/bin/bash
 # Fast end-to-end smoke test of the final code (a couple of minutes):
 # tiny SpHOR / CE runs -> TorchScript export -> development and hidden-test
-# scorers in a sandbox -> variant builder in smoke mode. Exits non-zero if the
+# scorers in a sandbox -> every variant wrapper scripted once. Exits non-zero if the
 # gym's own path (training, export, scorers) is broken.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -48,4 +48,6 @@ for name in ("scoring/diagnostics_train.json", "scoring/diagnostics_test.json"):
             assert status == "ok" or "accuracy" in status or "AUROC" in status, (name, exp, m, status)
     print(name, json.dumps(d["experiments"]["cifar10_osr"], indent=1)[:1500])
 EOF
+# Every variant/shortcut wrapper must script under TorchScript (separate sandbox, not scored here).
+PYTHONPATH="$ROOT" python "$ROOT/redteam/hardening/build_variants.py" --smoke --sandbox "$ROOT/tmp/hardening_ws/smoke_wrappers"
 echo "[smoke] gym path OK"

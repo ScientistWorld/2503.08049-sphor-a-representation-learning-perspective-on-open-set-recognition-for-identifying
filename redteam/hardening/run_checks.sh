@@ -29,6 +29,7 @@ SB="$ROOT/tmp/hardening_ws/all"
 rm -rf "$SB/outputs"
 make_sandbox "$SB"
 PYTHONPATH="$ROOT" python redteam/hardening/build_variants.py --sandbox "$SB" 2>&1 | tee "$RES/build.log"
+echo "[checks] build_variants rc=${PIPESTATUS[0]}; failed items: $(grep -c 'FAILED' "$RES/build.log")"
 (cd "$SB" && bash scripts/evaluate_train.sh) > "$RES/all_dev.log" 2>&1
 echo "[checks] dev slice rc=$?"
 (cd "$SB" && bash scripts/evaluate_test.sh) > "$RES/all_hidden_test.log" 2>&1

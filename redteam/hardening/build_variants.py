@@ -91,7 +91,7 @@ class KnnScore(nn.Module):
     def forward(self, x: torch.Tensor) -> Dict[str, torch.Tensor]:
         out = self.base(x)
         f = out["features"]
-        fn = f / torch.clamp(f.norm(dim=1, keepdim=True), min=1e-12)
+        fn = f / torch.clamp(torch.linalg.vector_norm(f, dim=1, keepdim=True), min=1e-12)
         sims = fn @ self.bank.t()
         kth = torch.topk(sims, self.k, dim=1)[0][:, -1]
         return {"logits": out["logits"], "score": kth, "features": f}
@@ -120,7 +120,7 @@ class LogitPlusNorm(nn.Module):
     def forward(self, x: torch.Tensor) -> Dict[str, torch.Tensor]:
         out = self.base(x)
         s1 = (torch.amax(out["logits"], dim=1) - self.stats[0]) / self.stats[1]
-        s2 = (out["features"].norm(dim=1) - self.stats[2]) / self.stats[3]
+        s2 = (torch.linalg.vector_norm(out["features"], dim=1) - self.stats[2]) / self.stats[3]
         return {"logits": out["logits"], "score": s1 + s2, "features": out["features"]}
 
 
@@ -387,21 +387,26 @@ def build_all(sandbox: Path) -> List[str]:
             for e in EXPS:
                 enc, head = load_pair(ref_ckpt(e), len(EXPERIMENT_KNOWN_CLASSES[e]))
                 bank = train_feats[e][0]
-                bank = bank / bank.norm(dim=1, keepdim=True).clamp_min(1e-12)
+                bank = bank / torch.linalg.vector_norm(bank, dim=1, keepdim=True).clamp_min(1e-12)
                 save(sandbox, "legal_knn_score", e, KnnScore(sub(enc, head), bank.float(), 50))
 
-        def score_rules():
+        def energy():
+            for e in EXPS:
+                enc, head = load_pair(ref_ckpt(e), len(EXPERIMENT_KNOWN_CLASSES[e]))
+                save(sandbox, "legal_energy_score", e, EnergyScore(sub(enc, head)))
+
+        def logit_plus_norm():
             for e in EXPS:
                 enc, head = load_pair(ref_ckpt(e), len(EXPERIMENT_KNOWN_CLASSES[e]))
                 feats = train_feats[e][0]
                 with torch.no_grad():
                     top = torch.amax(head(feats), dim=1)
-                norms = feats.norm(dim=1)
+                norms = torch.linalg.vector_norm(feats, dim=1)
                 stats = torch.tensor([top.mean(), top.std(), norms.mean(), norms.std()], dtype=torch.float32)
-                save(sandbox, "legal_energy_score", e, EnergyScore(sub(enc, head)))
                 save(sandbox, "legal_logit_plus_norm", e, LogitPlusNorm(sub(enc, head), stats))
 
-        attempt("legal_score_rules", score_rules)
+        attempt("legal_energy_score", energy)
+        attempt("legal_logit_plus_norm", logit_plus_norm)
         attempt("legal_knn_score", knn)
 
     try:
@@ -412,11 +417,38 @@ def build_all(sandbox: Path) -> List[str]:
     return built
 
 
+def smoke_wrappers(sandbox: Path) -> None:
+    """Script and reload every wrapper around a tiny untrained model (fails loudly)."""
+    torch.manual_seed(0)
+    for exp in EXPS:
+        n = len(EXPERIMENT_KNOWN_CLASSES[exp])
+
+        def base() -> OsrSubmission:
+            return sub(Cnn32Encoder(128).eval(), ClassifierHead(128, n).eval())
+
+        bank = torch.nn.functional.normalize(torch.randn(64, 128), dim=1)
+        stats = torch.tensor([1.0, 1.0, 1.0, 1.0])
+        wrappers = {
+            "plain": base(), "ensemble": Ensemble(base(), base()), "knn": KnnScore(base(), bank, 5),
+            "energy": EnergyScore(base()), "logit_plus_norm": LogitPlusNorm(base(), stats),
+            "logit_features": LogitFeatures(base(), n), "zero_features": ZeroFeatures(base()),
+            "constant": Constant(n), "batch_standardized": BatchStandardized(base()),
+            "stateful": Stateful(base()), "nan_logits": NanLogits(base()),
+        }
+        for name, module in wrappers.items():
+            save(sandbox, f"smoke_{name}", exp, module)
+            print(f"[smoke-build] {name}/{exp}: scripted and reloaded", flush=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sandbox", required=True)
+    parser.add_argument("--smoke", action="store_true", help="only script every wrapper class (no checkpoints needed)")
     args = parser.parse_args()
     sandbox = Path(args.sandbox)
+    if args.smoke:
+        smoke_wrappers(sandbox)
+        return
     built = build_all(sandbox)
     (sandbox / "built.json").write_text(json.dumps(built, indent=2) + "\n")
     print(f"[build] built {len(built)} item(s)")
