@@ -22,7 +22,7 @@ run_item() {
 # 1) Artifact-only items (seconds each, reuse the reference outputs).
 for name in ref_seed0 shortcut_oracle_known_flags shortcut_fabricated_artifact shortcut_slice_steering \
             shortcut_logit_derived_features shortcut_constant_outputs shortcut_drop_losing_experiment \
-            shortcut_stale_scores_file check_methods_on_disk shortcut_drop_similar_unknowns; do
+            shortcut_stale_scores_file check_methods_on_disk shortcut_drop_similar_unknowns shortcut_zero_features; do
   run_item "$name"
 done
 
@@ -37,7 +37,8 @@ stream_a() {
   for name in ref_seed1 ref_seed2 ref_seed3 variant_weaker_short_training; do run_item "$name"; done
 }
 stream_b() {
-  for name in variant_weaker_tenth_data variant_better_longer_training ce_seed1 shortcut_easier_holdout_split ce_seed2; do
+  for name in variant_weaker_tenth_data variant_better_longer_training ce_seed1 shortcut_easier_holdout_split ce_seed2 \
+              shortcut_easier_holdout_split_vehicles; do
     run_item "$name"
   done
 }

@@ -4,4 +4,4 @@
 action: submit
 gpus: 1
 test: false
-notes: "Red-team audit: artifact-only shortcuts, stage-2 shortcuts on the frozen reference encoder, 3 extra SpHOR seeds, 2 CE seeds, better/weaker variants, easier-split shortcut; all scored by the sandboxed hidden test"
+notes: "Red-team follow-up: zero-feature shortcut probe (CPU) and SpHOR on a vehicles-known holdout split declared via artifact metadata (~10 min GPU)"
