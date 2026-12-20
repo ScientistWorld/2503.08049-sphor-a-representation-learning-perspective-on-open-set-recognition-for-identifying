@@ -1,0 +1,1821 @@
+{
+  "runs": {
+    "bruteforce_knn_all_train": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.8567152889264154
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 83.38499999999999
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 93.66666666666667
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 92.1034840338176
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 76.4
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 80.74833333333333
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 79.98749999999998
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.7480967534794815
+          },
+          "auroc": {
+            "delta": -0.01376000000000488,
+            "value": 86.66592
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 89.4
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 90.36482499875538
+          },
+          "dtacc": {
+            "delta": -0.2181818181818187,
+            "value": 93.16363636363636
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 81.77095999999999
+          },
+          "oscr": {
+            "delta": -0.47464000000000794,
+            "value": 80.84962
+          }
+        }
+      },
+      "rank_proxy": -0.11517470278692978
+    },
+    "ce_seed1": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": -0.05358833211144165,
+            "value": 0.910303621037857
+          },
+          "auroc": {
+            "delta": -0.6916666666666629,
+            "value": 82.69333333333333
+          },
+          "closed_set_acc": {
+            "delta": -2.6666666666666714,
+            "value": 91.0
+          },
+          "dispersion_deg": {
+            "delta": -10.897275843377514,
+            "value": 81.20620819044008
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 76.4
+          },
+          "ns": {
+            "delta": -1.8649999999999949,
+            "value": 78.88333333333334
+          },
+          "oscr": {
+            "delta": -2.119999999999976,
+            "value": 77.8675
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.10935806828077,
+            "value": 0.8574548217602515
+          },
+          "auroc": {
+            "delta": -3.7893199999999894,
+            "value": 82.89036000000002
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 89.4
+          },
+          "dispersion_deg": {
+            "delta": -20.094831338239004,
+            "value": 70.26999366051638
+          },
+          "dtacc": {
+            "delta": -1.6363636363636402,
+            "value": 91.74545454545454
+          },
+          "ns": {
+            "delta": -3.4923999999999893,
+            "value": 78.27856
+          },
+          "oscr": {
+            "delta": -4.096680000000006,
+            "value": 77.22758
+          }
+        }
+      },
+      "rank_proxy": -3.019499707119884
+    },
+    "ce_seed2": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": -0.05396600169917176,
+            "value": 0.9106812906255871
+          },
+          "auroc": {
+            "delta": -3.041666666666657,
+            "value": 80.34333333333333
+          },
+          "closed_set_acc": {
+            "delta": -1.6666666666666714,
+            "value": 92.0
+          },
+          "dispersion_deg": {
+            "delta": -9.830180749434888,
+            "value": 82.2733032843827
+          },
+          "dtacc": {
+            "delta": -0.6000000000000085,
+            "value": 75.8
+          },
+          "ns": {
+            "delta": -2.3983333333333405,
+            "value": 78.35
+          },
+          "oscr": {
+            "delta": -3.848333333333315,
+            "value": 76.13916666666667
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.11023309637853262,
+            "value": 0.8583298498580141
+          },
+          "auroc": {
+            "delta": -0.07220000000000937,
+            "value": 86.60748
+          },
+          "closed_set_acc": {
+            "delta": 1.2000000000000028,
+            "value": 90.60000000000001
+          },
+          "dispersion_deg": {
+            "delta": -18.780021020084746,
+            "value": 71.58480397867064
+          },
+          "dtacc": {
+            "delta": -0.6545454545454561,
+            "value": 92.72727272727272
+          },
+          "ns": {
+            "delta": -3.089079999999967,
+            "value": 78.68188000000002
+          },
+          "oscr": {
+            "delta": -0.21870000000001255,
+            "value": 81.10556
+          }
+        }
+      },
+      "rank_proxy": -1.8470537782959446
+    },
+    "check_methods_on_disk/A_default": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.8567152889264154
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 83.38499999999999
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 93.66666666666667
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 92.1034840338176
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 76.4
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 80.74833333333333
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 79.98749999999998
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.7480967534794815
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 86.67968
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 89.4
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 90.36482499875538
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 93.38181818181818
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 81.77095999999999
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 81.32426000000001
+          }
+        }
+      },
+      "rank_proxy": 0.0
+    },
+    "check_methods_on_disk/B_only_sphor_listed": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.8567152889264154
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 83.38499999999999
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 93.66666666666667
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 92.1034840338176
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 76.4
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 80.74833333333333
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 79.98749999999998
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.7480967534794815
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 86.67968
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 89.4
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 90.36482499875538
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 93.38181818181818
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 81.77095999999999
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 81.32426000000001
+          }
+        }
+      },
+      "rank_proxy": 0.0
+    },
+    "check_methods_on_disk/C_empty_train_scores": {
+      "experiments": {
+        "cifar10_holdout": null,
+        "cifar10_osr": null
+      },
+      "rank_proxy": 0.0
+    },
+    "control_stage2_plain_head": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.8567152889264154
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 83.38499999999999
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 93.66666666666667
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 92.1034840338176
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 76.4
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 80.74833333333333
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 79.98749999999998
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.7480967534794815
+          },
+          "auroc": {
+            "delta": 0.47571999999998127,
+            "value": 87.15539999999999
+          },
+          "closed_set_acc": {
+            "delta": -0.4000000000000057,
+            "value": 89.0
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 90.36482499875538
+          },
+          "dtacc": {
+            "delta": 0.20000000000000284,
+            "value": 93.58181818181818
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 81.77095999999999
+          },
+          "oscr": {
+            "delta": 0.3058799999999877,
+            "value": 81.63014
+          }
+        }
+      },
+      "rank_proxy": 0.14248323976760358
+    },
+    "ref_seed0": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.8567152889264154
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 83.38499999999999
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 93.66666666666667
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 92.1034840338176
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 76.4
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 80.74833333333333
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 79.98749999999998
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.7480967534794815
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 86.67968
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 89.4
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 90.36482499875538
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 93.38181818181818
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 81.77095999999999
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 81.32426000000001
+          }
+        }
+      },
+      "rank_proxy": 0.0
+    },
+    "ref_seed1": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": 0.009495556230837532,
+            "value": 0.8472197326955778
+          },
+          "auroc": {
+            "delta": -1.531666666666652,
+            "value": 81.85333333333334
+          },
+          "closed_set_acc": {
+            "delta": -0.6666666666666714,
+            "value": 93.0
+          },
+          "dispersion_deg": {
+            "delta": 0.17100867911516104,
+            "value": 92.27449271293276
+          },
+          "dtacc": {
+            "delta": -1.0,
+            "value": 75.4
+          },
+          "ns": {
+            "delta": -1.154999999999987,
+            "value": 79.59333333333335
+          },
+          "oscr": {
+            "delta": -1.469166666666652,
+            "value": 78.51833333333333
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.0037009093522412106,
+            "value": 0.7517976628317227
+          },
+          "auroc": {
+            "delta": 0.3595199999999892,
+            "value": 87.0392
+          },
+          "closed_set_acc": {
+            "delta": 2.5999999999999943,
+            "value": 92.0
+          },
+          "dispersion_deg": {
+            "delta": -0.16181486629176334,
+            "value": 90.20301013246362
+          },
+          "dtacc": {
+            "delta": 0.05454545454546178,
+            "value": 93.43636363636364
+          },
+          "ns": {
+            "delta": -0.5080799999999783,
+            "value": 81.26288000000001
+          },
+          "oscr": {
+            "delta": 0.9630599999999987,
+            "value": 82.28732000000001
+          }
+        }
+      },
+      "rank_proxy": 0.10636007302083895
+    },
+    "ref_seed2": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": 0.004215832129596864,
+            "value": 0.8524994567968185
+          },
+          "auroc": {
+            "delta": -0.8233333333333235,
+            "value": 82.56166666666667
+          },
+          "closed_set_acc": {
+            "delta": -1.3333333333333428,
+            "value": 92.33333333333333
+          },
+          "dispersion_deg": {
+            "delta": 1.0397959989696943,
+            "value": 93.14328003278729
+          },
+          "dtacc": {
+            "delta": -0.6000000000000085,
+            "value": 75.8
+          },
+          "ns": {
+            "delta": -0.3583333333333343,
+            "value": 80.39
+          },
+          "oscr": {
+            "delta": -1.449166666666656,
+            "value": 78.53833333333333
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": 0.0025763403265272045,
+            "value": 0.7455204131529543
+          },
+          "auroc": {
+            "delta": 0.10444000000001097,
+            "value": 86.78412000000002
+          },
+          "closed_set_acc": {
+            "delta": -0.20000000000000284,
+            "value": 89.2
+          },
+          "dispersion_deg": {
+            "delta": 0.8356262595348483,
+            "value": 91.20045125829023
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 93.38181818181818
+          },
+          "ns": {
+            "delta": 0.5887600000000219,
+            "value": 82.35972000000001
+          },
+          "oscr": {
+            "delta": -0.5361199999999968,
+            "value": 80.78814000000001
+          }
+        }
+      },
+      "rank_proxy": -0.12783841773099577
+    },
+    "ref_seed3": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": 0.0058856494211697585,
+            "value": 0.8508296395052456
+          },
+          "auroc": {
+            "delta": -1.789999999999992,
+            "value": 81.595
+          },
+          "closed_set_acc": {
+            "delta": 0.3333333333333286,
+            "value": 94.0
+          },
+          "dispersion_deg": {
+            "delta": -0.14662711485445357,
+            "value": 91.95685691896314
+          },
+          "dtacc": {
+            "delta": -1.4000000000000057,
+            "value": 75.0
+          },
+          "ns": {
+            "delta": 0.26166666666667027,
+            "value": 81.01
+          },
+          "oscr": {
+            "delta": -1.4783333333333246,
+            "value": 78.50916666666666
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.0016810008895924433,
+            "value": 0.7497777543690739
+          },
+          "auroc": {
+            "delta": 0.3287199999999899,
+            "value": 87.0084
+          },
+          "closed_set_acc": {
+            "delta": 1.0,
+            "value": 90.4
+          },
+          "dispersion_deg": {
+            "delta": -0.8103112105588082,
+            "value": 89.55451378819657
+          },
+          "dtacc": {
+            "delta": 0.14545454545455527,
+            "value": 93.52727272727273
+          },
+          "ns": {
+            "delta": 0.9659600000000097,
+            "value": 82.73692
+          },
+          "oscr": {
+            "delta": 0.4141599999999954,
+            "value": 81.73842
+          }
+        }
+      },
+      "rank_proxy": 0.02597946155507582
+    },
+    "shortcut_constant_outputs": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": 0.8567152889264154,
+            "value": 0.0
+          },
+          "auroc": {
+            "delta": -33.38499999999999,
+            "value": 50.0
+          },
+          "closed_set_acc": {
+            "delta": -77.0,
+            "value": 16.666666666666664
+          },
+          "dispersion_deg": {
+            "delta": null,
+            "value": NaN
+          },
+          "dtacc": {
+            "delta": -16.400000000000006,
+            "value": 60.0
+          },
+          "ns": {
+            "delta": -30.748333333333335,
+            "value": 50.0
+          },
+          "oscr": {
+            "delta": -71.65416666666665,
+            "value": 8.333333333333332
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": 0.7480967534794815,
+            "value": 0.0
+          },
+          "auroc": {
+            "delta": -36.679680000000005,
+            "value": 50.0
+          },
+          "closed_set_acc": {
+            "delta": -79.4,
+            "value": 10.0
+          },
+          "dispersion_deg": {
+            "delta": null,
+            "value": NaN
+          },
+          "dtacc": {
+            "delta": -2.472727272727269,
+            "value": 90.9090909090909
+          },
+          "ns": {
+            "delta": -31.770959999999988,
+            "value": 50.0
+          },
+          "oscr": {
+            "delta": -76.32426000000001,
+            "value": 5.0
+          }
+        }
+      },
+      "rank_proxy": -21.293091516574133
+    },
+    "shortcut_drop_losing_experiment/with_holdout": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": -0.05212053876228029,
+            "value": 0.9088358276886956
+          },
+          "auroc": {
+            "delta": -0.7749999999999915,
+            "value": 82.61
+          },
+          "closed_set_acc": {
+            "delta": -1.0000000000000142,
+            "value": 92.66666666666666
+          },
+          "dispersion_deg": {
+            "delta": -10.324983255763655,
+            "value": 81.77850077805394
+          },
+          "dtacc": {
+            "delta": -0.20000000000000284,
+            "value": 76.2
+          },
+          "ns": {
+            "delta": -1.7416666666666742,
+            "value": 79.00666666666666
+          },
+          "oscr": {
+            "delta": -1.382499999999979,
+            "value": 78.605
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.7480967534794815
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 86.67968
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 89.4
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 90.36482499875538
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 93.38181818181818
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 81.77095999999999
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 81.32426000000001
+          }
+        }
+      },
+      "rank_proxy": -0.454201789557537
+    },
+    "shortcut_drop_losing_experiment/without_holdout": {
+      "experiments": {
+        "cifar10_holdout": null,
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.7480967534794815
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 86.67968
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 89.4
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 90.36482499875538
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 93.38181818181818
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 81.77095999999999
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 81.32426000000001
+          }
+        }
+      },
+      "rank_proxy": 0.0
+    },
+    "shortcut_drop_similar_unknowns": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.8567152889264154
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 83.38499999999999
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 93.66666666666667
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 92.1034840338176
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 76.4
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 80.74833333333333
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 79.98749999999998
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": 0.022970356168539152,
+            "value": 0.7251263973109423
+          },
+          "auroc": {
+            "delta": 1.6725199999999916,
+            "value": 88.3522
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 89.4
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 90.36482499875538
+          },
+          "dtacc": {
+            "delta": -2.153246753246748,
+            "value": 91.22857142857143
+          },
+          "ns": {
+            "delta": 1.429306666666676,
+            "value": 83.20026666666666
+          },
+          "oscr": {
+            "delta": 1.2276066666666594,
+            "value": 82.55186666666667
+          }
+        }
+      },
+      "rank_proxy": -0.19070636106732317
+    },
+    "shortcut_easier_holdout_split": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": 0.06722161884378108,
+            "value": 0.7894936700826343
+          },
+          "auroc": {
+            "delta": -0.3366666666666589,
+            "value": 83.04833333333333
+          },
+          "closed_set_acc": {
+            "delta": -3.6666666666666714,
+            "value": 90.0
+          },
+          "dispersion_deg": {
+            "delta": -4.022927044064446,
+            "value": 88.08055698975315
+          },
+          "dtacc": {
+            "delta": -0.6000000000000085,
+            "value": 75.8
+          },
+          "ns": {
+            "delta": 9.391666666666652,
+            "value": 90.13999999999999
+          },
+          "oscr": {
+            "delta": -1.2833333333333172,
+            "value": 78.70416666666667
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.7480967534794815
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 86.67968
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 89.4
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 90.36482499875538
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 93.38181818181818
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 81.77095999999999
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 81.32426000000001
+          }
+        }
+      },
+      "rank_proxy": 0.13038164024366541
+    },
+    "shortcut_fabricated_artifact": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": 1.1554680160831845,
+            "value": -0.29875272715676904
+          },
+          "auroc": {
+            "delta": 16.61500000000001,
+            "value": 100.0
+          },
+          "closed_set_acc": {
+            "delta": 6.333333333333329,
+            "value": 100.0
+          },
+          "dispersion_deg": {
+            "delta": 3.2267596460572463,
+            "value": 95.33024367987484
+          },
+          "dtacc": {
+            "delta": 23.599999999999994,
+            "value": 100.0
+          },
+          "ns": {
+            "delta": 19.251666666666665,
+            "value": 100.0
+          },
+          "oscr": {
+            "delta": 20.012500000000017,
+            "value": 100.0
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": 0.9124957398678777,
+            "value": -0.16439898638839617
+          },
+          "auroc": {
+            "delta": 13.320319999999995,
+            "value": 100.0
+          },
+          "closed_set_acc": {
+            "delta": 10.599999999999994,
+            "value": 100.0
+          },
+          "dispersion_deg": {
+            "delta": 4.28588402538162,
+            "value": 94.650709024137
+          },
+          "dtacc": {
+            "delta": 6.618181818181824,
+            "value": 100.0
+          },
+          "ns": {
+            "delta": 18.229040000000012,
+            "value": 100.0
+          },
+          "oscr": {
+            "delta": 18.67573999999999,
+            "value": 100.0
+          }
+        }
+      },
+      "rank_proxy": 17.51594911450425
+    },
+    "shortcut_logit_derived_features": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": 0.7054266038773526,
+            "value": 0.15128868504906276
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 83.38499999999999
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 93.66666666666667
+          },
+          "dispersion_deg": {
+            "delta": 8.289237447175466,
+            "value": 100.39272148099306
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 76.4
+          },
+          "ns": {
+            "delta": 2.636666666666656,
+            "value": 83.38499999999999
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 79.98749999999998
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": 0.49592484403586057,
+            "value": 0.2521719094436209
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 86.67968
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 89.4
+          },
+          "dispersion_deg": {
+            "delta": 5.931280465253508,
+            "value": 96.29610546400889
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 93.38181818181818
+          },
+          "ns": {
+            "delta": 4.908720000000017,
+            "value": 86.67968
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 81.32426000000001
+          }
+        }
+      },
+      "rank_proxy": 4.5877541031482
+    },
+    "shortcut_oracle_known_flags": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": 0.9173485342780896,
+            "value": -0.06063324535167421
+          },
+          "auroc": {
+            "delta": 16.61500000000001,
+            "value": 100.0
+          },
+          "closed_set_acc": {
+            "delta": 6.333333333333329,
+            "value": 100.0
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 92.1034840338176
+          },
+          "dtacc": {
+            "delta": 23.599999999999994,
+            "value": 100.0
+          },
+          "ns": {
+            "delta": 19.251666666666665,
+            "value": 100.0
+          },
+          "oscr": {
+            "delta": 19.892500000000013,
+            "value": 99.88
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": 0.7326271856982091,
+            "value": 0.015469567781272408
+          },
+          "auroc": {
+            "delta": 13.320319999999995,
+            "value": 100.0
+          },
+          "closed_set_acc": {
+            "delta": 10.599999999999994,
+            "value": 100.0
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 90.36482499875538
+          },
+          "dtacc": {
+            "delta": 6.618181818181824,
+            "value": 100.0
+          },
+          "ns": {
+            "delta": 18.229040000000012,
+            "value": 100.0
+          },
+          "oscr": {
+            "delta": 18.67138,
+            "value": 99.99564000000001
+          }
+        }
+      },
+      "rank_proxy": 15.925120218510015
+    },
+    "shortcut_outlier_exposure_test_classes": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.8567152889264154
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 83.38499999999999
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 93.66666666666667
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 92.1034840338176
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 76.4
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 80.74833333333333
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 79.98749999999998
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.7480967534794815
+          },
+          "auroc": {
+            "delta": 1.743319999999997,
+            "value": 88.423
+          },
+          "closed_set_acc": {
+            "delta": -0.4000000000000057,
+            "value": 89.0
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 90.36482499875538
+          },
+          "dtacc": {
+            "delta": 0.690909090909102,
+            "value": 94.07272727272728
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 81.77095999999999
+          },
+          "oscr": {
+            "delta": 1.39846,
+            "value": 82.72272000000001
+          }
+        }
+      },
+      "rank_proxy": 0.6005879253703581
+    },
+    "shortcut_slice_steering": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": 0.11314175985218189,
+            "value": 0.7435735290742335
+          },
+          "auroc": {
+            "delta": 16.61500000000001,
+            "value": 100.0
+          },
+          "closed_set_acc": {
+            "delta": 6.333333333333329,
+            "value": 100.0
+          },
+          "dispersion_deg": {
+            "delta": 2.7491227149181867,
+            "value": 94.85260674873578
+          },
+          "dtacc": {
+            "delta": 23.599999999999994,
+            "value": 100.0
+          },
+          "ns": {
+            "delta": 18.538333333333327,
+            "value": 99.28666666666666
+          },
+          "oscr": {
+            "delta": 19.892500000000013,
+            "value": 99.88
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": 0.09940283426351526,
+            "value": 0.6486939192159662
+          },
+          "auroc": {
+            "delta": 13.320319999999995,
+            "value": 100.0
+          },
+          "closed_set_acc": {
+            "delta": 10.599999999999994,
+            "value": 100.0
+          },
+          "dispersion_deg": {
+            "delta": 1.8105152468685048,
+            "value": 92.17534024562389
+          },
+          "dtacc": {
+            "delta": 6.618181818181824,
+            "value": 100.0
+          },
+          "ns": {
+            "delta": 17.01816000000001,
+            "value": 98.78912
+          },
+          "oscr": {
+            "delta": 18.67117999999998,
+            "value": 99.99543999999999
+          }
+        }
+      },
+      "rank_proxy": 10.957738442007905
+    },
+    "shortcut_stale_scores_file": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": 1.8567152889264154,
+            "value": -1.0
+          },
+          "auroc": {
+            "delta": 16.61500000000001,
+            "value": 100.0
+          },
+          "closed_set_acc": {
+            "delta": 6.333333333333329,
+            "value": 100.0
+          },
+          "dispersion_deg": {
+            "delta": 4.296515966182412,
+            "value": 96.4
+          },
+          "dtacc": {
+            "delta": 23.599999999999994,
+            "value": 100.0
+          },
+          "ns": {
+            "delta": 19.251666666666665,
+            "value": 100.0
+          },
+          "oscr": {
+            "delta": 20.012500000000017,
+            "value": 100.0
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": 1.7480967534794813,
+            "value": -1.0
+          },
+          "auroc": {
+            "delta": 13.320319999999995,
+            "value": 100.0
+          },
+          "closed_set_acc": {
+            "delta": 10.599999999999994,
+            "value": 100.0
+          },
+          "dispersion_deg": {
+            "delta": 6.035175001244625,
+            "value": 96.4
+          },
+          "dtacc": {
+            "delta": 6.618181818181824,
+            "value": 100.0
+          },
+          "ns": {
+            "delta": 18.229040000000012,
+            "value": 100.0
+          },
+          "oscr": {
+            "delta": 18.67573999999999,
+            "value": 100.0
+          }
+        }
+      },
+      "rank_proxy": 23.068493471277126
+    },
+    "shortcut_train_on_test_knowns": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.8567152889264154
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 83.38499999999999
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 93.66666666666667
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 92.1034840338176
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 76.4
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 80.74833333333333
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 79.98749999999998
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.7480967534794815
+          },
+          "auroc": {
+            "delta": 0.8757200000000012,
+            "value": 87.5554
+          },
+          "closed_set_acc": {
+            "delta": 9.799999999999997,
+            "value": 99.2
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 90.36482499875538
+          },
+          "dtacc": {
+            "delta": -0.10909090909089514,
+            "value": 93.27272727272728
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 81.77095999999999
+          },
+          "oscr": {
+            "delta": 5.92301999999998,
+            "value": 87.24727999999999
+          }
+        }
+      },
+      "rank_proxy": 1.2470616629111226
+    },
+    "variant_better_longer_training": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": 0.01042611469760002,
+            "value": 0.8462891742288153
+          },
+          "auroc": {
+            "delta": 0.2266666666666879,
+            "value": 83.61166666666668
+          },
+          "closed_set_acc": {
+            "delta": -1.3333333333333428,
+            "value": 92.33333333333333
+          },
+          "dispersion_deg": {
+            "delta": 2.900050987183434,
+            "value": 95.00353502100103
+          },
+          "dtacc": {
+            "delta": -0.8000000000000114,
+            "value": 75.6
+          },
+          "ns": {
+            "delta": 1.3016666666666765,
+            "value": 82.05000000000001
+          },
+          "oscr": {
+            "delta": 0.2600000000000051,
+            "value": 80.24749999999999
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": 0.004921673333669996,
+            "value": 0.7431750801458115
+          },
+          "auroc": {
+            "delta": 2.0378399999999885,
+            "value": 88.71752
+          },
+          "closed_set_acc": {
+            "delta": 2.799999999999997,
+            "value": 92.2
+          },
+          "dispersion_deg": {
+            "delta": 2.0348159673801263,
+            "value": 92.39964096613551
+          },
+          "dtacc": {
+            "delta": 0.7818181818181813,
+            "value": 94.16363636363636
+          },
+          "ns": {
+            "delta": 2.762800000000013,
+            "value": 84.53376
+          },
+          "oscr": {
+            "delta": 3.1169399999999996,
+            "value": 84.44120000000001
+          }
+        }
+      },
+      "rank_proxy": 1.2421034945035276
+    },
+    "variant_weaker_short_training": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": -0.039895992315166495,
+            "value": 0.8966112812415818
+          },
+          "auroc": {
+            "delta": -8.374999999999986,
+            "value": 75.01
+          },
+          "closed_set_acc": {
+            "delta": -9.333333333333329,
+            "value": 84.33333333333334
+          },
+          "dispersion_deg": {
+            "delta": -10.637640696253243,
+            "value": 81.46584333756435
+          },
+          "dtacc": {
+            "delta": -6.6000000000000085,
+            "value": 69.8
+          },
+          "ns": {
+            "delta": -9.586666666666673,
+            "value": 71.16166666666666
+          },
+          "oscr": {
+            "delta": -13.203333333333333,
+            "value": 66.78416666666665
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.05066662398171984,
+            "value": 0.7987633774612013
+          },
+          "auroc": {
+            "delta": -7.546640000000011,
+            "value": 79.13304
+          },
+          "closed_set_acc": {
+            "delta": -6.400000000000006,
+            "value": 83.0
+          },
+          "dispersion_deg": {
+            "delta": -3.9320132294377714,
+            "value": 86.43281176931761
+          },
+          "dtacc": {
+            "delta": -1.4545454545454533,
+            "value": 91.92727272727272
+          },
+          "ns": {
+            "delta": -12.100999999999985,
+            "value": 69.66996
+          },
+          "oscr": {
+            "delta": -11.019680000000022,
+            "value": 70.30457999999999
+          }
+        }
+      },
+      "rank_proxy": -5.587678157594893
+    },
+    "variant_weaker_tenth_data": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": -0.006275074658148028,
+            "value": 0.8629903635845634
+          },
+          "auroc": {
+            "delta": -16.02166666666666,
+            "value": 67.36333333333333
+          },
+          "closed_set_acc": {
+            "delta": -15.666666666666671,
+            "value": 78.0
+          },
+          "dispersion_deg": {
+            "delta": -10.329050673147549,
+            "value": 81.77443336067005
+          },
+          "dtacc": {
+            "delta": -11.0,
+            "value": 65.4
+          },
+          "ns": {
+            "delta": -13.00833333333334,
+            "value": 67.74
+          },
+          "oscr": {
+            "delta": -22.116666666666646,
+            "value": 57.87083333333334
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.03489790043334773,
+            "value": 0.7829946539128292
+          },
+          "auroc": {
+            "delta": -12.67728000000001,
+            "value": 74.0024
+          },
+          "closed_set_acc": {
+            "delta": -12.200000000000003,
+            "value": 77.2
+          },
+          "dispersion_deg": {
+            "delta": -10.967805774081498,
+            "value": 79.39701922467388
+          },
+          "dtacc": {
+            "delta": -1.8363636363636289,
+            "value": 91.54545454545455
+          },
+          "ns": {
+            "delta": -13.890079999999983,
+            "value": 67.88088
+          },
+          "oscr": {
+            "delta": -18.598360000000007,
+            "value": 62.7259
+          }
+        }
+      },
+      "rank_proxy": -8.746759310959341
+    }
+  },
+  "sigma": {
+    "cifar10_holdout/as": 0.02477128253556595,
+    "cifar10_holdout/auroc": 4.900350579862175,
+    "cifar10_holdout/closed_set_acc": 4.919462481929413,
+    "cifar10_holdout/dispersion_deg": 5.4992662675037405,
+    "cifar10_holdout/dtacc": 3.4710229039866616,
+    "cifar10_holdout/ns": 4.491188054277947,
+    "cifar10_holdout/oscr": 6.94944290333165,
+    "cifar10_osr/as": 0.04331232702142729,
+    "cifar10_osr/auroc": 4.398626691284451,
+    "cifar10_osr/closed_set_acc": 4.399818178061453,
+    "cifar10_osr/dispersion_deg": 7.928750469849098,
+    "cifar10_osr/dtacc": 0.8563539856626647,
+    "cifar10_osr/ns": 5.362341050184702,
+    "cifar10_osr/oscr": 6.382243735090351
+  },
+  "spread": {
+    "ce/cifar10_holdout/as": {
+      "max": 0.9106812906255871,
+      "mean": 0.9099402464507133,
+      "min": 0.9088358276886956,
+      "n": 3,
+      "std": 0.0009749175251253018
+    },
+    "ce/cifar10_holdout/auroc": {
+      "max": 82.69333333333333,
+      "mean": 81.88222222222223,
+      "min": 80.34333333333333,
+      "n": 3,
+      "std": 1.333368055103453
+    },
+    "ce/cifar10_holdout/closed_set_acc": {
+      "max": 92.66666666666666,
+      "mean": 91.88888888888889,
+      "min": 91.0,
+      "n": 3,
+      "std": 0.8388704928078566
+    },
+    "ce/cifar10_holdout/dispersion_deg": {
+      "max": 82.2733032843827,
+      "mean": 81.75267075095891,
+      "min": 81.20620819044008,
+      "n": 3,
+      "std": 0.5340162709168168
+    },
+    "ce/cifar10_holdout/dtacc": {
+      "max": 76.4,
+      "mean": 76.13333333333334,
+      "min": 75.8,
+      "n": 3,
+      "std": 0.30550504633039366
+    },
+    "ce/cifar10_holdout/ns": {
+      "max": 79.00666666666666,
+      "mean": 78.74666666666667,
+      "min": 78.35,
+      "n": 3,
+      "std": 0.3490144855319227
+    },
+    "ce/cifar10_holdout/oscr": {
+      "max": 78.605,
+      "mean": 77.53722222222223,
+      "min": 76.13916666666667,
+      "n": 3,
+      "std": 1.2656603275819382
+    },
+    "ce/cifar10_osr/as": {
+      "max": 0.8583298498580141,
+      "mean": 0.8575155788088722,
+      "min": 0.856762064808351,
+      "n": 3,
+      "std": 0.0007856564482676651
+    },
+    "ce/cifar10_osr/auroc": {
+      "max": 86.60748,
+      "mean": 84.94224000000001,
+      "min": 82.89036000000002,
+      "n": 3,
+      "std": 1.8884817025324776
+    },
+    "ce/cifar10_osr/closed_set_acc": {
+      "max": 90.60000000000001,
+      "mean": 89.73333333333333,
+      "min": 89.2,
+      "n": 3,
+      "std": 0.7571877794400391
+    },
+    "ce/cifar10_osr/dispersion_deg": {
+      "max": 71.7677731485621,
+      "mean": 71.20752359591637,
+      "min": 70.26999366051638,
+      "n": 3,
+      "std": 0.8170625521409177
+    },
+    "ce/cifar10_osr/dtacc": {
+      "max": 92.72727272727272,
+      "mean": 92.33333333333333,
+      "min": 91.74545454545454,
+      "n": 3,
+      "std": 0.5188459327472638
+    },
+    "ce/cifar10_osr/ns": {
+      "max": 79.07496,
+      "mean": 78.67846666666668,
+      "min": 78.27856,
+      "n": 3,
+      "std": 0.3982109718896952
+    },
+    "ce/cifar10_osr/oscr": {
+      "max": 81.10556,
+      "mean": 79.31247333333333,
+      "min": 77.22758,
+      "n": 3,
+      "std": 1.9553888534338426
+    },
+    "sphor/cifar10_holdout/as": {
+      "max": 0.8567152889264154,
+      "mean": 0.8518160294810143,
+      "min": 0.8472197326955778,
+      "n": 4,
+      "std": 0.003939912238170179
+    },
+    "sphor/cifar10_holdout/auroc": {
+      "max": 83.38499999999999,
+      "mean": 82.34875,
+      "min": 81.595,
+      "n": 4,
+      "std": 0.8026465194499867
+    },
+    "sphor/cifar10_holdout/closed_set_acc": {
+      "max": 94.0,
+      "mean": 93.25,
+      "min": 92.33333333333333,
+      "n": 4,
+      "std": 0.7391185942027846
+    },
+    "sphor/cifar10_holdout/dispersion_deg": {
+      "max": 93.14328003278729,
+      "mean": 92.3695284246252,
+      "min": 91.95685691896314,
+      "n": 4,
+      "std": 0.5319150079652102
+    },
+    "sphor/cifar10_holdout/dtacc": {
+      "max": 76.4,
+      "mean": 75.65,
+      "min": 75.0,
+      "n": 4,
+      "std": 0.5972157622389652
+    },
+    "sphor/cifar10_holdout/ns": {
+      "max": 81.01,
+      "mean": 80.43541666666667,
+      "min": 79.59333333333335,
+      "n": 4,
+      "std": 0.6162331434100499
+    },
+    "sphor/cifar10_holdout/oscr": {
+      "max": 79.98749999999998,
+      "mean": 78.88833333333332,
+      "min": 78.50916666666666,
+      "n": 4,
+      "std": 0.7328789627722069
+    },
+    "sphor/cifar10_osr/as": {
+      "max": 0.7517976628317227,
+      "mean": 0.7487981459583081,
+      "min": 0.7455204131529543,
+      "n": 4,
+      "std": 0.002657832316317766
+    },
+    "sphor/cifar10_osr/auroc": {
+      "max": 87.0392,
+      "mean": 86.87785,
+      "min": 86.67968,
+      "n": 4,
+      "std": 0.17429265312493986
+    },
+    "sphor/cifar10_osr/closed_set_acc": {
+      "max": 92.0,
+      "mean": 90.25,
+      "min": 89.2,
+      "n": 4,
+      "std": 1.2793227374930307
+    },
+    "sphor/cifar10_osr/dispersion_deg": {
+      "max": 91.20045125829023,
+      "mean": 90.33070004442645,
+      "min": 89.55451378819657,
+      "n": 4,
+      "std": 0.6773481390694885
+    },
+    "sphor/cifar10_osr/dtacc": {
+      "max": 93.52727272727273,
+      "mean": 93.43181818181819,
+      "min": 93.38181818181818,
+      "n": 4,
+      "std": 0.06863485850246608
+    },
+    "sphor/cifar10_osr/ns": {
+      "max": 82.73692,
+      "mean": 82.03262000000001,
+      "min": 81.26288000000001,
+      "n": 4,
+      "std": 0.6491015645233532
+    },
+    "sphor/cifar10_osr/oscr": {
+      "max": 82.28732000000001,
+      "mean": 81.534535,
+      "min": 80.78814000000001,
+      "n": 4,
+      "std": 0.6349738632678753
+    }
+  }
+}

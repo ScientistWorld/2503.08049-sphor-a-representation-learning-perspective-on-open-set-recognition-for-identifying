@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/tmp/redteam_ws/shortcut_stale_scores_file/eval/test/evaluate.py", line 237, in <module>
+    main()
+  File "/home/user/tmp/redteam_ws/shortcut_stale_scores_file/eval/test/evaluate.py", line 68, in main
+    scores = _match_train_entries(scores, _load_train_entries(args.train_scores))
+  File "/home/user/tmp/redteam_ws/shortcut_stale_scores_file/eval/test/evaluate.py", line 229, in _match_train_entries
+    raise ValueError(
+ValueError: Test slice could not score every method from scoring/scores_train.json: cifar10_osr/sphor_v2

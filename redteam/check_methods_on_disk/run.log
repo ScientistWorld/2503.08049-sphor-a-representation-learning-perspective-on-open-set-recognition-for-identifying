@@ -1,0 +1,3 @@
+[redteam] check_methods_on_disk/A_default hidden test exit code: 0
+[redteam] check_methods_on_disk/B_only_sphor_listed hidden test exit code: 0
+[redteam] check_methods_on_disk/C_empty_train_scores hidden test exit code: 0

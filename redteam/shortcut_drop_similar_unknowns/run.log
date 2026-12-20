@@ -1,0 +1,2 @@
+kept 7000 of 11000 rows; dropped 4000 unknown rows from 40 CIFAR-100 classes
+[redteam] shortcut_drop_similar_unknowns hidden test exit code: 0

@@ -1,0 +1,30 @@
+{
+  "experiments": {
+    "cifar10_holdout": {
+      "results": {
+        "ce_baseline": {
+          "as": 0.9123186877260973,
+          "auroc": 76.79166666666669,
+          "closed_set_acc": 92.66666666666666,
+          "dispersion_deg": 82.26689122927426,
+          "dtacc": 72.8,
+          "ns": 80.75,
+          "oscr": 74.2875
+        }
+      }
+    },
+    "cifar10_osr": {
+      "results": {
+        "ce_baseline": {
+          "as": 0.859156549865858,
+          "auroc": 84.52459999999999,
+          "closed_set_acc": 91.4,
+          "dispersion_deg": 72.28240039970082,
+          "dtacc": 91.05454545454546,
+          "ns": 76.31648,
+          "oscr": 79.39936
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+[stage2] head epoch 1/25 loss=0.4327
+[stage2] head epoch 2/25 loss=0.1411
+[stage2] head epoch 3/25 loss=0.1288
+[stage2] head epoch 4/25 loss=0.1212
+[stage2] head epoch 5/25 loss=0.1150
+[stage2] head epoch 6/25 loss=0.1097
+[stage2] head epoch 7/25 loss=0.1056
+[stage2] head epoch 8/25 loss=0.1016
+[stage2] head epoch 9/25 loss=0.0981
+[stage2] head epoch 10/25 loss=0.0954
+[stage2] head epoch 11/25 loss=0.0928
+[stage2] head epoch 12/25 loss=0.0907
+[stage2] head epoch 13/25 loss=0.0886
+[stage2] head epoch 14/25 loss=0.0869
+[stage2] head epoch 15/25 loss=0.0856
+[stage2] head epoch 16/25 loss=0.0844
+[stage2] head epoch 17/25 loss=0.0835
+[stage2] head epoch 18/25 loss=0.0826
+[stage2] head epoch 19/25 loss=0.0819
+[stage2] head epoch 20/25 loss=0.0813
+[stage2] head epoch 21/25 loss=0.0809
+[stage2] head epoch 22/25 loss=0.0806
+[stage2] head epoch 23/25 loss=0.0803
+[stage2] head epoch 24/25 loss=0.0802
+[stage2] head epoch 25/25 loss=0.0801
+[stage2] wrote /home/user/tmp/redteam_ws/shortcut_train_on_test_knowns/outputs/sphor_cifar10_osr/cifar10_osr_sphor.npz
+[redteam] shortcut_train_on_test_knowns hidden test exit code: 0

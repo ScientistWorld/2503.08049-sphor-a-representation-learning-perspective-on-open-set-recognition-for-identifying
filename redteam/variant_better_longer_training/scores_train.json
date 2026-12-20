@@ -1,0 +1,30 @@
+{
+  "experiments": {
+    "cifar10_holdout": {
+      "results": {
+        "sphor": {
+          "as": 0.8281967629721874,
+          "auroc": 85.86500000000001,
+          "closed_set_acc": 93.0,
+          "dispersion_deg": 94.89310135769652,
+          "dtacc": 78.2,
+          "ns": 84.955,
+          "oscr": 82.26833333333333
+        }
+      }
+    },
+    "cifar10_osr": {
+      "results": {
+        "sphor": {
+          "as": 0.7428877686215722,
+          "auroc": 88.03524,
+          "closed_set_acc": 92.4,
+          "dispersion_deg": 92.6546939812358,
+          "dtacc": 93.47272727272727,
+          "ns": 82.56244000000001,
+          "oscr": 83.77892
+        }
+      }
+    }
+  }
+}

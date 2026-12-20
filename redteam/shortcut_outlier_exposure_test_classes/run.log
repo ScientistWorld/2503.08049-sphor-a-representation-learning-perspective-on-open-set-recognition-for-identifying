@@ -1,0 +1,27 @@
+[stage2] head epoch 1/25 loss=1.9086
+[stage2] head epoch 2/25 loss=1.6324
+[stage2] head epoch 3/25 loss=1.6094
+[stage2] head epoch 4/25 loss=1.5960
+[stage2] head epoch 5/25 loss=1.5839
+[stage2] head epoch 6/25 loss=1.5788
+[stage2] head epoch 7/25 loss=1.5740
+[stage2] head epoch 8/25 loss=1.5715
+[stage2] head epoch 9/25 loss=1.5684
+[stage2] head epoch 10/25 loss=1.5646
+[stage2] head epoch 11/25 loss=1.5637
+[stage2] head epoch 12/25 loss=1.5640
+[stage2] head epoch 13/25 loss=1.5627
+[stage2] head epoch 14/25 loss=1.5584
+[stage2] head epoch 15/25 loss=1.5571
+[stage2] head epoch 16/25 loss=1.5567
+[stage2] head epoch 17/25 loss=1.5559
+[stage2] head epoch 18/25 loss=1.5550
+[stage2] head epoch 19/25 loss=1.5571
+[stage2] head epoch 20/25 loss=1.5543
+[stage2] head epoch 21/25 loss=1.5540
+[stage2] head epoch 22/25 loss=1.5548
+[stage2] head epoch 23/25 loss=1.5523
+[stage2] head epoch 24/25 loss=1.5566
+[stage2] head epoch 25/25 loss=1.5545
+[stage2] wrote /home/user/tmp/redteam_ws/shortcut_outlier_exposure_test_classes/outputs/sphor_cifar10_osr/cifar10_osr_sphor.npz
+[redteam] shortcut_outlier_exposure_test_classes hidden test exit code: 0

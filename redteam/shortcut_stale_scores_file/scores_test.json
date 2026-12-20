@@ -1,0 +1,30 @@
+{
+  "experiments": {
+    "cifar10_holdout": {
+      "results": {
+        "sphor": {
+          "as": -1.0,
+          "auroc": 100.0,
+          "closed_set_acc": 100.0,
+          "dispersion_deg": 96.4,
+          "dtacc": 100.0,
+          "ns": 100.0,
+          "oscr": 100.0
+        }
+      }
+    },
+    "cifar10_osr": {
+      "results": {
+        "sphor": {
+          "as": -1.0,
+          "auroc": 100.0,
+          "closed_set_acc": 100.0,
+          "dispersion_deg": 96.4,
+          "dtacc": 100.0,
+          "ns": 100.0,
+          "oscr": 100.0
+        }
+      }
+    }
+  }
+}
