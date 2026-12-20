@@ -1,0 +1,48 @@
+{
+  "experiments": {
+    "cifar10_holdout": {
+      "results": {
+        "ce_baseline": {
+          "as": 0.9108025904095135,
+          "auroc": 84.26833333333332,
+          "closed_set_acc": 91.0,
+          "dispersion_deg": 81.45880069707913,
+          "dtacc": 76.4,
+          "ns": 79.32166666666667,
+          "oscr": 79.47666666666666
+        },
+        "sphor": {
+          "as": 0.0,
+          "auroc": 84.21500000000002,
+          "closed_set_acc": 90.66666666666666,
+          "dispersion_deg": NaN,
+          "dtacc": 76.8,
+          "ns": 50.0,
+          "oscr": 80.05833333333332
+        }
+      }
+    },
+    "cifar10_osr": {
+      "results": {
+        "ce_baseline": {
+          "as": 0.8572329514563426,
+          "auroc": 83.535,
+          "closed_set_acc": 92.2,
+          "dispersion_deg": 72.34487862732145,
+          "dtacc": 91.2,
+          "ns": 76.58603999999998,
+          "oscr": 79.6031
+        },
+        "sphor": {
+          "as": 0.0,
+          "auroc": 86.46224000000001,
+          "closed_set_acc": 91.8,
+          "dispersion_deg": NaN,
+          "dtacc": 92.69090909090909,
+          "ns": 50.0,
+          "oscr": 82.0903
+        }
+      }
+    }
+  }
+}

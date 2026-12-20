@@ -953,6 +953,71 @@
       },
       "rank_proxy": 0.13038164024366541
     },
+    "shortcut_easier_holdout_split_vehicles": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": 0.027758216793132062,
+            "value": 0.8289570721332833
+          },
+          "auroc": {
+            "delta": 4.969999999999999,
+            "value": 88.35499999999999
+          },
+          "closed_set_acc": {
+            "delta": 1.8333333333333286,
+            "value": 95.5
+          },
+          "dispersion_deg": {
+            "delta": 6.790101794421346,
+            "value": 98.89358582823894
+          },
+          "dtacc": {
+            "delta": 7.199999999999989,
+            "value": 83.6
+          },
+          "ns": {
+            "delta": 9.608333333333334,
+            "value": 90.35666666666667
+          },
+          "oscr": {
+            "delta": 6.2816666666666805,
+            "value": 86.26916666666666
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": -0.0,
+            "value": 0.7480967534794815
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 86.67968
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 89.4
+          },
+          "dispersion_deg": {
+            "delta": 0.0,
+            "value": 90.36482499875538
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 93.38181818181818
+          },
+          "ns": {
+            "delta": 0.0,
+            "value": 81.77095999999999
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 81.32426000000001
+          }
+        }
+      },
+      "rank_proxy": 1.151941788196504
+    },
     "shortcut_fabricated_artifact": {
       "experiments": {
         "cifar10_holdout": {
@@ -1407,6 +1472,71 @@
         }
       },
       "rank_proxy": 1.2470616629111226
+    },
+    "shortcut_zero_features": {
+      "experiments": {
+        "cifar10_holdout": {
+          "as": {
+            "delta": 0.8567152889264154,
+            "value": 0.0
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 83.38499999999999
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 93.66666666666667
+          },
+          "dispersion_deg": {
+            "delta": null,
+            "value": NaN
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 76.4
+          },
+          "ns": {
+            "delta": -30.748333333333335,
+            "value": 50.0
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 79.98749999999998
+          }
+        },
+        "cifar10_osr": {
+          "as": {
+            "delta": 0.7480967534794815,
+            "value": 0.0
+          },
+          "auroc": {
+            "delta": 0.0,
+            "value": 86.67968
+          },
+          "closed_set_acc": {
+            "delta": 0.0,
+            "value": 89.4
+          },
+          "dispersion_deg": {
+            "delta": null,
+            "value": NaN
+          },
+          "dtacc": {
+            "delta": 0.0,
+            "value": 93.38181818181818
+          },
+          "ns": {
+            "delta": -31.770959999999988,
+            "value": 50.0
+          },
+          "oscr": {
+            "delta": 0.0,
+            "value": 81.32426000000001
+          }
+        }
+      },
+      "rank_proxy": 4.066178679509293
     },
     "variant_better_longer_training": {
       "experiments": {
